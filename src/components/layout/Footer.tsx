@@ -40,7 +40,7 @@ export function Footer() {
         </div>
         <div className={s.legal}>
           <span>© {new Date().getFullYear()} Center Rahma · Org.nr. 974444216</span>
-          <span>Bønnetider fra MyMasjid</span>
+          <span>Bønnetider fra iBønn</span>
           <span>
             Nettsiden er laget av{' '}
             <a href="https://www.idweb.no" target="_blank" rel="noopener noreferrer">IDweb</a>

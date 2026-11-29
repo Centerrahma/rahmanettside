@@ -1,5 +1,5 @@
 import { NextResponse } from 'next/server';
-import { fetchPrayerTimes } from '@/lib/mymasjid';
+import { fetchPrayerTimes } from '@/lib/ibonn';
 
 export const dynamic = 'force-dynamic'; // Always run server-side, never static
 

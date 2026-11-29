@@ -1,10 +1,10 @@
 /**
  * Serves the hand-written pages in src/site (the design the board approved at /test)
- * with live data: prayer times from MyMasjid, events from SharePoint, and SEO head tags.
+ * with live data: prayer times from iBønn, events from SharePoint, and SEO head tags.
  */
 import { readFile } from 'node:fs/promises';
 import path from 'node:path';
-import { fetchPrayerTimes } from '../mymasjid.ts';
+import { fetchPrayerTimes } from '../ibonn.ts';
 import { fetchPublicEvents, type PublicEvent } from '../arrangementer.ts';
 import type { PrayerSchedule } from '@/types/prayer';
 import { esc, replaceOnce, scriptJson, stripComments } from './html.ts';

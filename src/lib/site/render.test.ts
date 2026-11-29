@@ -41,7 +41,7 @@ for (const page of pages) {
     assert.match(html, new RegExp(`<link rel="canonical" href="https://www.centerrahma.no${PAGES[page].path}">`));
     assert.match(html, /<meta property="og:image" content="https:\/\/www.centerrahma.no\/og-forside.png">/);
     assert.doesNotMatch(html, /href="\/(rahma-skole|ung-rahma)"/, 'the group pages are left out for now');
-    assert.doesNotMatch(html, /khutbah 13:00/i, 'the Friday times come from MyMasjid');
+    assert.doesNotMatch(html, /khutbah 13:00/i, 'the Friday times come from iBønn');
     assert.match(html, /khutbah 12:45/);
   });
 }
