@@ -22,8 +22,8 @@ This project uses [`next/font`](https://nextjs.org/docs/app/building-your-applic
 
 ## Environment variables
 
-Prayer times require `MYMASJID_API_URL` (the API base URL) and
-`MYMASJID_MOSQUE_ID` (the mosque GUID) in the deployment environment. The homepage
+Prayer times require `IBONN_API_KEY` (an API key from the mosque's iBønn
+account, sent as `X-Api-Key`) in the deployment environment. The homepage
 and contact page read these at request time. Prayer requests have a 10-second
 timeout; failures show unavailable times rather than a sample timetable. The
 prayer API returns an uncached 503 on failure. The homepage refreshes its daily
