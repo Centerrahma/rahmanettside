@@ -65,6 +65,29 @@ test('a failing mosque endpoint keeps the daily times', async (t) => {
   assert.deepEqual(schedule.jummah, { khutbah: '—', prayer: '—' });
 });
 
+test('jummah takes the period covering today; the prayer is 20 min after the khutbah', async (t) => {
+  t.mock.timers.enable({ apis: ['Date'], now: new Date('2026-11-29T12:00:00Z') });
+  serve([day('2026-11-29')], {
+    jummah: [
+      { time: '13:30', info: null, from: '22-12', to: '20-11' },
+      { time: '13:00', info: null, from: '21-11', to: '21-12' },
+    ],
+  });
+  assert.deepEqual((await fetchPrayerTimes()).jummah, { khutbah: '13:00', prayer: '13:20' });
+});
+
+test('a jummah period that wraps the new year matches in January', async (t) => {
+  t.mock.timers.enable({ apis: ['Date'], now: new Date('2027-01-08T12:00:00Z') });
+  serve([day('2027-01-08')], { jummah: [{ time: '12:45', from: '22-12', to: '20-02' }] });
+  assert.deepEqual((await fetchPrayerTimes()).jummah, { khutbah: '12:45', prayer: '13:05' });
+});
+
+test('no jummah period for today shows a dash', async (t) => {
+  t.mock.timers.enable({ apis: ['Date'], now: new Date('2027-01-08T12:00:00Z') });
+  serve([day('2027-01-08')], { jummah: [{ time: '13:00', from: '21-11', to: '21-12' }] });
+  assert.deepEqual((await fetchPrayerTimes()).jummah, { khutbah: '—', prayer: '—' });
+});
+
 test('an unrecognised jummah shape shows a dash, not invented times', async (t) => {
   t.mock.timers.enable({ apis: ['Date'], now: new Date('2026-10-25T12:00:00Z') });
   serve([day('2026-10-25')], { name: 'Center Rahma' });

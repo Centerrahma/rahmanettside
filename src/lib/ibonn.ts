@@ -87,18 +87,50 @@ export async function fetchPrayerTimes(): Promise<PrayerSchedule> {
       maghrib: { time: salah.maghrib.trim(), iqamah: clean(jamat.maghrib) },
       isha: { time: salah.isha.trim(), iqamah: clean(jamat.isha) },
     },
-    jummah: readJummah(mosque),
+    jummah: readJummah(mosque, today),
     tomorrowFajr: clean(next?.salah.fajr),
   };
 }
 
+/** iBønn gives one jummah time, the khutbah. The prayer follows this many minutes later. */
+const KHUTBAH_TO_PRAYER_MIN = 20;
+
+interface JummahEntry {
+  time?: string | null;
+  /** Day-month, e.g. "21-11". The period may wrap the new year. */
+  from?: string | null;
+  to?: string | null;
+}
+
+/** "21-11" → 1121, so day-month strings compare in calendar order. */
+const dayMonth = (dm: string) => {
+  const [d, m] = dm.split('-').map(Number);
+  return m * 100 + d;
+};
+
+const HHMM = /^(\d{1,2}):(\d{2})$/;
+
 /**
- * Reads jummah from the /mosque response.
- * TODO: the documented example has no jummah fields; confirm the real shape
- * with a live key and tighten this.
+ * Reads the jummah time whose from–to period covers today (Oslo, YYYY-MM-DD).
+ * No matching period shows a dash rather than a guessed time.
  */
-export function readJummah(mosque: unknown): PrayerSchedule['jummah'] {
-  if (!mosque) return UNKNOWN_JUMMAH;
-  console.warn('[PrayerTimes] iBønn jummah shape not mapped yet:', JSON.stringify(mosque).slice(0, 500));
-  return UNKNOWN_JUMMAH;
+export function readJummah(mosque: unknown, today: string): PrayerSchedule['jummah'] {
+  const list = (mosque as { jummah?: JummahEntry[] } | null)?.jummah;
+  if (!Array.isArray(list)) return UNKNOWN_JUMMAH;
+  const [, mm, dd] = today.split('-');
+  const now = Number(mm) * 100 + Number(dd);
+  const entry = list.find((e) => {
+    if (!e.from || !e.to) return true;
+    const from = dayMonth(e.from);
+    const to = dayMonth(e.to);
+    return from <= to ? now >= from && now <= to : now >= from || now <= to;
+  });
+  const match = entry?.time?.trim().match(HHMM);
+  if (!match) return UNKNOWN_JUMMAH;
+  const start = Number(match[1]) * 60 + Number(match[2]) + KHUTBAH_TO_PRAYER_MIN;
+  const pad = (n: number) => String(n).padStart(2, '0');
+  return {
+    khutbah: `${pad(Number(match[1]))}:${match[2]}`,
+    prayer: `${pad(Math.floor(start / 60) % 24)}:${pad(start % 60)}`,
+  };
 }
