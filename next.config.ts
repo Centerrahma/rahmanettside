@@ -64,6 +64,22 @@ const nextConfig: NextConfig = {
         source: '/(.*)',
         headers: securityHeaders,
       },
+      {
+        // /test holds static front-page proposals for the board to look at; keep them out of search engines
+        source: '/test/:path*',
+        headers: [{ key: 'X-Robots-Tag', value: 'noindex, nofollow' }],
+      },
+      {
+        source: '/test',
+        headers: [{ key: 'X-Robots-Tag', value: 'noindex, nofollow' }],
+      },
+    ];
+  },
+  // serve public/test/<name>/index.html at /test/<name>
+  async rewrites() {
+    return [
+      { source: '/test', destination: '/test/index.html' },
+      { source: '/test/:name(a7|a8|a9)', destination: '/test/:name/index.html' },
     ];
   },
 };
