@@ -75,9 +75,12 @@ const nextConfig: NextConfig = {
       },
     ];
   },
-  // serve public/test/index.html at /test
+  // serve public/test/index.html at /test and the events page at /test/arrangementer
   async rewrites() {
-    return [{ source: '/test', destination: '/test/index.html' }];
+    return [
+      { source: '/test', destination: '/test/index.html' },
+      { source: '/test/arrangementer', destination: '/test/arrangementer/index.html' },
+    ];
   },
 };
 
