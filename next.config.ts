@@ -65,7 +65,7 @@ const nextConfig: NextConfig = {
         headers: securityHeaders,
       },
       {
-        // /test holds static front-page proposals for the board to look at; keep them out of search engines
+        // /test is a static front-page proposal for the board to look at; keep it out of search engines
         source: '/test/:path*',
         headers: [{ key: 'X-Robots-Tag', value: 'noindex, nofollow' }],
       },
@@ -75,12 +75,9 @@ const nextConfig: NextConfig = {
       },
     ];
   },
-  // serve public/test/<name>/index.html at /test/<name>
+  // serve public/test/index.html at /test
   async rewrites() {
-    return [
-      { source: '/test', destination: '/test/index.html' },
-      { source: '/test/:name(a7|a8|a9)', destination: '/test/:name/index.html' },
-    ];
+    return [{ source: '/test', destination: '/test/index.html' }];
   },
 };
 
