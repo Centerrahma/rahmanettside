@@ -801,8 +801,7 @@ figcaption,.legal,.band .two p{max-width:64ch}
 /* A9: the noticeboard */
 .a9{background:#062a23;padding:clamp(72px,8vw,120px) var(--m);overflow:hidden;--bsh:#fff}
 .a9 .car-track:focus-visible{outline-color:#fff}
-.a9-acts{display:flex;align-items:center;gap:20px;flex-wrap:wrap}
-.a9-ctl{display:none}
+.a9-foot{margin-top:40px}
 .a9-board{margin-top:48px;position:relative}
 .a9-board::before{content:"";position:absolute;left:calc(-1 * var(--m));right:calc(-1 * var(--m));top:21px;height:2px;background:#fff}
 .a9-track{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:clamp(16px,1.8vw,28px);overflow:visible;margin:0;padding:0;cursor:default;scroll-snap-type:none}
@@ -829,7 +828,6 @@ figcaption,.legal,.band .two p{max-width:64ch}
 .a9-close:focus-visible,.a9-dlg .bk-go:focus-visible{outline:3px solid #fff;outline-offset:3px}
 @media(max-width:1100px){
   .a9{margin-top:40px}
-  .a9-ctl{display:flex}
   .a9-track{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;margin:0 calc(-1 * var(--m));padding:0 var(--m) 12px;cursor:grab;--car-gap:24px}
   .a9-item{width:clamp(220px,34vw,300px)}
 }
@@ -843,8 +841,8 @@ figcaption,.legal,.band .two p{max-width:64ch}
 @media(max-width:600px){
   .a9{padding:56px var(--m) 64px}
   .a9 .ar-head{flex-direction:column;align-items:stretch;gap:20px}
-  .a9-acts{justify-content:space-between}
-  .a9-acts .ar-all{width:100%}
+  .a9-foot{margin-top:28px}
+  .a9-foot .ar-all{width:100%}
   .a9-item{width:70vw}
 }
 </style>
@@ -904,24 +902,16 @@ figcaption,.legal,.band .two p{max-width:64ch}
 </section>
 
 <!-- INTRO: heading captions a panorama -->
-<!-- ARRANGEMENTER, A9: a deep-green noticeboard; a white date line runs along the top and each A4 poster hangs under its date; click one to see it large. Phones: the board swipes -->
+<!-- ARRANGEMENTER, A9: a deep-green noticeboard; a white date line runs along the top and each A4 poster hangs under its date; click one to see it large. Narrow screens: the board scrolls sideways (no counter or arrows); «Alle arrangementer» sits under the board -->
 <section class="ar ar-dark a9" id="arrangementer" aria-labelledby="h-ar" data-car>
   <div class="ar-head">
     <div>
       <h2 id="h-ar">Arrangementer</h2>
       <p class="ar-lead">Finn din neste anledning til å møtes.</p>
     </div>
-    <div class="a9-acts">
-      <div class="car-ctl a9-ctl">
-        <span class="car-count" aria-live="polite"><b data-car-i>1</b> / 5</span>
-        <button type="button" class="car-btn" data-car-prev aria-label="Forrige arrangement">←</button>
-        <button type="button" class="car-btn" data-car-next aria-label="Neste arrangement">→</button>
-      </div>
-      <a class="bk-go ar-all" href="https://www.centerrahma.no/arrangementer">Alle arrangementer <span aria-hidden="true">→</span></a>
-    </div>
   </div>
   <div class="a9-board">
-    <div class="car-track a9-track" tabindex="0" role="region" aria-label="Oppslagstavle med plakater">
+    <div class="car-track a9-track" tabindex="0" role="region" aria-label="Oppslagstavle med plakater, rull sidelengs">
         <article class="a9-item">
           <p class="a9-tab"><span class="a9-pin" aria-hidden="true"></span><span class="a9-tab-t">Fre 4. des</span></p>
           <button type="button" class="pst a9-pst" data-a9="0" aria-label="Vis plakaten stor: Fredagsbønn, 4. desember" draggable="false"><svg class="pst-svg" viewBox="0 0 600 848" role="img" aria-label="Plakat: Fredagsbønn, fredag 4. desember kl. 13:00" xmlns="http://www.w3.org/2000/svg" focusable="false"><rect width="600" height="848" fill="#fff"/>
@@ -1012,6 +1002,9 @@ figcaption,.legal,.band .two p{max-width:64ch}
           <p class="a9-m">kl. 13:00 · Tvetenveien 152A</p>
         </article>
     </div>
+  </div>
+  <div class="a9-foot">
+    <a class="bk-go ar-all" href="https://www.centerrahma.no/arrangementer">Alle arrangementer <span aria-hidden="true">→</span></a>
   </div>
   <dialog class="a9-dlg" aria-label="Plakat">
     <div class="a9-dlg-in">
