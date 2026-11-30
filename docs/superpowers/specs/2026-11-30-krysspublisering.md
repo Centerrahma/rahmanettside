@@ -21,7 +21,7 @@ Interne kalendere og rombooking, publisering på et senere tidspunkt, statistikk
 
 ## Antakelser (rett meg nå)
 
-1. **Innlogging med Microsoft-kontoene** i moskeens Entra-tenant, begrenset til en gruppe «Styret». Dere har tenanten allerede (skjemaepost og SharePoint-appen), så ingen får et nytt passord å huske. *Ikke bekreftet av brukeren.*
+1. **Innlogging med Google eller Microsoft** (Auth.js), etter eget valg. *Besluttet 2026-11-30.* Hvem som slipper inn, styres av en **tilgangsliste med e-postadresser** som lagres i databasen. **Administratorer** velger selv hvem som er på listen, og hvem som også er administrator, på `/styret/tilgang`. Den første administratoren settes med miljøvariabelen `STYRET_FORSTE_ADMIN`, og etter det styres alt fra siden. Ingen e-postadresse uten plass på listen kommer inn, selv med en gyldig Google- eller Microsoft-konto.
 2. **Lagring:** Repoet har ingen database i dag. Forslag: Vercel Postgres (Neon) for innleggene og Vercel Blob for bildene. Begge kobles til Vercel-prosjektet uten nye kontoer. Dette er nye avhengigheter og må godkjennes.
 3. **Facebook og Instagram** kobles gjennom én Meta-app som eies av moskeens Business-konto, og med en systembruker-token. Da logger ingen personlige kontoer inn, og tokenen lagres som miljøvariabel i Vercel.
 4. **WhatsApp:** Kanaler har ikke noe API. Hvordan delingen fungerer, avhenger av enheten (se «Plattformfakta»).
@@ -110,7 +110,7 @@ export function pending(status: KanalStatus): Kanal[] {
 
 ## Suksesskriterier
 
-1. Et styremedlem logger inn med Microsoft-kontoen sin. Ingen andre slipper inn på `/styret`, og `/styret` er utelatt fra søkemotorer.
+1. Et styremedlem logger inn med Google eller Microsoft. Bare adresser på tilgangslisten slipper inn på `/styret`, og `/styret` er utelatt fra søkemotorer. En administrator kan legge til og fjerne personer og gjøre andre til administrator. Den siste administratoren kan ikke fjerne seg selv.
 2. Skjemaet har typevalg (Kunngjøring/Arrangement), tittel, tekst, valgfritt bilde, og for arrangementer start, slutt og sted. Det fungerer på 390 px og på PC.
 3. Før publisering vises en **forhåndsvisning** av innlegget slik det blir på hver kanal, inkludert det automatisk laget bildet når man ikke har lastet opp eget.
 4. Ett trykk publiserer. Etterpå vises **status per kanal** (publisert, feilet med grunn, venter). Feiler én kanal, publiseres de andre likevel.
@@ -130,7 +130,7 @@ export function pending(status: KanalStatus): Kanal[] {
 ## Åpne spørsmål
 
 1. **SharePoint:** Dere sa at listen bare brukes for nettsiden, men koden og `docs/sharepoint-arrangementer.md` sier at den også har interne møter (Category = Internal). Skal nettsiden bare slutte å lese fra SharePoint, mens dere fortsatt kan bruke listen internt? Eller skal moskeen slutte å bruke den helt? Det er IT som har satt den opp, så de bør få vite det.
-2. **Innlogging:** Er Microsoft-kontoene riktige for styret, eller har noen i styret ikke en slik konto?
+2. ~~Innlogging~~ **Besluttet 2026-11-30:** Google og Microsoft, med en tilgangsliste som administratorer styrer. Første administrator er den som eier prosjektet. Adressen settes i Vercel, ikke i koden.
 3. **Lagring:** Er Vercel Postgres og Vercel Blob greit? Begge har gratisnivå som holder for dette.
 4. **Meta-tilgang:** Hvem i styret er admin på Facebook-siden og i Meta Business? Den personen må opprette appen eller godkjenne den.
 5. **Hvem kan publisere:** Kan alle i styret publisere direkte, eller skal én person godkjenne først?

@@ -4,8 +4,13 @@ Plan: `tasks/plan.md`. For hver oppgave gjelder `npm test`, `npm run build` og `
 
 ## Fase 1: Fundament
 
-- [ ] **T1: Styret logger inn med Microsoft-kontoen** (M) *Blokkert av åpent spørsmål 2, og IT må registrere en Entra-app med redirect-URI.*
-  - Akseptanse: Innlogging via Entra (Auth.js, Microsoft Entra-leverandør) slipper bare medlemmer av Styret-gruppen inn. `/styret` sender andre til innlogging. `/styret` har `noindex` og er utelatt i `robots.ts`.
+- [ ] **T1: Styret logger inn med Google eller Microsoft** (M) *Besluttet 2026-11-30. Venter på en Google OAuth-klient og en Entra-app (multitenant + personlige kontoer), samt navnet på første administrator.*
+  - Akseptanse: Auth.js med Google- og Microsoft Entra-leverandør. Innloggingen avvises med mindre e-postadressen (verifisert av leverandøren) står på tilgangslisten i databasen. `/styret` sender andre til innlogging. `/styret` har `noindex` og er utelatt i `robots.ts`.
+
+- [ ] **T1b: Administratorer styrer tilgangen** (S)
+  - Akseptanse: `/styret/tilgang` (bare administratorer) viser listen, og der kan man legge til en adresse, fjerne en person og gjøre noen til administrator eller ta det bort. Den siste administratoren kan ikke fjernes. `STYRET_FORSTE_ADMIN` slipper bare inn når listen ikke har noen administrator ennå.
+  - Første administrator logger inn med **Google (Gmail)**. Hvis Microsoft-innloggingen også skal ta personlige kontoer (Hotmail/Outlook), må Entra-appen bruke `common`. Sjekk da i Auth.js-dokumentasjonen hvordan utstederen (issuer) settes for `common`, og at e-postadressen kommer med for personlige kontoer.
+  - Verifisering: Lagertester for listen og regelen om siste administrator. Manuelt: legg til, logg inn som den nye, fjern.
   - Verifisering: Enhetstest av gruppesjekken. Manuelt: innlogget og utlogget i en skjult nettleser.
   - Filer: `src/auth.ts`, `src/proxy.ts`, `src/app/styret/page.tsx`, `src/app/robots.ts`, `src/lib/styret-tilgang.test.ts`
 
