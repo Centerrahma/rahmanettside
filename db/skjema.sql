@@ -11,6 +11,7 @@ create table if not exists innlegg (
   sted         text,
   bilde        text,                       -- Vercel Blob address of an uploaded picture, null = auto picture
   kanaler      jsonb not null default '{}', -- status per channel, see src/lib/publisering/status.ts
+  publisert    timestamptz,                -- null = draft; set once on the first publish
   opprettet_av text not null,
   opprettet    timestamptz not null default now(),
   oppdatert    timestamptz not null default now(),
@@ -19,3 +20,4 @@ create table if not exists innlegg (
 );
 
 create index if not exists innlegg_type_start on innlegg (type, start);
+create index if not exists innlegg_publisert on innlegg (type, publisert desc) where publisert is not null;

@@ -1,0 +1,43 @@
+/* /nyheter and /nyheter/[slug]: the cream plaster of /arrangementer, a quiet list of notices. */
+:global(body:has([data-nyheter-page])){background:#faf5ec url('/textures/rahma-cream-plaster.svg') 0 0/768px;color:#1e3e36}
+.screen{padding:32px 0 72px;min-height:calc(100svh - 84px);color:#1e3e36}
+.wrap{max-width:1120px;margin:0 auto;padding:0 48px}
+.screen h1{margin:0 0 36px;font:400 clamp(32px,3.6vw,52px)/1.05 var(--serif);letter-spacing:-.035em}
+.screen a:focus-visible{outline:3px solid #19856a;outline-offset:5px}
+
+.list{list-style:none;margin:0;padding:0;display:grid}
+.item{border-top:1px solid var(--hair-2)}
+.item:last-child{border-bottom:1px solid var(--hair-2)}
+.link{display:grid;grid-template-columns:150px minmax(0,1fr);gap:32px;padding:28px 0;color:inherit;text-decoration:none}
+.thumb{position:relative;aspect-ratio:4/5;background:#e8dbc3;overflow:hidden}
+.thumb img{object-fit:cover}
+.copy{min-width:0;display:flex;flex-direction:column;justify-content:center;gap:12px}
+.date{font-size:15px;color:var(--muted)}
+.copy h2{margin:0;font:400 clamp(26px,2.6vw,36px)/1.1 var(--serif);letter-spacing:-.02em;text-wrap:balance;overflow-wrap:anywhere}
+.link:hover h2{text-decoration:underline;text-underline-offset:6px;text-decoration-thickness:1px}
+.copy p{margin:0;font-size:17px;line-height:1.55;max-width:62ch;color:var(--ink-2)}
+
+.empty{padding:72px 0;max-width:36ch}
+.empty h2{margin:0;font:400 36px/1.1 var(--serif);letter-spacing:-.02em}
+.empty p{font-size:18px;line-height:1.5;margin:20px 0 0}
+
+.back{display:inline-flex;align-items:center;gap:10px;min-height:44px;margin-bottom:24px;color:inherit;text-decoration:none;font-size:16px}
+.back:hover{text-decoration:underline;text-underline-offset:6px}
+.article{display:grid;grid-template-columns:minmax(0,420px) minmax(0,1fr);gap:56px;align-items:start}
+.articleText{max-width:720px}
+.picture{position:relative;aspect-ratio:4/5;background:#e8dbc3}
+.picture img{object-fit:cover}
+.body{min-width:0}
+.label{font-size:14px;letter-spacing:.14em;text-transform:uppercase;color:#0f5d4e;margin:0 0 14px}
+.body h1{margin:0 0 18px}
+.facts{margin:0 0 28px;display:grid;gap:6px;font-size:18px;line-height:1.5}
+.text p{font-size:19px;line-height:1.65;margin:0 0 1.1em;max-width:62ch;white-space:pre-line}
+
+@media(max-width:900px){
+ .screen{padding:28px 0 56px}.wrap{padding:0 20px}
+ .screen h1{margin-bottom:24px;font-size:clamp(30px,8vw,40px)}
+ .link{grid-template-columns:92px minmax(0,1fr);gap:18px;padding:22px 0}
+ .copy{gap:8px}.copy h2{font-size:24px}.copy p{font-size:16px;display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
+ .article{grid-template-columns:1fr;gap:28px}
+ .text p{font-size:18px}
+}

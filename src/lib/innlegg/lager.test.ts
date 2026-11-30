@@ -14,6 +14,7 @@ describe('innlegg store', { skip: url ? false : 'TEST_DATABASE_URL is not set' }
   const lager = lagInnleggLager(sql);
 
   before(async () => {
+    await sql`drop table if exists innlegg`;
     await sql.unsafe(await readFile(new URL('../../../db/skjema.sql', import.meta.url), 'utf8'));
   });
   beforeEach(async () => { await sql`truncate innlegg`; });
@@ -59,6 +60,36 @@ describe('innlegg store', { skip: url ? false : 'TEST_DATABASE_URL is not set' }
     assert.equal(await lager.slett(ny.id), true);
     assert.equal(await lager.hent(ny.id), null);
     assert.equal(await lager.slett(ny.id), false);
+  });
+
+  test('a new post is a draft and never shows on the public list', async () => {
+    const ny = await lager.opprett({ type: 'kunngjoring', tittel: 'Utkast', tekst: 'a' }, 'x');
+    assert.equal(ny.publisert, null);
+    assert.deepEqual(await lager.publiserte('kunngjoring'), []);
+    assert.equal(await lager.hentPublisert('utkast'), null);
+  });
+
+  test('a published post shows on the public list for its type, newest first', async () => {
+    const a = await lager.opprett({ type: 'kunngjoring', tittel: 'Eldst', tekst: 'a' }, 'x');
+    const b = await lager.opprett({ type: 'kunngjoring', tittel: 'Nyest', tekst: 'b' }, 'x');
+    const c = await lager.opprett({ type: 'arrangement', tittel: 'Kveld', tekst: 'c', start: '2026-12-05T17:00:00Z' }, 'x');
+    for (const i of [a, b, c]) await lager.publiser(i.id);
+    assert.deepEqual((await lager.publiserte('kunngjoring')).map((i) => i.tittel), ['Nyest', 'Eldst']);
+    assert.deepEqual((await lager.publiserte('arrangement')).map((i) => i.tittel), ['Kveld']);
+    assert.equal((await lager.hentPublisert('nyest'))?.tekst, 'b');
+  });
+
+  test('publishing twice keeps the first publishing time', async () => {
+    const ny = await lager.opprett({ type: 'kunngjoring', tittel: 'To ganger', tekst: 'a' }, 'x');
+    const forst = await lager.publiser(ny.id);
+    const igjen = await lager.publiser(ny.id);
+    assert.ok(forst?.publisert);
+    assert.equal(igjen?.publisert, forst?.publisert);
+  });
+
+  test('the public list can be limited', async () => {
+    for (const t of ['En', 'To', 'Tre']) await lager.publiser((await lager.opprett({ type: 'kunngjoring', tittel: t, tekst: 'a' }, 'x')).id);
+    assert.equal((await lager.publiserte('kunngjoring', 2)).length, 2);
   });
 
   test('an id that is not a uuid finds nothing instead of throwing', async () => {

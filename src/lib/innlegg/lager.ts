@@ -15,6 +15,8 @@ export interface Innlegg {
   sted: string | null;
   bilde: string | null;
   kanaler: Record<string, unknown>;
+  /** When it was first published; null while it is a draft. */
+  publisert: string | null;
   opprettetAv: string;
   opprettet: string;
   oppdatert: string;
@@ -31,6 +33,7 @@ interface Rad {
   sted: string | null;
   bilde: string | null;
   kanaler: Record<string, unknown>;
+  publisert: Date | null;
   opprettet_av: string;
   opprettet: Date;
   oppdatert: Date;
@@ -49,6 +52,7 @@ const fraRad = (r: Rad): Innlegg => ({
   sted: r.sted,
   bilde: r.bilde,
   kanaler: r.kanaler,
+  publisert: iso(r.publisert),
   opprettetAv: r.opprettet_av,
   opprettet: r.opprettet.toISOString(),
   oppdatert: r.oppdatert.toISOString(),
@@ -106,6 +110,28 @@ export function lagInnleggLager(sql: Sql) {
         update innlegg set type = ${input.type}, tittel = ${input.tittel}, tekst = ${input.tekst},
           start = ${start}, slutt = ${slutt}, sted = ${sted}, oppdatert = now()
         where id = ${id} returning *`;
+      return rad ? fraRad(rad) : null;
+    },
+
+    /** Marks the post published; a second call keeps the first time. */
+    async publiser(id: string): Promise<Innlegg | null> {
+      if (!UUID.test(id)) return null;
+      const [rad] = await sql<Rad[]>`
+        update innlegg set publisert = coalesce(publisert, now()) where id = ${id} returning *`;
+      return rad ? fraRad(rad) : null;
+    },
+
+    /** Published posts of one type, newest first. Drafts never leave the store through here. */
+    async publiserte(type: Innlegg['type'], maks = 100): Promise<Innlegg[]> {
+      const rader = await sql<Rad[]>`
+        select * from innlegg where type = ${type} and publisert is not null
+        order by publisert desc limit ${maks}`;
+      return rader.map(fraRad);
+    },
+
+    /** A published post by its address, for the public pages. */
+    async hentPublisert(slug: string): Promise<Innlegg | null> {
+      const [rad] = await sql<Rad[]>`select * from innlegg where slug = ${slug} and publisert is not null`;
       return rad ? fraRad(rad) : null;
     },
 

@@ -32,7 +32,7 @@ Plan: `tasks/plan.md`. For hver oppgave gjelder `npm test`, `npm run build` og `
   - Verifisering: Enhetstest av mål og format. Bilder av en kort tittel, en lang tittel og et arrangement vises for brukeren.
   - Filer: `src/lib/publisering/auto-bilde.tsx`, `src/app/api/innlegg/[id]/bilde.jpg/route.ts`, `src/lib/publisering/auto-bilde.test.ts`
 
-- [ ] **T5: /nyheter og nyheter på forsiden** (M)
+- [ ] **T5: /nyheter og nyheter på forsiden** (M) *2026-11-30: /nyheter, /nyheter/[slug] (og-image = innleggets bilde, bilde vises bare når det er lastet opp), sitemap og publisert-felt i lageret er ferdig. Gjenstår: forsiden og lenke i menyen (designvalg, venter på brukeren).*
   - Akseptanse: `/nyheter` viser publiserte kunngjøringer, nyeste øverst. `/nyheter/[slug]` har og-image (innleggets bilde). Forsiden viser de 2–3 siste på desktop og mobil. Uten innlegg skjules seksjonen. Siden er i `sitemap.ts`.
   - Verifisering: Manuelt på 390 og 1440 px. Den bygde HTML-en har riktig `og:image`.
   - Filer: `src/app/nyheter/page.tsx`, `src/app/nyheter/[slug]/page.tsx`, `src/components/forside/...`, `src/app/sitemap.ts`

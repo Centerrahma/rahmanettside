@@ -1,6 +1,7 @@
 // What goes on the picture made for a post that has none: label, title, date, place, a short text.
 import type { InnleggInput } from '../innlegg/modell.ts';
 import { osloDay } from '../kalender.ts';
+import { utdrag } from '../innlegg/visning.ts';
 
 const OSLO = 'Europe/Oslo';
 const fDag = new Intl.DateTimeFormat('nb-NO', { timeZone: OSLO, weekday: 'long', day: 'numeric', month: 'long' });
@@ -20,19 +21,12 @@ export interface BildeTekst {
 }
 
 /** «Lørdag 5. desember, kl. 18:00–21:00»; the end is left out when it falls on another day. */
-function datoLinje(start: string, slutt?: string) {
+export function datoLinje(start: string, slutt?: string) {
   const s = new Date(start);
   const tid = slutt && osloDay(slutt) === osloDay(start)
     ? `${fTid.format(s)}–${fTid.format(new Date(slutt))}`
     : fTid.format(s);
   return `${stor(fDag.format(s))}, kl. ${tid}`;
-}
-
-function kort(tekst: string) {
-  const t = tekst.trim().replace(/\s+/g, ' ');
-  if (t.length <= MAKS_TEKST) return t;
-  const kuttet = t.slice(0, MAKS_TEKST);
-  return `${kuttet.slice(0, kuttet.lastIndexOf(' ')).replace(/[\s,.;:–-]+$/, '')}…`;
 }
 
 const storrelse = (tittel: string) => (tittel.length <= 24 ? 104 : tittel.length <= 48 ? 84 : 68);
@@ -45,6 +39,6 @@ export function bildeTekst(i: InnleggInput): BildeTekst {
     tittelStorrelse: storrelse(i.tittel),
     dato: arr ? datoLinje(i.start, i.slutt) : null,
     sted: arr ? i.sted ?? null : null,
-    tekst: kort(i.tekst),
+    tekst: utdrag(i.tekst, MAKS_TEKST),
   };
 }
