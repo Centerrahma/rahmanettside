@@ -9,16 +9,15 @@ Ingen hemmeligheter (passord, «client secret», tokener) skal sendes på e-post
 ## Slik fungerer tilgangen
 
 - Man logger inn med **Google** eller **Microsoft**, etter eget valg.
-- Bare e-postadresser som står på **tilgangslisten**, slipper inn. En gyldig Google- eller Microsoft-konto er ikke nok i seg selv.
-- **Administratorer** styrer listen selv på `/styret/tilgang`. De kan legge til og fjerne personer og gjøre andre til administrator. Den siste administratoren kan ikke fjernes.
-- Den **første administratoren** settes én gang i Vercel (se del 4). Etter det styres alt fra siden.
+- Bare e-postadressene i innstillingen **`STYRET_TILGANG`** i Vercel slipper inn (se del 4). En gyldig Google- eller Microsoft-konto er ikke nok i seg selv.
+- Listen holdes kort, 3–4 personer. For å legge til eller fjerne noen endrer man innstillingen og lager en ny deploy. Adressene ligger ikke i koden, fordi repoet er offentlig.
 - Hvert styremedlem bør ha sin egen adresse på listen. Hvis alle logger inn med samme konto, ser man ikke hvem som har publisert hva, og alle må få nytt passord når én person går ut av styret.
 
 ## 1. Spørsmål til IT (Microsoft 365)
 
 E-posten for centerrahma.no går til Microsoft 365. Det viser domenets e-postoppføring: `centerrahma-no.mail.protection.outlook.com`.
 
-- [ ] Er **post@centerrahma.no** en vanlig bruker med eget passord, eller en delt postboks eller et alias? Bare en vanlig bruker kan logge inn.
+- [x] **post@centerrahma.no** er en vanlig bruker (lederen i moskeen bruker den), så den kan logge inn med Microsoft. *Avklart 2026-11-30.*
 - [ ] Har styremedlemmene egne centerrahma.no-adresser? Ellers bruker de Gmail eller en personlig Microsoft-konto (Hotmail/Outlook).
 
 ## 2. Google-innlogging (den som har en Google-konto, ca. 15 minutter)
@@ -65,11 +64,11 @@ E-posten for centerrahma.no går til Microsoft 365. Det viser domenets e-postopp
 | `AUTH_GOOGLE_SECRET` | Client secret fra del 2 |
 | `AUTH_MICROSOFT_ENTRA_ID_ID` | Application (client) ID fra del 3 |
 | `AUTH_MICROSOFT_ENTRA_ID_SECRET` | Client secret fra del 3 |
-| `STYRET_FORSTE_ADMIN` | E-postadressen til den første administratoren (den Gmail-adressen du logger inn med) |
+| `STYRET_TILGANG` | E-postadressene som får logge inn, adskilt med komma (for eksempel din Gmail-adresse og post@centerrahma.no) |
 
 Utstederen for Microsoft (`AUTH_MICROSOFT_ENTRA_ID_ISSUER`) settes når innloggingen bygges, fordi verdien avhenger av kontotypene i del 3.
 
-Nye innstillinger gjelder først etter neste deploy.
+Nye innstillinger, også endringer i `STYRET_TILGANG`, gjelder først etter neste deploy.
 
 ## 5. Facebook og Instagram (styret, kan startes nå)
 
@@ -80,4 +79,4 @@ Dette trengs først når publiseringen til Meta bygges (T9–T11), men det kan t
 
 ## Når del 1–4 er klare
 
-Si fra, så bygges innloggingen (T1), tilgangslisten (T1b) og skjemaet (T3). Status står i `tasks/todo.md`.
+Si fra, så bygges innloggingen (T1) og skjemaet (T3). Status står i `tasks/todo.md`.

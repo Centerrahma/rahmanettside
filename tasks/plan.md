@@ -35,13 +35,13 @@ T9 er arbeid styret og IT gjør i Meta, og kan gå parallelt med alt annet. Det 
 | Meta krever App Review for `pages_manage_posts` / `instagram_content_publish` | Høy: kan ta uker | Start T9 nå. Sjekk i konsollen om systembruker i egen Business holder med standardtilgang. |
 | Delemenyen på telefon tilbyr ikke WhatsApp-*kanal* som mottaker | Middels | Test på ekte telefon i T8. Reserve: «Kopier tekst» og «Last ned bilde», og så lime inn i kanalen. |
 | SharePoint har interne møter og noen fortsetter å legge offentlige arrangementer der | Middels | Kildevalg med miljøvariabel, og beskjed til IT før byttet (åpent spørsmål 1). |
-| En person forlater styret, men står fortsatt på listen | Middels | Administratorene fjerner personen på `/styret/tilgang`. Listen viser når hver person sist logget inn. |
+| En person forlater styret, men står fortsatt på listen | Middels | Fjern adressen fra `STYRET_TILGANG` i Vercel og lag en ny deploy. |
 | Instagram endrer krav eller grenser | Lav | Verifiser mot dokumentasjonen rett før T11. Les `content_publishing_limit`. |
 
 ## Åpne spørsmål (blokkerer de nevnte oppgavene)
 
 1. SharePoint: slutter bare nettsiden å lese, eller slutter moskeen helt? Blokkerer at T6 slås på i produksjon.
-2. ~~Microsoft-konto?~~ **Besluttet 2026-11-30:** Google og Microsoft, med en tilgangsliste som administratorer styrer på `/styret/tilgang`. Første administrator: brukeren selv (adressen settes i `STYRET_FORSTE_ADMIN` i Vercel, aldri i koden).
+2. ~~Microsoft-konto?~~ **Besluttet 2026-11-30:** Google og Microsoft. Tilgang med en fast liste på 3–4 adresser i `STYRET_TILGANG` i Vercel, ikke i koden (repoet er offentlig). post@centerrahma.no er en vanlig Microsoft 365-bruker.
 3. ~~Er Vercel Postgres (Neon) og Vercel Blob greit?~~ **Besluttet 2026-11-30: Vercel Postgres (Neon) og Vercel Blob.**
 4. Hvem er admin på Facebook-siden og i Meta Business? Blokkerer T9.
 5. Kan alle i styret publisere direkte, eller skal én godkjenne? Påvirker T7.

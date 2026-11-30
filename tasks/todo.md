@@ -4,14 +4,11 @@ Plan: `tasks/plan.md`. For hver oppgave gjelder `npm test`, `npm run build` og `
 
 ## Fase 1: Fundament
 
-- [ ] **T1: Styret logger inn med Google eller Microsoft** (M) *Besluttet 2026-11-30. Venter på en Google OAuth-klient og en Entra-app (multitenant + personlige kontoer), samt navnet på første administrator.*
-  - Akseptanse: Auth.js med Google- og Microsoft Entra-leverandør. Innloggingen avvises med mindre e-postadressen (verifisert av leverandøren) står på tilgangslisten i databasen. `/styret` sender andre til innlogging. `/styret` har `noindex` og er utelatt i `robots.ts`.
-
-- [ ] **T1b: Administratorer styrer tilgangen** (S)
-  - Akseptanse: `/styret/tilgang` (bare administratorer) viser listen, og der kan man legge til en adresse, fjerne en person og gjøre noen til administrator eller ta det bort. Den siste administratoren kan ikke fjernes. `STYRET_FORSTE_ADMIN` slipper bare inn når listen ikke har noen administrator ennå.
-  - Første administrator logger inn med **Google (Gmail)**. Hvis Microsoft-innloggingen også skal ta personlige kontoer (Hotmail/Outlook), må Entra-appen bruke `common`. Sjekk da i Auth.js-dokumentasjonen hvordan utstederen (issuer) settes for `common`, og at e-postadressen kommer med for personlige kontoer.
-  - Verifisering: Lagertester for listen og regelen om siste administrator. Manuelt: legg til, logg inn som den nye, fjern.
-  - Verifisering: Enhetstest av gruppesjekken. Manuelt: innlogget og utlogget i en skjult nettleser.
+- [ ] **T1: Styret logger inn med Google eller Microsoft** (M) *Besluttet 2026-11-30. Venter på en Google OAuth-klient, en Entra-app og innstillingene i Vercel (docs/krysspublisering.md).*
+  - Akseptanse: Auth.js med Google- og Microsoft Entra-leverandør. Innloggingen avvises med mindre e-postadressen (verifisert av leverandøren) står i `STYRET_TILGANG` (kommaliste i Vercel, sammenlignet uten store/små bokstaver). `/styret` sender andre til innlogging. `/styret` har `noindex` og er utelatt i `robots.ts`.
+  - Tilgangslisten ligger i en innstilling og ikke i koden, fordi repoet er offentlig. Brukeren valgte en fast liste for 3–4 personer i stedet for en administrasjonsside (2026-11-30).
+  - post@centerrahma.no er en vanlig Microsoft 365-bruker og logger inn med Microsoft. Skal Microsoft-innloggingen også ta personlige kontoer (Hotmail/Outlook), må Entra-appen bruke `common`. Sjekk da i Auth.js-dokumentasjonen hvordan utstederen settes.
+  - Verifisering: Enhetstest av tilgangssjekken (store/små bokstaver, mellomrom, tom liste slipper ingen inn). Manuelt: logg inn med en adresse på listen og en utenfor.
   - Filer: `src/auth.ts`, `src/proxy.ts`, `src/app/styret/page.tsx`, `src/app/robots.ts`, `src/lib/styret-tilgang.test.ts`
 
 - [x] **T2: Datamodell og lager for innlegg** (M) *Ferdig 2026-11-30 (Vercel Postgres valgt). Bildefeltet fylles i T3, kanalstatus i T7.*
