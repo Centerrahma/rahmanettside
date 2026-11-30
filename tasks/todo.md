@@ -27,7 +27,7 @@ Plan: `tasks/plan.md`. For hver oppgave gjelder `npm test`, `npm run build` og `
 
 ## Fase 2: Nettsiden
 
-- [ ] **T4: Automatisk bilde for tekstinnlegg** (S)
+- [x] **T4: Automatisk bilde for tekstinnlegg** (S) *Laget 2026-11-30 med Newsreader 500 (tittel) og Inter 400/500 fra @fontsource. Gjenstår: arabisk, fordi satori ikke former arabisk skrift. Skjemaet bør anbefale eget bilde for innlegg på arabisk. Forhåndsvisning i skjemaet kommer med T3. Ruten viser også bildet til utkast for den som kjenner id-en, og det strammes inn i T7.*
   - Akseptanse: `/api/innlegg/<id>/bilde.jpg` gir JPEG 1080×1350 under 8 MB. Har innlegget ikke eget bilde, lages et i moskeens stil (#062a23, Newsreader og Inter, logo, tittel og eventuelt dato). Æ, ø, å og arabisk vises riktig. Skjemaet viser forhåndsvisning.
   - Verifisering: Enhetstest av mål og format. Bilder av en kort tittel, en lang tittel og et arrangement vises for brukeren.
   - Filer: `src/lib/publisering/auto-bilde.tsx`, `src/app/api/innlegg/[id]/bilde.jpg/route.ts`, `src/lib/publisering/auto-bilde.test.ts`

@@ -25,6 +25,14 @@ const securityHeaders = [
 ];
 
 const nextConfig: NextConfig = {
+  // the picture made for posts without one reads the logo and fonts at request time
+  outputFileTracingIncludes: {
+    '/api/innlegg/[id]/bilde.jpg': [
+      './public/rahma_logo_hvit.png',
+      './node_modules/@fontsource/newsreader/files/newsreader-latin-500-normal.woff',
+      './node_modules/@fontsource/inter/files/inter-latin-{400,500}-normal.woff',
+    ],
+  },
   experimental: {
     optimizePackageImports: ['framer-motion', 'lucide-react'],
   },
