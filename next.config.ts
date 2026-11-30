@@ -30,7 +30,7 @@ const nextConfig: NextConfig = {
     '/api/innlegg/[id]/bilde.jpg': [
       './public/rahma_logo_hvit.png',
       './node_modules/@fontsource/newsreader/files/newsreader-latin-500-normal.woff',
-      './node_modules/@fontsource/inter/files/inter-latin-{400,500}-normal.woff',
+      './node_modules/@fontsource/inter/files/inter-latin-{400,500,600,700}-normal.woff',
     ],
   },
   experimental: {

@@ -52,6 +52,14 @@ test('"kl." stays on the same line as the time in the title', () => {
 test('the picture uses the site\'s fonts: Newsreader for the title, Inter for the rest', async () => {
   const { lastFonter } = await import('./auto-bilde.ts');
   const fonter = await lastFonter();
-  assert.deepEqual(fonter.map((f) => `${f.name} ${f.weight}`).sort(), ['Inter 400', 'Inter 500', 'Newsreader 500']);
+  assert.deepEqual(fonter.map((f) => `${f.name} ${f.weight}`).sort(), ['Inter 400', 'Inter 500', 'Inter 600', 'Inter 700', 'Newsreader 500']);
   for (const f of fonter) assert.ok(f.data.byteLength > 10_000, `${f.name} ${f.weight} is empty`);
+});
+
+test('the poster splits the day from the time, like the posters on /test', () => {
+  const t = bildeTekst({ type: 'arrangement', tittel: 'Familiekveld', tekst: 'a', start: '2026-12-05T16:00:00Z', slutt: '2026-12-05T19:00:00Z' });
+  assert.equal(t.dag, 'Lørdag 5. desember');
+  assert.equal(t.tid, 'kl. 17:00–20:00');
+  const n = bildeTekst({ type: 'kunngjoring', tittel: 'Dugnad', tekst: 'a' });
+  assert.deepEqual([n.dag, n.tid], [null, null]);
 });

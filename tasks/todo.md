@@ -48,6 +48,8 @@ Plan: `tasks/plan.md`. For hver oppgave gjelder `npm test`, `npm run build` og `
   - Verifisering: Enhetstest av `pending()` og statusovergangene. Manuelt: publiser, rediger og slett et testinnlegg lokalt.
   - Filer: `src/lib/publisering/status.ts`, `src/lib/publisering/status.test.ts`, `src/app/styret/[id]/page.tsx`, `src/app/api/styret/innlegg/[id]/publiser/route.ts`
 
+- [ ] **T5b: Innleggene på oppslagstavla i /test** (M) *Besluttet 2026-11-30: /test (public/test/index.html) blir den nye forsiden, og tavla «Arrangementer» skal vise både arrangementer og kunngjøringer som plakater. Den erstatter A/B/C-forslagene. Krever at /test bygges om fra statisk HTML til en Next-side (egen oppgave). Auto-bildet tegnes i samme stil som plakatene på /test.*
+
 ### Sjekkpunkt B
 - [ ] Innlegg fra `/styret` vises på /nyheter, på forsiden og under /arrangementer (lokalt og i Preview).
 - [ ] Gjennomgang med brukeren. Deretter avgjør brukeren om dette skal merges før WhatsApp.
