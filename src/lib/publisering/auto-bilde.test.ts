@@ -63,3 +63,10 @@ test('the poster splits the day from the time, like the posters on /test', () =>
   const n = bildeTekst({ type: 'kunngjoring', tittel: 'Dugnad', tekst: 'a' });
   assert.deepEqual([n.dag, n.tid], [null, null]);
 });
+
+test('a post with a title only still gets a poster', async () => {
+  const { lagAutoBilde } = await import('./auto-bilde.ts');
+  const sharp = (await import('sharp')).default;
+  const jpeg = await lagAutoBilde({ type: 'kunngjoring', tittel: 'Eid Mubarak', tekst: '' });
+  assert.equal((await sharp(jpeg).metadata()).width, 1080);
+});

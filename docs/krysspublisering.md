@@ -49,10 +49,11 @@ E-posten for centerrahma.no går til Microsoft 365. Det viser domenets e-postopp
 
 ## 4. Vercel (den som eier Vercel-prosjektet)
 
-**Database og bildelagring**
+**Database**
+
+Innleggene og bildene deres lagres i samme database, så det trengs ingen egen bildelagring.
 
 - [ ] **Storage → Marketplace → Neon (Postgres)**: lag en database og koble den til prosjektet. Det gir `DATABASE_URL`.
-- [ ] **Storage → Blob**: lag en lagringsplass og koble den til prosjektet. Det gir `BLOB_READ_WRITE_TOKEN`.
 - [ ] Kjør `db/skjema.sql` én gang i Neons SQL-editor. Claude kan gjøre dette når databasen er koblet til, hvis du gir tilgang.
 
 **Innstillinger (Settings → Environment Variables, Production)**

@@ -39,3 +39,12 @@ test('a start that is not a time with a zone is rejected', () => {
   assert.equal(r.ok, false);
   if (!r.ok) assert.ok(r.feil.start);
 });
+
+test('the text may be left empty; only the title is needed', () => {
+  const r = validerInnlegg({ type: 'kunngjoring', tittel: 'Eid Mubarak', tekst: '  ' });
+  assert.equal(r.ok, true);
+  if (r.ok) assert.equal(r.verdi.tekst, '');
+  const ingen = validerInnlegg({ type: 'kunngjoring', tittel: 'Eid Mubarak' });
+  assert.equal(ingen.ok, true);
+  if (ingen.ok) assert.equal(ingen.verdi.tekst, '');
+});

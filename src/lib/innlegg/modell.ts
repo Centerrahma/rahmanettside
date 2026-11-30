@@ -10,7 +10,8 @@ const valgfriTekst = z.string().trim().transform((s) => s || undefined).optional
 
 const felles = {
   tittel: tekst('Skriv en tittel.'),
-  tekst: tekst('Skriv litt tekst.'),
+  // optional: a short notice can be its title alone
+  tekst: z.string().trim().default(''),
 };
 
 const InnleggInput = z

@@ -22,7 +22,7 @@ Interne kalendere og rombooking, publisering på et senere tidspunkt, statistikk
 ## Antakelser (rett meg nå)
 
 1. **Innlogging med Google eller Microsoft** (Auth.js), etter eget valg. *Besluttet 2026-11-30.* Bare adressene i innstillingen `STYRET_TILGANG` i Vercel slipper inn: en fast liste på 3–4 personer. Listen ligger ikke i koden, fordi repoet er offentlig. post@centerrahma.no er en vanlig Microsoft 365-bruker.
-2. **Lagring:** Repoet har ingen database i dag. Forslag: Vercel Postgres (Neon) for innleggene og Vercel Blob for bildene. Begge kobles til Vercel-prosjektet uten nye kontoer. Dette er nye avhengigheter og må godkjennes.
+2. **Lagring:** Vercel Postgres (Neon) for innleggene **og bildene**. *Besluttet 2026-12-01:* opplastede bilder lagres i tabellen `innlegg_bilde`, ikke i Vercel Blob. Etter krymping er de 100–400 KB, så gratisnivået holder for over tusen bilder, og alt om ett innlegg ligger samlet.
 3. **Facebook og Instagram** kobles gjennom én Meta-app som eies av moskeens Business-konto, og med en systembruker-token. Da logger ingen personlige kontoer inn, og tokenen lagres som miljøvariabel i Vercel.
 4. **WhatsApp:** Kanaler har ikke noe API. Hvordan delingen fungerer, avhenger av enheten (se «Plattformfakta»).
 5. **Nettsiden tar bare med seg form.** `PublicEvent` og `fetchPublicEvents()` i `src/lib/arrangementer.ts` beholdes som grensesnitt. Bare kilden bak byttes, så de ni filene som bruker dem og kalenderkomponentene står urørt.
@@ -63,7 +63,6 @@ Hver modul får sin egen spec (`docs/superpowers/specs/2026-11-30-krysspubliseri
 
 Next.js 16.1 (App Router), React 19, TypeScript 5.9, Tailwind 4, zod 4, `sharp` for bilder. Nye avhengigheter må godkjennes, og forslagene er:
 
-- `@vercel/blob` for bildelagring
 - Postgres-klienten `postgres` (3.4.7), samme driver lokalt og mot Neon i produksjon. Før produksjon må det sjekkes i Neons dokumentasjon om den poolede tilkoblingen krever `prepare: false`.
 - `next-auth` med Microsoft Entra-leverandøren for innloggingen
 
@@ -131,6 +130,6 @@ export function pending(status: KanalStatus): Kanal[] {
 
 1. **SharePoint:** Dere sa at listen bare brukes for nettsiden, men koden og `docs/sharepoint-arrangementer.md` sier at den også har interne møter (Category = Internal). Skal nettsiden bare slutte å lese fra SharePoint, mens dere fortsatt kan bruke listen internt? Eller skal moskeen slutte å bruke den helt? Det er IT som har satt den opp, så de bør få vite det.
 2. ~~Innlogging~~ **Besluttet 2026-11-30:** Google og Microsoft, med en fast tilgangsliste i Vercel.
-3. **Lagring:** Er Vercel Postgres og Vercel Blob greit? Begge har gratisnivå som holder for dette.
+3. ~~Lagring~~ **Besluttet:** Vercel Postgres for både innlegg og bilder (ikke Vercel Blob).
 4. **Meta-tilgang:** Hvem i styret er admin på Facebook-siden og i Meta Business? Den personen må opprette appen eller godkjenne den.
 5. **Hvem kan publisere:** Kan alle i styret publisere direkte, eller skal én person godkjenne først?

@@ -35,6 +35,8 @@ const nextConfig: NextConfig = {
   },
   experimental: {
     optimizePackageImports: ['framer-motion', 'lucide-react'],
+    // the post form on /styret sends one picture, already shrunk in the browser (about 0.5–1.5 MB)
+    serverActions: { bodySizeLimit: '4mb' },
   },
   images: {
     formats: ['image/avif', 'image/webp'],

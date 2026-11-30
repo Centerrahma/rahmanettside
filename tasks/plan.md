@@ -42,6 +42,6 @@ T9 er arbeid styret og IT gjør i Meta, og kan gå parallelt med alt annet. Det 
 
 1. SharePoint: slutter bare nettsiden å lese, eller slutter moskeen helt? Blokkerer at T6 slås på i produksjon.
 2. ~~Microsoft-konto?~~ **Besluttet 2026-11-30:** Google og Microsoft. Tilgang med en fast liste på 3–4 adresser i `STYRET_TILGANG` i Vercel, ikke i koden (repoet er offentlig). post@centerrahma.no er en vanlig Microsoft 365-bruker.
-3. ~~Er Vercel Postgres (Neon) og Vercel Blob greit?~~ **Besluttet 2026-11-30: Vercel Postgres (Neon) og Vercel Blob.**
+3. ~~Er Vercel Postgres (Neon) og Vercel Blob greit?~~ **Besluttet 2026-11-30: Vercel Postgres (Neon).** Bildene lagres også der (tabellen `innlegg_bilde`), ikke i Vercel Blob (besluttet 2026-12-01).
 4. Hvem er admin på Facebook-siden og i Meta Business? Blokkerer T9.
 5. Kan alle i styret publisere direkte, eller skal én godkjenne? Påvirker T7.

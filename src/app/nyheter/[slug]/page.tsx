@@ -17,7 +17,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const innlegg = await publisertInnlegg((await params).slug);
   if (!innlegg) return { title: { absolute: 'Fant ikke innlegget – Masjid Rahma' }, robots: { index: false } };
   const url = `https://www.centerrahma.no/nyheter/${innlegg.slug}`;
-  const beskrivelse = utdrag(innlegg.tekst, 160);
+  const beskrivelse = innlegg.tekst ? utdrag(innlegg.tekst, 160) : innlegg.tittel;
   return {
     title: { absolute: `${innlegg.tittel} – Masjid Rahma` },
     description: beskrivelse,
@@ -46,8 +46,8 @@ export default async function InnleggPage({ params }: Props) {
           <span aria-hidden="true">←</span> {arrangement ? 'Alle arrangementer' : 'Alle nyheter'}
         </Link>
         {/* The made picture repeats the text, so the page shows a picture only when one was uploaded. */}
-        <article className={innlegg.bilde ? s.article : s.articleText}>
-          {innlegg.bilde && (
+        <article className={innlegg.harBilde ? s.article : s.articleText}>
+          {innlegg.harBilde && (
             <div className={s.picture}>
               <Image src={bildeAdresse(innlegg)} alt={`Bilde til ${innlegg.tittel}`} fill unoptimized priority sizes="(max-width: 900px) 90vw, 420px" />
             </div>

@@ -14,10 +14,11 @@ describe('innlegg store', { skip: url ? false : 'TEST_DATABASE_URL is not set' }
   const lager = lagInnleggLager(sql);
 
   before(async () => {
+    await sql`drop table if exists innlegg_bilde`;
     await sql`drop table if exists innlegg`;
     await sql.unsafe(await readFile(new URL('../../../db/skjema.sql', import.meta.url), 'utf8'));
   });
-  beforeEach(async () => { await sql`truncate innlegg`; });
+  beforeEach(async () => { await sql`truncate innlegg cascade`; });
   after(async () => { await sql.end(); });
 
   test('a created event reads back with the same fields', async () => {
@@ -90,6 +91,32 @@ describe('innlegg store', { skip: url ? false : 'TEST_DATABASE_URL is not set' }
   test('the public list can be limited', async () => {
     for (const t of ['En', 'To', 'Tre']) await lager.publiser((await lager.opprett({ type: 'kunngjoring', tittel: t, tekst: 'a' }, 'x')).id);
     assert.equal((await lager.publiserte('kunngjoring', 2)).length, 2);
+  });
+
+  test('a post has no picture until one is stored, and loses it when removed', async () => {
+    const ny = await lager.opprett({ type: 'kunngjoring', tittel: 'Med bilde', tekst: 'a' }, 'x');
+    assert.equal(ny.harBilde, false);
+    assert.equal(await lager.hentBilde(ny.id), null);
+    const jpeg = Buffer.from([0xff, 0xd8, 0xff, 0xd9]);
+    await lager.settBilde(ny.id, jpeg);
+    assert.equal((await lager.hent(ny.id))?.harBilde, true);
+    assert.deepEqual(await lager.hentBilde(ny.id), jpeg);
+    await lager.fjernBilde(ny.id);
+    assert.equal((await lager.hent(ny.id))?.harBilde, false);
+  });
+
+  test('storing a picture counts as an edit, so caches of the old picture are passed by', async () => {
+    const ny = await lager.opprett({ type: 'kunngjoring', tittel: 'Nytt bilde', tekst: 'a' }, 'x');
+    await new Promise((r) => setTimeout(r, 5));
+    await lager.settBilde(ny.id, Buffer.from([1]));
+    assert.notEqual((await lager.hent(ny.id))?.oppdatert, ny.oppdatert);
+  });
+
+  test('deleting a post deletes its picture', async () => {
+    const ny = await lager.opprett({ type: 'kunngjoring', tittel: 'Slettes', tekst: 'a' }, 'x');
+    await lager.settBilde(ny.id, Buffer.from([1]));
+    await lager.slett(ny.id);
+    assert.equal(await lager.hentBilde(ny.id), null);
   });
 
   test('an id that is not a uuid finds nothing instead of throwing', async () => {

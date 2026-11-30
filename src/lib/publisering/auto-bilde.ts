@@ -92,7 +92,7 @@ export async function lagAutoBilde(i: InnleggInput): Promise<Buffer> {
               div({ fontWeight: 600, fontSize: 56 }, t.dag!),
               div({ fontFamily: 'Newsreader', fontWeight: 500, fontSize: t.tid!.length > 9 ? 120 : 168, lineHeight: 1.05, marginTop: 10 }, t.tid!),
             )
-          : div({ fontSize: 40, lineHeight: 1.45, color: DEMPET, marginTop: 30 }, t.tekst),
+          : t.tekst ? div({ fontSize: 40, lineHeight: 1.45, color: DEMPET, marginTop: 30 }, t.tekst) : null,
       ),
       div({ fontWeight: 500, fontSize: 36 }, t.sted ?? (arrangement ? 'Tvetenveien 152A' : 'centerrahma.no')),
     ),

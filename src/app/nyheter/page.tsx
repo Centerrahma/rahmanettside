@@ -53,7 +53,7 @@ export default async function NyheterPage() {
                   <span className={s.copy}>
                     <time className={s.date} dateTime={n.publisert!}>{datoTekst(n.publisert!)}</time>
                     <h2>{n.tittel}</h2>
-                    <p>{utdrag(n.tekst, 220)}</p>
+                    {n.tekst && <p>{utdrag(n.tekst, 220)}</p>}
                   </span>
                 </Link>
               </li>

@@ -16,7 +16,7 @@ Plan: `tasks/plan.md`. For hver oppgave gjelder `npm test`, `npm run build` og `
   - Verifisering: Enhetstester for validering og slug. Én integrasjonstest mot en lokal eller test-database.
   - Filer: `src/lib/innlegg/modell.ts`, `src/lib/innlegg/lager.ts`, `src/lib/innlegg/modell.test.ts`, `db/skjema.sql`
 
-- [ ] **T3: Skjema for nytt innlegg, lagret som utkast** (M)
+- [x] **T3: Skjema for nytt innlegg, lagret som utkast** (M) *Bygget 2026-12-01 bak en midlertidig lås (`src/lib/styret/las.ts`: åpner bare lokalt med STYRET_LOKAL=1, aldri på Vercel). /styret (liste), /styret/nytt, /styret/[id] (rediger, publiser på nettsiden, slett), forhåndsvisning av plakaten, Oslo-tid regnes om på serveren, bildet krympes i nettleseren og renses for metadata på serveren. Bildene lagres i Postgres (`innlegg_bilde`), ikke i Vercel Blob (besluttet 2026-12-01). Bare tittelen er påkrevd; tekst og bilde er valgfrie. T1 bytter låsen mot innloggingen.*
   - Akseptanse: `/styret/nytt` har typevalg, felt for tittel og tekst, og bildeopplasting (JPEG/PNG/WebP, maks 15 MB, konvertert til JPEG 1080 bred). Arrangementer får i tillegg start, slutt og sted. Lagring gir et utkast som vises i listen på `/styret`. Skjemaet fungerer på 390 px.
   - Avgjør først: Tidssone. Modellen krever et tidspunkt med sone. Hvis skjemaet sender Oslo-tid og serveren konverterer (med hjelperne i `kalender.ts`), blir klokkeslettet riktig også når enheten ikke står på norsk tid.
   - Dobbeltklikk: To innlegg med samme tittel samtidig kolliderer på slug. Deaktiver knappen og prøv på nytt ved unique-konflikt.
