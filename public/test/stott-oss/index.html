@@ -903,7 +903,7 @@ figcaption,.legal,.band .two p{max-width:64ch}
 @media(max-width:760px){.vq{display:none}}
 
 .sd{background:#062a23;color:#fff;padding:clamp(28px,4vh,48px) var(--m) clamp(56px,7vh,88px);position:relative}
-.sd-head{text-align:center;padding:clamp(8px,2vh,24px) 0 clamp(36px,5vh,52px)}
+.sd-head{text-align:center;padding:clamp(8px,2vh,24px) 0 clamp(28px,4vh,40px)}
 .sd-head h1{font-size:clamp(40px,3.8vw,56px) !important}
 .sd-intro{font-size:20px;font-weight:500;margin:14px auto 0}
 @media(min-width:900px){.sd-intro{white-space:nowrap}}
@@ -912,10 +912,7 @@ figcaption,.legal,.band .two p{max-width:64ch}
 .sd-no{font:italic 500 20px/1.45 "Newsreader",Georgia,serif;margin:6px auto 0;max-width:none}
 .sd-ref{font-size:15px;font-weight:600;margin-top:8px}
 .sd-ways{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(16px,2vw,28px);position:relative}
-.sd-ways::before{content:"";position:absolute;left:calc(-1 * var(--m));right:calc(-1 * var(--m));top:0;height:2px;background:#fff}
-.sd-tab{position:relative;height:30px;margin:0;display:flex;justify-content:center}
-.sd-pin{width:14px;height:14px;background:#fff;transform:translateY(-6px) rotate(45deg);outline:6px solid #062a23}
-.sd-p{background:#fff;color:#0d1f1b;padding:clamp(24px,2.2vw,36px);height:calc(100% - 30px);display:flex;flex-direction:column;transition:transform .25s cubic-bezier(.2,.8,.3,1),box-shadow .25s}
+.sd-p{background:#fff;color:#0d1f1b;padding:clamp(24px,2.2vw,36px);height:100%;display:flex;flex-direction:column;transition:transform .25s cubic-bezier(.2,.8,.3,1),box-shadow .25s}
 .sd-p:hover{transform:translate(-5px,-5px);box-shadow:5px 5px 0 0 #157a55}
 .sd-month .sd-p{background:#157a55;color:#fff}
 .sd-month .sd-p:hover{box-shadow:5px 5px 0 0 #fff}
@@ -941,7 +938,7 @@ figcaption,.legal,.band .two p{max-width:64ch}
 .sd-carry h3{font-size:26px !important;margin-top:16px !important}
 .sd-carry p{font-size:17px;margin-top:6px;max-width:36ch}
 .sd-note{margin-top:40px}
-@media(max-width:980px){.sd-ways{grid-template-columns:minmax(0,1fr);gap:0}.sd-it+.sd-it{margin-top:8px}.sd-p{height:auto}.sd-carry ul{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:980px){.sd-ways{grid-template-columns:minmax(0,1fr);gap:0}.sd-it+.sd-it{margin-top:16px}.sd-p{height:auto}.sd-carry ul{grid-template-columns:minmax(0,1fr)}}
 @media(max-width:600px){
  .sd-head{padding:0 0 32px}
  .sd-no{max-width:34ch}
@@ -1001,15 +998,15 @@ figcaption,.legal,.band .two p{max-width:64ch}
       <p class="sd-ref">Koranen 3:92</p>
     </blockquote>
   </div>
-  <ol class="sd-ways" aria-label="Tre måter å gi"><li class="sd-it "><p class="sd-tab"><span class="sd-pin" aria-hidden="true"></span></p>
+  <ol class="sd-ways" aria-label="Tre måter å gi"><li class="sd-it ">
 <article class="sd-p"><h2>Gi en gave</h2><p class="sd-line">En gave, når det passer deg.</p><div class="sd-row"><p class="sd-num"><small>Vipps</small>77811</p>
 <figure class="vq"><img src="/test/img/vipps-qr.png" width="168" height="168" alt="QR-kode til Vipps 77811" loading="lazy"><figcaption>Skann med kameraet</figcaption></figure></div>
 <button type="button" class="copy sd-copy" data-copy="77811">Kopier nummer</button>
-<a class="go sd-go" href="https://qr.vipps.no/vp/EN4k-ZL0M" target="_blank" rel="noopener noreferrer">Gi med Vipps <span aria-hidden="true">→</span></a></article></li><li class="sd-it sd-month"><p class="sd-tab"><span class="sd-pin" aria-hidden="true"></span></p>
+<a class="go sd-go" href="https://qr.vipps.no/vp/EN4k-ZL0M" target="_blank" rel="noopener noreferrer">Gi med Vipps <span aria-hidden="true">→</span></a></article></li><li class="sd-it sd-month">
 <article class="sd-p"><h2>Bli fast giver</h2><p class="sd-line">Litt hver måned. Mye over tid.</p><div class="sd-row"><p class="sd-num"><small>Vipps</small>43392</p>
 <figure class="vq"><img src="/test/img/vipps-43392.png" width="168" height="168" alt="QR-kode til Vipps 43392" loading="lazy"><figcaption>Skann med kameraet</figcaption></figure></div>
 <button type="button" class="copy sd-copy" data-copy="43392">Kopier nummer</button>
-<a class="go sd-go" href="https://qr.vipps.no/donations/43392" target="_blank" rel="noopener noreferrer">Bli fast giver <span aria-hidden="true">→</span></a></article></li><li class="sd-it "><p class="sd-tab"><span class="sd-pin" aria-hidden="true"></span></p>
+<a class="go sd-go" href="https://qr.vipps.no/donations/43392" target="_blank" rel="noopener noreferrer">Bli fast giver <span aria-hidden="true">→</span></a></article></li><li class="sd-it ">
 <article class="sd-p"><h2>Bankoverføring</h2><p class="sd-line">En annen måte å gjøre godt på.</p><p class="sd-bank">Skriv til oss, så sender vi kontonummeret. Skriv gjerne hva gaven skal gå til.</p><p class="sd-org">Center Rahma · org.nr. 974 444 216</p>
 <a class="go sd-go" href="mailto:post@centerrahma.no?subject=Kontonummer%20for%20gave">Be om kontonummer <span aria-hidden="true">→</span></a></article></li></ol>
 </section>
