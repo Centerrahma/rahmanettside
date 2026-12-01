@@ -1,0 +1,628 @@
+<!doctype html>
+<!--
+  Forslag: Kontakt oss (impeccable craft pass, brand register), 2026-12-01.
+  Built from public/test/kontakt-oss/index.html. The form sends nothing (mockup).
+
+  Decisions taken (owner asleep, "just make it"):
+  1. The postcard and the envelope stay; they are the page. The card is now the only block on the page:
+     green field on top, the card straddles into white below (green to white field), then the green footer.
+  2. The card follows a real postcard: writing on the left, the address side on the right
+     (stamp and postmark at the top, the verse printed as the card's motto, the address on ruled lines at the bottom).
+     Every form field sits in the left column, so the tab order is message, name, e-mail, topic, send.
+  3. The four .kc-ways icon rows are gone. Directions and Friday prayer sit on the address side of the card;
+     e-mail and Facebook are one plain sentence under the card (and stay in the footer). The address now shows
+     3 times on desktop (util bar, card, footer), down from 4, plus on the envelope after sending.
+  4. Koranen 15:46 moved from a detached white band onto the card's address side, complete and unchanged.
+  5. Phone: the card starts with the writing. The big stamp and postmark row (about 290px before the first input)
+     is replaced by a small stamp beside «Til Masjid Rahma,» (no extra height); the address side follows the send button.
+  6. Labels: «Kortet ditt» (visible, over the writing lines), «Hilsen (navnet ditt)», «E-post, så vi kan svare deg», «Emne».
+  7. Validation is designed: novalidate, a Norwegian error line under each field linked with aria-describedby,
+     aria-invalid, a red border, focus to the first wrong field. Errors clear as the visitor fixes them.
+  8. Sending state on the button («Sender kortet …», aria-busy). Failure card (role=alert) keeps the text and offers
+     «Prøv igjen» and «Send som e-post» to post@centerrahma.no with the text filled in.
+     Dev toggle: add ?feil=1 to the address to see the failure card.
+  9. The envelope runs about 2.1 s after a 0.3 s card exit (measured headless; plus the mockup's 0.9 s simulated send),
+     ease-out quart/expo curves only, no bounce on the seal. The thanks rises with the flip.
+     Esc or a click on the envelope jumps to the end. The page scrolls the envelope below the sticky nav.
+     A separate always-present status region announces sending and success; «Skriv et nytt kort» is inert until shown.
+     Reduced motion: no movement, the envelope shows its finished front at once.
+ 10. The writing lines use background-attachment:local so they scroll with the text.
+ 11. The card has no resting offset shadow (hard offsets are kept for clickable things on hover). Its edge is a 2px
+     deep-green frame with a printed hairline inside, so it reads on both the green and the white.
+ 12. The column divider and the ruled address lines are 1px hairlines, no side stripes. No gold anywhere.
+ 13. About 850 lines of other pages' CSS removed; nav, util bar, phone menu and footer keep the shared look.
+ 14. Links point to the proposal set (/test/forslag...). Footer «Fredagsbønn» and «Finn fram» point to this page's
+     address side (#kom-innom), which now holds both facts.
+
+  Questions for the board (not invented, left out of the page):
+  - Is there a phone number the mosque wants on the contact page?
+  - Visiting hours: when is the building open to drop-in visitors outside prayer times?
+  - Guided tours, school visits and nikah: do they need booking ahead, and how far ahead?
+  - Should the page promise a reply time? (It still says «Vi svarer så snart vi kan.»)
+-->
+<html lang="no">
+<head>
+<meta charset="utf-8">
+<meta name="robots" content="noindex, nofollow">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Kontakt oss · Center Rahma</title>
+<meta name="description" content="Kontakt Masjid Rahma i Tvetenveien 152A, Oslo: skriv et kort til moskeen, finn fram, eller følg oss på Facebook.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Newsreader:opsz,wght@6..72,400;6..72,500;6..72,600&family=Inter:wght@400;500;600;700&family=Amiri&display=swap" rel="stylesheet">
+<style>
+:root{
+  --green:#062a23; --green-2:#041d18; --emerald:#157a55; --ink:#0d1f1b; --ink-2:#2c3f39;
+  --mist:#eef3f1; --line:#dfe7e3; --rule:#9fb3ab; --field:#6f8a80; --paper:#fbfdfc;
+  --error:#b42318;
+  --m:clamp(20px,6vw,96px);
+  --util:40px; --nav:84px;
+  --out:cubic-bezier(.25,1,.5,1);
+  --out-strong:cubic-bezier(.16,1,.3,1);
+}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--paper);color:var(--ink);font-family:"Inter",system-ui,sans-serif;font-size:17px;line-height:1.55;-webkit-font-smoothing:antialiased;-moz-osx-font-smoothing:grayscale;font-variant-numeric:lining-nums tabular-nums}
+img{display:block;max-width:100%;height:auto}
+a{color:inherit}
+p{margin:0}
+h1,h2,h3{font-family:"Newsreader",Georgia,serif;font-weight:500;letter-spacing:-.015em;margin:0;line-height:1.04;text-wrap:balance}
+[hidden]{display:none !important}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+:focus-visible{outline:3px solid var(--emerald);outline-offset:3px}
+.nv-util :focus-visible,.nv-menu :focus-visible,.ft1 :focus-visible{outline-color:var(--paper)}
+::selection{background:var(--emerald);color:var(--paper)}
+
+/* the one button language: emerald, lifts with a sharp offset block on hover, presses flat */
+.go{display:inline-flex;align-items:center;justify-content:space-between;gap:14px;min-height:50px;padding:0 22px;background:var(--emerald);color:var(--paper);border:0;border-radius:0;font:600 16px/1 "Inter",system-ui,sans-serif;text-decoration:none;cursor:pointer;transition:transform .2s var(--out),box-shadow .2s var(--out),background-color .2s}
+.go:hover,.go:focus-visible{transform:translate(-3px,-3px);box-shadow:3px 3px 0 0 var(--bsh,var(--green))}
+.go:active{transform:none;box-shadow:none;transition-duration:.08s}
+.go span[aria-hidden]{display:inline-block;transition:transform .2s var(--out)}
+.go:hover span[aria-hidden]{transform:translateX(3px)}
+.go.line{background:transparent;color:var(--green);box-shadow:inset 0 0 0 2px var(--green)}
+.go.line:hover,.go.line:focus-visible{box-shadow:inset 0 0 0 2px var(--green),3px 3px 0 0 var(--green)}
+.go[aria-busy="true"]{cursor:progress;background:#0f5f43;transform:none;box-shadow:none}
+
+.skip{position:absolute;left:12px;top:-80px;z-index:999;background:var(--green);color:var(--paper);padding:14px 18px;font:600 15px/1 "Inter",system-ui,sans-serif;text-decoration:none}
+.skip:focus{top:12px;outline:3px solid var(--emerald);outline-offset:2px}
+
+/* ---------- util bar, nav, phone menu (shared look) ---------- */
+.nv-util{height:var(--util);display:flex;align-items:center;justify-content:space-between;gap:24px;padding:0 var(--m);background:var(--green);color:var(--paper);font:500 14px/1 "Inter",system-ui,sans-serif}
+.nv-util a{color:var(--paper);text-decoration:underline;text-underline-offset:3px;display:inline-flex;align-items:center;min-height:32px}
+.nv{position:sticky;top:0;z-index:40;height:var(--nav);display:flex;align-items:center;justify-content:space-between;gap:32px;padding:0 var(--m);background:var(--paper);box-shadow:0 1px 0 var(--line)}
+.nv-brand{display:flex;align-items:center;gap:14px;text-decoration:none;color:var(--ink)}
+.nv-brand img{width:44px;height:auto}
+.nv-brand b{display:block;font-family:"Newsreader",Georgia,serif;font-weight:500;font-size:26px;line-height:1;letter-spacing:-.01em}
+.nv-brand span span{display:block;font-size:14px;font-weight:500;margin-top:4px}
+.navright{display:flex;align-items:center;gap:36px}
+.nv-links{display:flex;align-items:center;gap:30px;list-style:none;margin:0;padding:0}
+.nv-links a{position:relative;display:inline-flex;align-items:center;height:44px;font-size:16px;font-weight:500;color:var(--ink);text-decoration:none}
+.nv-links a::after{content:"";position:absolute;left:0;right:0;bottom:6px;height:2px;background:var(--green);transform:scaleX(0);transform-origin:left;transition:transform .3s var(--out)}
+.nv-links a:hover::after,.nv-links a:focus-visible::after,.nv-links a[aria-current]::after{transform:scaleX(1)}
+.nv-links a[aria-current]{font-weight:600}
+.nv-cta{min-height:46px;padding:0 20px}
+.nv-menubtn{display:none;align-items:center;gap:10px;height:44px;padding:0 14px;border:2px solid var(--green);background:var(--paper);color:var(--green);font:600 15px/1 "Inter",system-ui,sans-serif;cursor:pointer;border-radius:0}
+.nv-burger{display:grid;gap:5px;width:18px}
+.nv-burger i{display:block;height:2px;background:currentColor}
+.nv-menu{display:none}
+.nv-menu.open{display:flex;flex-direction:column;position:fixed;inset:0;z-index:50;background:var(--green);color:var(--paper);padding:20px var(--m) 32px;--bsh:var(--paper);overflow:auto}
+.nv-menu .top{display:flex;justify-content:space-between;align-items:center;height:48px}
+.nv-menu-name{font-family:"Newsreader",Georgia,serif;font-weight:500;font-size:26px}
+.nv-close{display:inline-flex;align-items:center;height:44px;padding:0 14px;border:2px solid var(--paper);background:transparent;color:var(--paper);font:600 15px/1 "Inter",system-ui,sans-serif;cursor:pointer;border-radius:0}
+.nv-menu ul{list-style:none;margin:36px 0 0;padding:0;display:grid;gap:6px}
+.nv-menu ul a{display:block;padding:10px 0;font-family:"Newsreader",Georgia,serif;font-weight:500;font-size:34px;line-height:1.1;color:var(--paper);text-decoration:none}
+.nv-menu-cta{margin-top:28px;min-height:54px;font-size:17px}
+.nv-menu-facts{margin-top:auto;padding-top:32px;font-size:15px;font-weight:500;line-height:1.6}
+@media(max-width:1100px){.nv-links{gap:22px}.navright{gap:24px}}
+@media(max-width:980px){.nv-links,.navright>.nv-cta{display:none}.nv-menubtn{display:inline-flex}}
+@media(max-width:900px){:root{--util:0px}.nv-util{display:none}}
+@media(max-width:600px){:root{--nav:68px}.nv-brand img{width:36px}.nv-brand b{font-size:23px;white-space:nowrap}.nv-brand span span{display:none}}
+@media(max-width:360px){.nv{gap:10px}.nv-brand{gap:10px}.nv-brand img{width:30px}.nv-brand b{font-size:20px}.nv-menubtn{padding:0 10px;gap:8px}}
+
+/* ---------- the page: green field, the postcard straddles into white ---------- */
+.kc{--overlap:clamp(150px,17vw,250px);background:var(--paper)}
+.kc-wrap{max-width:1240px;margin:0 auto}
+.kc-field{background:var(--green);color:var(--paper);padding:clamp(48px,6vw,88px) var(--m) calc(var(--overlap) + clamp(28px,3vw,44px))}
+.kc-head{display:flex;justify-content:space-between;align-items:flex-end;gap:16px 40px;flex-wrap:wrap}
+.kc-head h1{font-size:clamp(44px,4.6vw,68px);line-height:1}
+.kc-lead{font-size:19px;font-weight:500;max-width:40ch}
+.kc-stage{padding:0 var(--m);margin-top:calc(-1 * var(--overlap))}
+
+/* the postcard */
+.card{position:relative;display:grid;grid-template-columns:minmax(0,7fr) minmax(0,5fr);background:var(--paper);color:var(--ink);border:2px solid var(--green)}
+.card::before{content:"";position:absolute;inset:9px;border:1px solid var(--line);pointer-events:none}
+.card-write{position:relative;padding:clamp(30px,3vw,48px) clamp(26px,3vw,48px);display:flex;flex-direction:column;gap:20px}
+.card-side{position:relative;padding:clamp(30px,3vw,48px) clamp(26px,3vw,44px);display:flex;flex-direction:column;gap:28px;box-shadow:inset 1px 0 0 var(--rule)}
+.card-dear{display:flex;justify-content:space-between;align-items:center;gap:16px}
+.card-dear p{font:500 clamp(30px,2.6vw,40px)/1.1 "Newsreader",Georgia,serif}
+.mini{display:none}
+
+/* fields */
+.fld{display:flex;flex-direction:column;gap:8px;min-width:0}
+.fld>label,.fld .lb{font-size:15px;font-weight:600;line-height:1.3}
+.fld input,.fld select{width:100%;min-height:52px;padding:13px 16px;font:400 17px/1.4 "Inter",system-ui,sans-serif;color:var(--ink);background:var(--paper);border:0;border-radius:0;box-shadow:inset 0 0 0 2px var(--field);transition:box-shadow .2s}
+.fld select{appearance:none;-webkit-appearance:none;padding-right:44px;background:var(--paper) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='14' height='9' viewBox='0 0 14 9'%3E%3Cpath d='M1 1l6 6 6-6' fill='none' stroke='%23062a23' stroke-width='2'/%3E%3C/svg%3E") no-repeat right 16px center;cursor:pointer}
+.fld input:focus,.fld select:focus{box-shadow:inset 0 0 0 2px var(--emerald)}
+.fld input:focus-visible,.fld select:focus-visible,.fld textarea:focus-visible{outline:3px solid var(--emerald);outline-offset:2px}
+.write{flex:1;min-height:0}
+.write textarea{display:block;width:100%;height:clamp(200px,26vh,260px);margin:0;padding:8px 8px 0;border:0;border-radius:0;resize:none;overflow:auto;
+  font:400 18px/40px "Inter",system-ui,sans-serif;color:var(--ink);
+  background:repeating-linear-gradient(to bottom,transparent 0 39px,var(--rule) 39px 40px) local,var(--paper);
+  box-shadow:0 0 0 0 transparent;transition:box-shadow .2s}
+.write textarea:focus{background:repeating-linear-gradient(to bottom,transparent 0 39px,var(--emerald) 39px 40px) local,var(--paper)}
+.write textarea::placeholder,.fld input::placeholder{color:#55665f;opacity:1}
+.pair{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.sendrow{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:16px;align-items:end}
+.sendrow .go{min-height:52px}
+.send-note{font-size:15px;font-weight:500;color:var(--ink-2)}
+
+/* designed errors */
+.err{display:flex;gap:8px;align-items:flex-start;color:var(--error);font-size:15px;font-weight:600;line-height:1.4}
+.err:empty{display:none}
+.err::before{content:"";flex:none;width:16px;height:16px;margin-top:2px;background:var(--error);-webkit-mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath d='M8 0L16 15H0z M7 5v5h2V5zm0 6.5v2h2v-2z' fill-rule='evenodd'/%3E%3C/svg%3E") center/contain no-repeat;mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath d='M8 0L16 15H0z M7 5v5h2V5zm0 6.5v2h2v-2z' fill-rule='evenodd'/%3E%3C/svg%3E") center/contain no-repeat}
+.fld.bad input,.fld.bad select{box-shadow:inset 0 0 0 3px var(--error)}
+.fld.bad textarea{box-shadow:0 0 0 3px var(--error);background:repeating-linear-gradient(to bottom,transparent 0 39px,var(--error) 39px 40px) local,var(--paper)}
+.fld.bad>label,.fld.bad .lb{color:var(--error)}
+
+/* failure card: keeps the text, points to the e-mail */
+.fail{border-top:2px solid var(--error);padding:16px 0 0;display:grid;gap:10px}
+.fail:focus{outline:none}
+.fail:focus-visible{outline:3px solid var(--emerald);outline-offset:3px}
+.fail h2{font-size:24px;line-height:1.15;color:var(--error)}
+.fail p{font-size:16px;line-height:1.5}
+.fail-acts{display:flex;flex-wrap:wrap;gap:10px;margin-top:6px}
+
+/* the address side */
+.side-top{display:flex;justify-content:space-between;align-items:flex-start;gap:16px}
+.pmark{width:118px;height:118px;border-radius:50%;box-shadow:inset 0 0 0 2px var(--emerald),inset 0 0 0 7px var(--paper),inset 0 0 0 8px var(--emerald);color:var(--emerald);display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;transform:rotate(-12deg);font-size:13px;line-height:1.3}
+.pmark span{font-weight:700;letter-spacing:.2em}
+.pmark b{font:500 15px/1.2 "Newsreader",Georgia,serif;margin-top:4px;max-width:86px}
+.stamp{width:96px;height:118px;background:var(--green);display:grid;place-items:center;box-shadow:0 0 0 6px var(--paper),0 0 0 7px var(--green);margin:8px}
+.stamp img{width:52px;height:auto}
+.motto{text-align:center;padding:4px 0}
+.verse-ar{font:400 28px/1.7 "Amiri",serif}
+.verse-no{font:italic 500 19px/1.4 "Newsreader",Georgia,serif;margin-top:2px}
+.verse-ref{font-size:14px;font-weight:600;margin-top:6px;color:var(--ink-2)}
+.to{margin-top:auto;font-style:normal}
+.card-side{scroll-margin-top:calc(var(--nav) + 16px)}
+.to-lines{display:grid}
+.to-lines span{display:block;padding:8px 0 4px;border-bottom:1px solid var(--rule);font:500 24px/1.3 "Newsreader",Georgia,serif}
+.to-lines span:first-child{font-weight:600}
+.to-fri{margin-top:14px;font-size:16px;line-height:1.45}
+.to-fri b{font-weight:600}
+.to-links{display:flex;flex-wrap:wrap;gap:0 22px;margin-top:6px;font-size:16px;font-weight:600}
+.to-links a{display:inline-flex;align-items:center;gap:6px;min-height:44px;text-decoration:underline;text-decoration-thickness:1.5px;text-underline-offset:5px}
+.to-links a:hover{text-decoration-thickness:2.5px}
+
+.kc-else{padding:28px var(--m) clamp(80px,9vw,128px);font-size:17px}
+.kc-else p{max-width:1240px;margin:0 auto}
+.kc-else p{line-height:2}
+.kc-else a{text-decoration:underline;text-decoration-thickness:1.5px;text-underline-offset:5px;font-weight:600;padding:12px 0}
+.kc-else a:hover{text-decoration-thickness:2.5px}
+
+/* leaving the table: one short ease-out move */
+.card.leaving{animation:cardOut .3s var(--out) both}
+@keyframes cardOut{to{opacity:0;transform:translateY(16px) scale(.97)}}
+
+/* ---------- the envelope: about 2.4 s, once, ease-out only ---------- */
+.env{padding:1px 0 8px;cursor:pointer;scroll-margin-top:calc(var(--nav) + 16px)}
+.env:focus{outline:none}
+.env-box{width:min(540px,100%);margin:calc(min(540px,100%) * .42) auto 0;perspective:1600px;container-type:inline-size}
+.env-card{position:relative;aspect-ratio:600/380;transform-style:preserve-3d}
+.env-back,.env-front{position:absolute;inset:0;backface-visibility:hidden;-webkit-backface-visibility:hidden}
+.env-lining,.env-pocket{position:absolute;inset:0;width:100%;height:100%;display:block}
+.env-lining{z-index:1}
+.env-back::after{content:"";position:absolute;inset:0;z-index:7;box-shadow:inset 0 0 0 2px var(--green);pointer-events:none}
+.env-pocket{z-index:4}
+.env-sheet{position:absolute;z-index:3;left:8%;width:84%;top:5%;height:86%;padding:6% 7%;background:var(--paper);color:var(--ink);transform:translateY(-82%);box-shadow:0 0 0 1px var(--line)}
+.env-dear{font-family:"Newsreader",Georgia,serif;font-weight:500;font-size:5.4cqw;line-height:1.1}
+.env-msg{margin-top:3cqw;font-size:3cqw;line-height:1.55;overflow:hidden;max-height:9.4em;overflow-wrap:anywhere}
+.env-from{margin-top:3cqw;font-size:3.2cqw;font-weight:600}
+.env-flap{position:absolute;left:0;top:0;width:100%;height:57.9%;transform-origin:50% 0;transform:rotateX(180deg);z-index:2}
+.env-flap svg{display:block;width:100%;height:100%}
+.env-seal{position:absolute;z-index:6;left:50%;top:56.8%;width:11%;aspect-ratio:1;transform:translate(-50%,-50%);opacity:0}
+.env-seal svg{display:block;width:100%;height:100%}
+.env-front{transform:rotateY(180deg);background:var(--paper);color:var(--ink);outline:3px solid var(--emerald);outline-offset:-3px}
+.env-addr{position:absolute;left:34%;top:46%;display:grid;gap:.8cqw;font-size:4.4cqw;line-height:1.15;font-weight:500}
+.env-addr b{font-family:"Newsreader",Georgia,serif;font-weight:500;font-size:6.4cqw}
+.env-stamp{position:absolute;right:6%;top:9%;width:15%;aspect-ratio:5/6;background:var(--green);display:grid;place-items:center;opacity:0}
+.env-stamp img{width:58%;height:auto}
+.env-date{position:absolute;left:6%;top:11%;font-size:3.6cqw;font-weight:600;opacity:0}
+.env-thanks{margin:28px auto 0;max-width:540px;text-align:center;opacity:0}
+.env-thanks p{margin:0 0 18px;font-size:19px;line-height:1.5;text-wrap:balance}
+.env-thanks b{font-family:"Newsreader",Georgia,serif;font-weight:500;font-size:28px;display:block;line-height:1.15;margin-bottom:4px}
+.env-skip{font-size:14px;font-weight:500;color:var(--ink-2);text-align:center;margin-top:10px}
+.env.done .env-skip{visibility:hidden}
+.env.run .env-sheet{animation:envSheet .55s 0s var(--out) both}
+.env.run .env-flap{animation:envFlap .4s .55s var(--out) both}
+.env.run .env-seal{animation:envSeal .25s .95s var(--out) both}
+.env.run .env-card{animation:envFlip .6s 1.2s var(--out-strong) both}
+.env.run .env-thanks{animation:envUp .5s 1.3s var(--out) both}
+.env.run .env-stamp{animation:envPop .25s 1.75s var(--out) both}
+.env.run .env-date{animation:envFade .2s 1.9s var(--out) both}
+@keyframes envSheet{from{transform:translateY(-82%)}to{transform:translateY(9%)}}
+@keyframes envFlap{0%{transform:rotateX(180deg);z-index:2}1%{z-index:5}100%{transform:rotateX(0);z-index:5}}
+@keyframes envSeal{from{opacity:0;transform:translate(-50%,-50%) scale(1.35)}to{opacity:1;transform:translate(-50%,-50%) scale(1)}}
+@keyframes envFlip{from{transform:rotateY(0)}to{transform:rotateY(180deg)}}
+@keyframes envPop{from{opacity:0;transform:scale(1.3)}to{opacity:1;transform:none}}
+@keyframes envFade{from{opacity:0}to{opacity:1}}
+@keyframes envUp{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
+/* the end state: after the run, on Esc or a click, and with reduced motion */
+.env.done *{animation:none !important}
+.env.done .env-card{transform:rotateY(180deg)}
+.env.done .env-stamp,.env.done .env-date,.env.done .env-thanks{opacity:1}
+.env.done{cursor:default}
+
+/* ---------- footer (shared look) ---------- */
+.ft1{background:var(--green);color:var(--paper);font-size:16px;line-height:1.5;--bsh:var(--paper)}
+:where(.ft1) a{color:inherit}
+.ft1-top{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:48px;padding:clamp(64px,7vw,104px) var(--m) clamp(56px,6vw,88px)}
+.ft-mark{display:inline-flex;align-items:center;gap:18px;text-decoration:none}
+.ft-mark img{width:52px;height:auto}
+.ft-mark b{display:block;font-family:"Newsreader",Georgia,serif;font-weight:500;font-size:34px;line-height:1.05;letter-spacing:-.01em}
+.ft-mark span span{display:block;font-size:15px;font-weight:500;margin-top:4px}
+.ft1-acts{display:flex;flex-wrap:wrap;gap:10px;margin-top:32px}
+.ft1-acts .go{min-height:48px;padding:0 20px}
+.ft1-pri{background:var(--paper);color:var(--green)}
+.ft1-sec{background:transparent;color:var(--paper);box-shadow:inset 0 0 0 2px var(--paper)}
+.ft1-sec:hover,.ft1-sec:focus-visible{box-shadow:inset 0 0 0 2px var(--paper),3px 3px 0 0 var(--paper)}
+.ft-cols{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:32px}
+.ft-h{font-family:"Inter",system-ui,sans-serif;font-size:15px;font-weight:600;line-height:1.3;margin:0 0 12px;letter-spacing:0}
+.ft-cols ul{list-style:none;margin:0;padding:0;display:grid;gap:2px}
+.ft-cols a{display:inline-flex;align-items:center;min-height:44px;font-size:17px;font-weight:500;text-decoration:underline;text-decoration-color:transparent;text-decoration-thickness:2px;text-underline-offset:5px;transition:text-decoration-color .2s}
+.ft-cols a:hover{text-decoration-color:currentColor}
+.ft1-bot{background:var(--green-2);padding:20px var(--m)}
+.ft-legal{display:flex;flex-wrap:wrap;gap:6px 28px;font-size:14px;font-weight:500}
+.ft-legal a{text-decoration:underline;text-underline-offset:3px}
+.ft1 :focus-visible{outline:3px solid var(--paper);outline-offset:3px}
+
+/* ---------- tablet ---------- */
+@media(max-width:980px){
+  .card{grid-template-columns:minmax(0,1fr)}
+  .card-side{box-shadow:inset 0 1px 0 var(--rule);display:grid;grid-template-columns:auto minmax(0,1fr);gap:24px 40px;align-items:start}
+  .side-top{grid-column:1;grid-row:1 / span 2;flex-direction:column;align-items:center}
+  .motto{grid-column:2;text-align:left}
+  .to{grid-column:2;margin-top:0}
+  .ft1-top{grid-template-columns:1fr;gap:44px}
+}
+/* ---------- phone: start with the writing ---------- */
+@media(max-width:700px){
+  .kc{--overlap:96px}
+  .kc-field{padding:40px var(--m) calc(var(--overlap) + 28px)}
+  .kc-head h1{font-size:44px}
+  .kc-lead{font-size:18px}
+  .kc-stage{padding:0 12px}
+  .card-write{padding:24px 20px 26px;gap:18px}
+  .card-side{display:flex;align-items:stretch;padding:26px 20px 30px;gap:22px}
+  .side-top{display:none}
+  .mini{display:block;flex:none;padding:4px 4px 0 0}
+  .mini .stamp{width:40px;height:50px;margin:0;box-shadow:0 0 0 3px var(--paper),0 0 0 4px var(--green)}
+  .mini .stamp img{width:22px}
+  .card-dear p{font-size:30px}
+  .to{order:1}
+  .motto{order:2;text-align:center;padding-top:6px;border-top:1px solid var(--line)}
+  .verse-ar{font-size:26px}
+  .to-lines span{font-size:22px}
+  .pair{grid-template-columns:1fr}
+  .sendrow{grid-template-columns:1fr}
+  .sendrow .go{width:100%}
+  .write textarea{height:200px}
+  .kc-else{padding:24px var(--m) 72px}
+  .ft-cols{grid-template-columns:1fr 1fr;gap:28px 20px}
+  .ft-cols>div:last-child{grid-column:1/-1}
+  .ft-mark b{font-size:28px}
+  .ft-mark img{width:44px}
+  .ft1-top{padding:56px var(--m) 48px}
+  .ft1-acts .go{flex:1}
+  .ft-legal{flex-direction:column}
+}
+@media(prefers-reduced-motion:reduce){
+  *,*::before,*::after{transition:none !important;animation:none !important;scroll-behavior:auto !important}
+  .env.run .env-card{transform:rotateY(180deg)}
+  .env.run .env-stamp,.env.run .env-date,.env.run .env-thanks{opacity:1}
+  .go:hover,.go:focus-visible{transform:none}
+}
+</style>
+</head>
+<body>
+<a class="skip" href="#top">Hopp til innholdet</a>
+<div class="nv-util" aria-label="Kort om moskeen">
+  <span>Masjid Rahma · Tvetenveien 152A, 0671 Oslo</span>
+  <span>Fredagsbønn: khutbah 13:00 · bønn 13:20</span>
+  <a href="mailto:post@centerrahma.no">post@centerrahma.no</a>
+</div>
+<header class="nv" id="nv">
+  <a class="nv-brand" href="/test/forslag" aria-label="Center Rahma, til forsiden">
+    <img src="/test/img/rahma-logo.png" width="601" height="640" alt="">
+    <span><b>Center Rahma</b><span>Moské og læringssenter</span></span>
+  </a>
+  <div class="navright">
+    <nav aria-label="Hovedmeny">
+      <ul class="nv-links">
+        <li><a href="/test/forslag">Hjem</a></li>
+        <li><a href="/test/forslag/arrangementer">Arrangementer</a></li>
+        <li><a href="/test/forslag/stott-oss">Støtt oss</a></li>
+        <li><a href="/test/forslag/kontakt-oss" aria-current="page">Kontakt oss</a></li>
+      </ul>
+    </nav>
+    <a class="go nv-cta" href="/test/forslag/blimedlem">Bli medlem <span aria-hidden="true">→</span></a>
+    <button class="nv-menubtn" type="button" aria-expanded="false" aria-controls="meny"><span class="nv-burger" aria-hidden="true"><i></i><i></i></span>Meny</button>
+  </div>
+</header>
+
+<div class="menu nv-menu" id="meny" role="dialog" aria-modal="true" aria-label="Meny">
+  <div class="top"><span class="nv-menu-name">Center Rahma</span><button class="nv-close" type="button" data-close>Lukk</button></div>
+  <ul>
+    <li><a href="/test/forslag">Hjem</a></li>
+    <li><a href="/test/forslag/arrangementer">Arrangementer</a></li>
+    <li><a href="/test/forslag/stott-oss">Støtt oss</a></li>
+    <li><a href="/test/forslag/kontakt-oss" aria-current="page">Kontakt oss</a></li>
+  </ul>
+  <a class="go nv-menu-cta" href="/test/forslag/blimedlem">Bli medlem <span aria-hidden="true">→</span></a>
+  <p class="nv-menu-facts">Tvetenveien 152A, 0671 Oslo<br>Fredagsbønn: khutbah 13:00 · bønn 13:20</p>
+</div>
+
+<main id="top" class="kc" tabindex="-1">
+  <div class="kc-field">
+    <div class="kc-wrap kc-head">
+      <h1>Kontakt oss</h1>
+      <p class="kc-lead">Skriv et kort til moskeen, eller kom innom i Tvetenveien.</p>
+    </div>
+  </div>
+
+  <div class="kc-stage">
+    <div class="kc-wrap">
+      <!-- The mockup sends nothing; the live site posts to /api/contact. ?feil=1 shows the failure card. -->
+      <form class="card" id="kort" action="mailto:post@centerrahma.no" method="post" novalidate aria-label="Kort til Masjid Rahma">
+        <div class="card-write">
+          <div class="card-dear">
+            <p>Til Masjid Rahma,</p>
+            <span class="mini" aria-hidden="true"><span class="stamp"><img src="/test/img/rahma-logo-hvit.png" width="438" height="600" alt=""></span></span>
+          </div>
+
+          <div class="fld write" data-f="message">
+            <label for="f-msg">Kortet ditt</label>
+            <textarea id="f-msg" name="message" aria-describedby="e-msg" placeholder="Skriv her …"></textarea>
+            <p class="err" id="e-msg"></p>
+          </div>
+
+          <div class="pair">
+            <div class="fld" data-f="name">
+              <label for="f-name">Hilsen (navnet ditt)</label>
+              <input id="f-name" name="name" autocomplete="name" aria-describedby="e-name">
+              <p class="err" id="e-name"></p>
+            </div>
+            <div class="fld" data-f="email">
+              <label for="f-mail">E-post, så vi kan svare deg</label>
+              <input id="f-mail" name="email" type="email" inputmode="email" autocomplete="email" spellcheck="false" aria-describedby="e-mail">
+              <p class="err" id="e-mail"></p>
+            </div>
+          </div>
+
+          <div class="sendrow">
+            <div class="fld">
+              <label for="f-topic">Emne</label>
+              <select id="f-topic" name="topic"><option>Generell henvendelse</option><option>Guidede turer</option><option>Skolebesøk</option><option>Nikah-tjenester</option></select>
+            </div>
+            <button class="go" type="submit" data-send><span data-send-label>Send kortet</span> <span aria-hidden="true">→</span></button>
+          </div>
+          <p class="send-note">Vi svarer så snart vi kan.</p>
+
+          <div class="fail" role="alert" tabindex="-1" data-fail hidden>
+            <h2>Kortet kom ikke fram</h2>
+            <p>Noe gikk galt underveis. Teksten din ligger fortsatt i kortet. Prøv igjen, eller send den som e-post til <b>post@centerrahma.no</b>.</p>
+            <div class="fail-acts">
+              <button class="go" type="submit">Prøv igjen <span aria-hidden="true">→</span></button>
+              <a class="go line" href="mailto:post@centerrahma.no" data-fail-mail>Send som e-post</a>
+            </div>
+          </div>
+        </div>
+
+        <div class="card-side" id="kom-innom">
+          <div class="side-top" aria-hidden="true">
+            <p class="pmark"><span>OSLO</span><b data-mark-date>1. desember 2026</b></p>
+            <span class="stamp"><img src="/test/img/rahma-logo-hvit.png" width="438" height="600" alt=""></span>
+          </div>
+          <figure class="motto" aria-label="Koranen 15:46" style="margin:0">
+            <p class="verse-ar" lang="ar" dir="rtl">ٱدْخُلُوهَا بِسَلَٰمٍ ءَامِنِينَ</p>
+            <p class="verse-no">«Gå inn i den i fred og trygghet.»</p>
+            <figcaption class="verse-ref">Koranen 15:46</figcaption>
+          </figure>
+          <address class="to">
+            <span class="sr">Adresse: </span>
+            <span class="to-lines"><span>Masjid Rahma</span><span>Tvetenveien 152A</span><span>0671 Oslo</span></span>
+            <p class="to-fri"><b>Fredagsbønn:</b> khutbah 13:00, bønn 13:20</p>
+            <p class="to-links">
+              <a href="https://www.google.com/maps/dir/?api=1&amp;destination=Tvetenveien+152A,+0671+Oslo" target="_blank" rel="noopener noreferrer">Veibeskrivelse<span class="sr"> (åpnes i ny fane)</span> <span aria-hidden="true">↗</span></a>
+              <a href="https://www.centerrahma.no/Bonnetider_2026.pdf">Bønnetider 2026 (PDF)</a>
+            </p>
+          </address>
+        </div>
+      </form>
+
+      <div class="env" tabindex="-1" aria-label="Kortet ditt er sendt" data-env hidden>
+        <div class="env-box" aria-hidden="true">
+          <div class="env-card">
+            <div class="env-back">
+              <svg class="env-lining" viewBox="0 0 600 380" preserveAspectRatio="none"><rect width="600" height="380" fill="#0a4439"/></svg>
+              <div class="env-sheet">
+                <p class="env-dear">Til Masjid Rahma,</p>
+                <p class="env-msg" data-env-msg></p>
+                <p class="env-from" data-env-from></p>
+              </div>
+              <svg class="env-pocket" viewBox="0 0 600 380" preserveAspectRatio="none"><path d="M0,0 L300,196 L600,0 V380 H0 Z" fill="#fff"/><path d="M0,0 L300,196 L600,0" fill="none" stroke="#9fb3ab" stroke-width="2" vector-effect="non-scaling-stroke"/><path d="M0,380 L258,224 M600,380 L342,224" fill="none" stroke="#9fb3ab" stroke-width="1.5" vector-effect="non-scaling-stroke"/></svg>
+              <div class="env-flap"><svg viewBox="0 0 600 220" preserveAspectRatio="none"><path d="M0,0 H600 L300,216 Z" fill="#f3f7f5"/><path d="M0,0 L300,216 L600,0" fill="none" stroke="#062a23" stroke-width="2" vector-effect="non-scaling-stroke"/></svg></div>
+              <span class="env-seal"><svg viewBox="0 0 60 60"><rect width="60" height="60" fill="#062a23"/><path d="M30.0,13.0L35.0,18.0L42.0,18.0L42.0,25.0L47.0,30.0L42.0,35.0L42.0,42.0L35.0,42.0L30.0,47.0L25.0,42.0L18.0,42.0L18.0,35.0L13.0,30.0L18.0,25.0L18.0,18.0L25.0,18.0Z" fill="#fff"/></svg></span>
+            </div>
+            <div class="env-front">
+              <div class="env-addr"><b>Masjid Rahma</b><span>Tvetenveien 152A</span><span>0671 Oslo</span></div>
+              <span class="env-stamp"><img src="/test/img/rahma-logo-hvit.png" width="438" height="600" alt=""></span>
+              <span class="env-date">Oslo <b data-env-date></b></span>
+            </div>
+          </div>
+        </div>
+        <p class="env-skip" aria-hidden="true">Trykk Esc eller på konvolutten for å hoppe over.</p>
+        <div class="env-thanks" data-env-thanks-box>
+          <p><b data-env-thanks>Takk!</b>Kortet ditt er sendt. Vi svarer så snart vi kan.</p>
+          <button type="button" class="go" data-env-again>Skriv et nytt kort <span aria-hidden="true">→</span></button>
+        </div>
+      </div>
+      <p class="sr" role="status" aria-live="polite" data-live></p>
+    </div>
+  </div>
+
+  <div class="kc-else">
+    <p>Heller e-post? Skriv til <a href="mailto:post@centerrahma.no">post@centerrahma.no</a>, eller følg oss på <a href="https://www.facebook.com/masjidrahma" target="_blank" rel="noopener noreferrer">Facebook<span class="sr"> (åpnes i ny fane)</span></a>.</p>
+  </div>
+</main>
+
+<footer class="ft1" id="bunn">
+  <div class="ft1-top">
+    <div class="ft1-id">
+      <a class="ft-mark" href="/test/forslag" aria-label="Center Rahma, til forsiden">
+        <img src="/test/img/rahma-logo-hvit.png" width="438" height="600" alt="">
+        <span><b>Center Rahma</b><span>Masjid Rahma, Tvetenveien 152A, 0671 Oslo</span></span>
+      </a>
+      <div class="ft1-acts">
+        <a class="go ft1-pri" href="/test/forslag/stott-oss">Støtt oss <span aria-hidden="true">→</span></a>
+        <a class="go ft1-sec" href="/test/forslag/blimedlem">Bli medlem <span aria-hidden="true">→</span></a>
+      </div>
+    </div>
+    <nav class="ft-cols" aria-label="Bunnmeny">
+      <div>
+        <h2 class="ft-h">Moskeen</h2>
+        <ul>
+          <li><a href="https://www.centerrahma.no/Bonnetider_2026.pdf" download="Bønnetider 2026.pdf">Bønnetider 2026</a></li>
+          <li><a href="/test/forslag/kontakt-oss#kom-innom">Fredagsbønn</a></li>
+          <li><a href="/test/forslag/kontakt-oss#kom-innom">Finn fram</a></li>
+          <li><a href="https://www.centerrahma.no/heritage">Om oss</a></li>
+        </ul>
+      </div>
+      <div>
+        <h2 class="ft-h">Fellesskapet</h2>
+        <ul>
+          <li><a href="/test/forslag/arrangementer">Arrangementer</a></li>
+          <li><a href="/test/forslag/blimedlem">Bli medlem</a></li>
+        </ul>
+      </div>
+      <div>
+        <h2 class="ft-h">Kontakt</h2>
+        <ul>
+          <li><a href="mailto:post@centerrahma.no">post@centerrahma.no</a></li>
+          <li><a href="/test/forslag/kontakt-oss" aria-current="page">Kontakt oss</a></li>
+          <li><a href="/test/forslag/stott-oss">Støtt oss</a></li>
+          <li><a href="https://www.facebook.com/masjidrahma" target="_blank" rel="noopener noreferrer">Facebook<span class="sr"> (åpnes i ny fane)</span></a></li>
+        </ul>
+      </div>
+    </nav>
+  </div>
+  <div class="ft1-bot">
+    <div class="ft-legal">
+      <span>© 2026 Center Rahma · Org.nr. 974 444 216</span>
+      <span>Bønnetider fra iBønn</span>
+      <span>Nettsiden er laget av <a href="https://www.idweb.no" target="_blank" rel="noopener noreferrer">IDweb</a></span>
+    </div>
+  </div>
+</footer>
+
+<script>
+(function(){
+  /* phone menu: opens, closes on Lukk, a link, or Esc; focus returns to the button */
+  var kzMenu=document.getElementById('meny'), kzOpen=document.querySelector('[aria-controls="meny"]');
+  function kzSet(o){kzMenu.classList.toggle('open',o);kzOpen.setAttribute('aria-expanded',o);if(o){kzMenu.querySelector('[data-close]').focus();}else{kzOpen.focus();}}
+  kzOpen.addEventListener('click',function(){kzSet(true)});
+  kzMenu.addEventListener('click',function(e){if(e.target.closest('[data-close]')||e.target.closest('a'))kzSet(false)});
+
+  /* postmark shows today's date */
+  var md=document.querySelector('[data-mark-date]'); if(md)md.textContent=new Date().toLocaleDateString('nb-NO',{day:'numeric',month:'long',year:'numeric'});
+
+  var f=document.getElementById('kort'), env=document.querySelector('[data-env]'), live=document.querySelector('[data-live]');
+  var sendBtn=f.querySelector('[data-send]'), sendLbl=f.querySelector('[data-send-label]'), fail=f.querySelector('[data-fail]');
+  var thanksBox=env.querySelector('[data-env-thanks-box]');
+  var RM=matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var FAIL=new URLSearchParams(location.search).get('feil')==='1';
+  var tried=false, busy=false, endTimer=0;
+  function q(s){return env.querySelector(s);}
+
+  /* validation: one Norwegian line under each field */
+  var rules={
+    message:function(v){return v.trim()?'':'Skriv noen ord på kortet før du sender det.';},
+    name:function(v){return v.trim()?'':'Skriv navnet ditt, så vet vi hvem kortet er fra.';},
+    email:function(v){v=v.trim(); if(!v)return 'Skriv e-postadressen din, så vi kan svare deg.';
+      return /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(v)?'':'Sjekk e-postadressen. Den trenger @ og et domene, for eksempel navn@domene.no.';}
+  };
+  function check(name){
+    var el=f.elements[name], box=f.querySelector('[data-f="'+name+'"]'), msg=rules[name](el.value);
+    box.classList.toggle('bad',!!msg); box.querySelector('.err').textContent=msg;
+    if(msg)el.setAttribute('aria-invalid','true'); else el.removeAttribute('aria-invalid');
+    return msg?el:null;
+  }
+  function checkAll(){var first=null;['message','name','email'].forEach(function(n){var b=check(n); if(b&&!first)first=b;});return first;}
+  ['message','name','email'].forEach(function(n){
+    var el=f.elements[n];
+    el.addEventListener('input',function(){if(tried||el.hasAttribute('aria-invalid'))check(n);});
+    el.addEventListener('blur',function(){if(tried&&el.value)check(n);});
+  });
+
+  function setBusy(on){
+    busy=on; sendLbl.textContent=on?'Sender kortet …':'Send kortet';
+    if(on){sendBtn.setAttribute('aria-busy','true');sendBtn.setAttribute('aria-disabled','true');live.textContent='Sender kortet …';}
+    else{sendBtn.removeAttribute('aria-busy');sendBtn.removeAttribute('aria-disabled');}
+  }
+  function showFail(){
+    var g=function(n){return f.elements[n].value;};
+    var body=g('message')+'\n\nHilsen '+g('name')+' ('+g('email')+')';
+    fail.querySelector('[data-fail-mail]').href='mailto:post@centerrahma.no?subject='+encodeURIComponent(g('topic'))+'&body='+encodeURIComponent(body);
+    live.textContent='';
+    fail.hidden=false; fail.focus();
+  }
+  function navH(){return document.getElementById('nv').offsetHeight;}
+  function toY(el){var y=el.getBoundingClientRect().top+window.scrollY-navH()-16; window.scrollTo({top:Math.max(0,y),behavior:RM?'auto':'smooth'});}
+
+  function finish(){
+    clearTimeout(endTimer); env.classList.add('done'); thanksBox.inert=false;
+  }
+  function run(){
+    f.classList.remove('leaving'); f.hidden=true; env.hidden=false; thanksBox.inert=true;
+    env.classList.remove('run','done'); void env.offsetWidth; env.classList.add('run');
+    toY(env); env.focus({preventScroll:true});
+    if(RM){finish();} else {endTimer=setTimeout(finish,2150);}
+  }
+  function send(){
+    var msg=f.elements.message.value, nm=f.elements.name.value.trim(), first=nm.split(/\s+/)[0];
+    q('[data-env-msg]').textContent=msg.length>160?msg.slice(0,160)+' …':msg;
+    q('[data-env-from]').textContent='Hilsen '+nm;
+    q('[data-env-thanks]').textContent='Takk'+(first?', '+first:'')+'!';
+    q('[data-env-date]').textContent=new Date().toLocaleDateString('nb-NO',{day:'2-digit',month:'2-digit',year:'2-digit'});
+    live.textContent='Takk'+(first?', '+first:'')+'! Kortet ditt er sendt. Vi svarer så snart vi kan.';
+    if(RM){run();return;}
+    f.classList.add('leaving'); setTimeout(run,300);
+  }
+
+  f.addEventListener('submit',function(e){
+    e.preventDefault();
+    if(busy)return;
+    tried=true;
+    var bad=checkAll();
+    if(bad){fail.hidden=true; bad.focus(); return;}
+    fail.hidden=true; setBusy(true);
+    setTimeout(function(){setBusy(false); if(FAIL){showFail();return;} send();}, RM?400:900);
+  });
+
+  /* skip to the end: a click on the envelope, or Esc */
+  env.addEventListener('click',function(e){if(!e.target.closest('[data-env-again]')&&!env.classList.contains('done'))finish();});
+  document.addEventListener('keydown',function(e){
+    if(e.key!=='Escape')return;
+    if(kzMenu.classList.contains('open')){setTimeout(function(){kzSet(false)},0);return;}
+    if(!env.hidden&&!env.classList.contains('done'))finish();
+  });
+
+  q('[data-env-again]').addEventListener('click',function(){
+    clearTimeout(endTimer); env.hidden=true; env.classList.remove('run','done');
+    f.reset(); tried=false; ['message','name','email'].forEach(function(n){var b=f.querySelector('[data-f="'+n+'"]');b.classList.remove('bad');b.querySelector('.err').textContent='';f.elements[n].removeAttribute('aria-invalid');});
+    live.textContent=''; f.hidden=false; toY(f); f.elements.message.focus({preventScroll:true});
+  });
+})();
+</script>
+</body>
+</html>
