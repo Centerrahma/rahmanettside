@@ -266,6 +266,17 @@ h1,h2,h3{font-family:"Newsreader",Georgia,serif;font-weight:500;margin:0;letter-
   *{transition:none !important;animation:none !important}
   .go:hover,.go:focus-visible{transform:none;box-shadow:4px 4px 0 0 var(--bsh,var(--green))}
 }
+
+/* round 2: buttons on dark are white; a compact «Støtt oss» beside Meny on phones */
+.go.light{background:#fbfdfc;color:#062a23;--bsh:#157a55}
+.nv-give{display:none}
+@media(max-width:980px){.nv-give{display:inline-flex;align-items:center;min-height:44px;padding:0 14px;border:2px solid #062a23;background:#fbfdfc;color:#062a23;font:600 15px/1 "Inter",system-ui,sans-serif;text-decoration:none;white-space:nowrap}.nv-give:hover{background:#062a23;color:#fbfdfc}}
+@media(max-width:980px){.navright{gap:8px !important}.nv-give{padding:0 12px;font-size:14px}}
+@media(max-width:430px){.nv-give{padding:0 10px}.menubtn{padding:0 10px !important;gap:8px !important}}
+@media(max-width:430px){.nv{gap:10px}.nv-brand{gap:10px}.nv-brand img{width:32px}.nv-brand b{font-size:21px}}
+@media(max-width:360px){.nv-brand img{width:30px}.nv-brand b{font-size:20px}}
+@media(max-width:430px){.menubtn{width:44px;padding:0 !important;justify-content:center}.menubtn .mtxt{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}}
+@media(max-width:359px){.nv-give{display:none}}
 </style>
 </head>
 <body>
@@ -290,7 +301,7 @@ h1,h2,h3{font-family:"Newsreader",Georgia,serif;font-weight:500;margin:0;letter-
       </ul>
     </nav>
     <span class="here" aria-current="page">Bli medlem</span>
-    <button class="menubtn" type="button" aria-expanded="false" aria-controls="meny"><span class="nv-burger" aria-hidden="true"><i></i><i></i></span>Meny</button>
+    <a class="nv-give" href="/test/forslag/stott-oss">Støtt oss</a><button class="menubtn" type="button" aria-expanded="false" aria-controls="meny"><span class="nv-burger" aria-hidden="true"><i></i><i></i></span><span class="mtxt">Meny</span></button>
   </div>
 </header>
 
@@ -393,7 +404,7 @@ h1,h2,h3{font-family:"Newsreader",Georgia,serif;font-weight:500;margin:0;letter-
         <span><b>Center Rahma</b><span>Masjid Rahma, Tvetenveien 152A, 0671 Oslo</span></span>
       </a>
       <div class="ft-acts">
-        <a class="go" href="/test/forslag/stott-oss">Støtt oss <span aria-hidden="true">→</span></a>
+        <a class="go light" href="/test/forslag/stott-oss">Støtt oss <span aria-hidden="true">→</span></a>
         <span class="here" aria-current="page">Bli medlem</span>
       </div>
     </div>

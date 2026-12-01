@@ -2,6 +2,7 @@
   "version": "0.0.1",
   "configurations": [
     { "name": "app",     "runtimeExecutable": "npm", "runtimeArgs": ["run", "start"], "port": 3000 },
-    { "name": "app-dev", "runtimeExecutable": "npm", "runtimeArgs": ["run", "dev"],   "port": 3001, "autoPort": true }
+    { "name": "app-dev", "runtimeExecutable": "npm", "runtimeArgs": ["run", "dev"],   "port": 3001, "autoPort": true },
+    { "name": "test-static", "runtimeExecutable": "python", "runtimeArgs": ["-m", "http.server", "8765", "--bind", "127.0.0.1", "--directory", "public"], "port": 8765 }
   ]
 }

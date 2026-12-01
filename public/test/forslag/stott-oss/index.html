@@ -5,47 +5,37 @@
 <meta name="robots" content="noindex, nofollow">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Støtt oss · Center Rahma</title>
-<meta name="description" content="Støtt Masjid Rahma: bli fast giver med Vipps 43392, gi én gang med Vipps 77811, eller få kontonummeret på e-post.">
+<meta name="description" content="Støtt Center Rahma: fast månedlig beløp med Vipps 43392, doner med Vipps 77811, eller få kontonummeret på e-post.">
 <!--
-  FORSLAG: Støtt oss (2026-12-01). Built from public/test/stott-oss/index.html after the impeccable critique.
+  FORSLAG: Støtt oss, round 2 (2026-12-01). Built from public/test/stott-oss/index.html after the impeccable critique,
+  then changed after the owner's round-2 feedback.
 
-  Decisions taken (the owner said "just make it"):
-  1. ONE JOINED BLOCK replaces the three equal boxes. Monthly giving (Vipps 43392) is the large left part with the
-     only filled emerald button. One-off (Vipps 77811) is the narrower part beside it; bank is a slim strip across
-     the bottom. Both have outline buttons.
-     The parts are joined by 2px deep-green rules (grid gaps), no tinted tiles, no floating cards.
-  2. Monthly is primary by making the other two smaller, not by making 43392 bigger: 43392 tops out at 64px
-     (same as before), 77811 is 40px. No huge letters.
-  3. The block straddles the deep green field and the white page (green to white), so the verse and the ways to
-     give read as one place. The heading sits left, the verse right: no centred stack. No arch (the owner chose
-     the no-arch Støtt oss, and no repeated house motif).
-  4. Verse 3:92 kept complete and unchanged, Arabic and Norwegian; the translation is capped at 60ch.
-  5. Both QR codes render in the same 136px white square (both files have the same ~10% quiet zone, so equal
-     boxes look equal). vipps-qr.png is transparent, so it gets a real white backing. QR codes hide under 761px,
-     where people are already on the phone that has Vipps.
-  6. Filler sub-lines replaced with copy drawn from the page: monthly is tied to the monthly running costs the
-     page already names (lys, varme, husleie); one-off is described as "uten fast avtale"; bank keeps the
-     page's own "Skriv til oss, så sender vi kontonummeret" text.
-  7. Bank: no account number exists in the source, so none is shown. The route is honest: the button says
-     «Få kontonummeret på e-post» and opens the existing mailto.
-  8. Copy buttons: a role="status" region is in the DOM from load, so "Kopiert" is announced. Fallback chain:
-     Clipboard API, then execCommand('copy'), then the number is selected on the page with a message telling the
-     visitor how to copy it. Nothing throws if the clipboard is missing.
-  9. Nothing lifts unless it is clickable: the panels are static; buttons lift with the hard offset shadow.
- 10. «Gaven din går hit»: one large photo (bønnesalen) and two smaller ones (skole, Ung Rahma), not three
-     equal tiles. Routes are NOT tied to causes, because the page does not say which number funds what.
- 11. Org.nr. written as 974 444 216 everywhere, the footer included.
- 12. A closing line before the footer: thanks, and where to ask about a gift (post@centerrahma.no).
- 13. Focus: white 3px rings on deep green, deep-green rings on white. Skip link kept. ~850 lines of other
-     pages' CSS dropped (no gold left in the file). Nav and footer point to /test/forslag/...
+  Decisions:
+  1. Page order: the green field (h1 + support line + verse 3:92), the joined block with the three routes, a short
+     thank-you with the e-mail line, the footer. «Gaven din går hit» and its photos are removed.
+  2. h1 «Det gode lever videre.» is kept: it is the original page's heading (public/test/original/stott-oss).
+  3. Wording follows the owner's list only: no gift/giver wording. Monthly: «Fast månedlig beløp»,
+     «Et fast beløp trekkes hver måned.», «Sett opp fast beløp i Vipps». One-off: «Doner», «Doner med Vipps».
+     Bank: the original text, with «hva gaven skal gå til» changed to «hva støtten skal gå til». Support line and
+     thanks from the list. Every invented line from round 1 is gone.
+  4. ONE JOINED BLOCK: monthly (43392) is the large left part with the only filled emerald button; Doner (77811)
+     beside it; bank as a slim strip across the bottom. 2px deep-green rules join the parts. No tiles.
+     Monthly leads by making the others smaller (64px vs 40px numbers), not by huge letters.
+  5. Buttons (shared round-2 rule): on white, emerald primary and a transparent 2px deep-green outline secondary;
+     on deep green, white primary and emerald secondary. Hover: translate -4px with a 4px hard offset block,
+     emerald on light, white on dark; off under reduced motion. Panels never lift.
+  6. Phone nav: a compact «Støtt oss» button next to «Meny» (up to 980px, hidden below 360px). On this page it shows
+     the current state: filled deep green, white text, aria-current="page".
+  7. Verse 3:92 complete and unchanged; translation capped at 60ch. No arch.
+  8. Both QR codes render 136px in a white square (same ~10% quiet zone in both files), hidden at 760px and below.
+  9. Copy buttons announce through role="status"; fallback: Clipboard API, execCommand, then select the number
+     and say how to copy it.
+ 10. Org.nr. 974 444 216 everywhere. White focus rings on green, deep-green rings on white. Skip link kept.
 
   Questions for the board (missing facts, nothing invented here):
-  - The bank account number: publish it on the page, or keep "write to us"? If kept, what reply time can we promise?
-  - Can a fixed Vipps gift (43392) be stopped at any time? Is there a receipt? Does a gift qualify for tax deduction?
-    (No such claims are on the page until the board confirms them.)
-  - Does 43392 or 77811 go to a particular purpose (skole, Ung Rahma, bønnesalen, the new building)? If yes, the
-    photos below can be tied to the routes.
-  - Footer link «Fredagsbønn» / «Finn fram» points to /test/forslag#kontakt, which depends on the front-page proposal.
+  - The bank account number: publish it on the page, or keep "write to us"? If kept, what reply time?
+  - Can a fixed Vipps amount (43392) be stopped at any time? Is there a receipt? Tax deduction?
+  - Footer «Fredagsbønn» / «Finn fram» point to /test/forslag#kontakt, which depends on the front-page proposal.
 -->
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -78,12 +68,14 @@ figure{margin:0}
 
 /* ---------- buttons: only clickable things lift ---------- */
 .go{display:inline-flex;align-items:center;justify-content:space-between;gap:14px;min-height:50px;padding:0 22px;background:var(--emerald);color:#fff;border:2px solid var(--emerald);font:600 16px/1.2 "Inter",system-ui,sans-serif;text-decoration:none;cursor:pointer;transition:transform .2s var(--ease),box-shadow .2s var(--ease)}
-.go:hover{transform:translate(-3px,-3px);box-shadow:3px 3px 0 0 var(--green)}
+.go:hover{transform:translate(-4px,-4px);box-shadow:4px 4px 0 0 var(--emerald)}
 .go:active{transform:none;box-shadow:none;transition-duration:.08s}
 .go span{display:inline-block;transition:transform .2s var(--ease)}
 .go:hover span{transform:translateX(3px)}
-.go.line{background:#fff;color:var(--green);border-color:var(--green)}
-.go.line:hover{box-shadow:3px 3px 0 0 var(--emerald)}
+.go.line{background:transparent;color:var(--green);border-color:var(--green)}
+/* on deep green: white primary, emerald secondary, white offset */
+.go.light{background:var(--paper);color:var(--green);border-color:var(--paper)}
+.on-dark .go:hover{box-shadow:4px 4px 0 0 #fff}
 
 /* ---------- util bar + nav ---------- */
 .nv-util{height:var(--util);display:flex;align-items:center;justify-content:space-between;gap:24px;padding:0 var(--m);background:var(--green);color:#fff;font:500 14px/1 "Inter",system-ui,sans-serif}
@@ -102,6 +94,8 @@ figure{margin:0}
 .nv-links a[aria-current]{font-weight:600}
 .nv-cta{min-height:46px;padding:0 20px}
 .menubtn{display:none;align-items:center;gap:10px;height:44px;padding:0 14px;border:2px solid var(--green);background:#fff;color:var(--green);font:600 15px/1 "Inter",system-ui,sans-serif;cursor:pointer}
+.nv-support{display:none;align-items:center;height:44px;padding:0 14px;border:2px solid var(--green);background:#fff;color:var(--green);font:600 15px/1 "Inter",system-ui,sans-serif;text-decoration:none;white-space:nowrap}
+.nv-support[aria-current]{background:var(--green);color:#fff}
 .nv-burger{display:grid;gap:5px;width:18px}
 .nv-burger i{display:block;height:2px;background:currentColor}
 .menu{display:none}
@@ -112,14 +106,15 @@ figure{margin:0}
 .menu ul{list-style:none;margin:36px 0 0;padding:0;display:grid;gap:6px}
 .menu ul a{display:block;padding:10px 0;font-family:"Newsreader",Georgia,serif;font-weight:500;font-size:34px;line-height:1.1;color:#fff;text-decoration:none}
 .menu .go{margin-top:28px;min-height:54px;font-size:17px}
-.menu .go:hover{box-shadow:3px 3px 0 0 #fff}
 .nv-menu-facts{margin-top:auto;padding-top:32px;font-size:15px;font-weight:500;line-height:1.6}
 .menu :focus-visible{outline-color:#fff}
 @media(max-width:1100px){.nv-links{gap:22px}.navright{gap:24px}}
-@media(max-width:980px){.nv-links,.navright>.nv-cta{display:none}.navright .menubtn{display:inline-flex}}
+@media(max-width:980px){.nv-links,.navright>.nv-cta{display:none}.navright .menubtn,.nv-support{display:inline-flex}.navright{gap:8px}}
 @media(max-width:900px){:root{--util:0px}.nv-util{display:none}}
 @media(max-width:600px){:root{--nav:68px}.nv-brand img{width:36px}.nv-brand b{font-size:23px;white-space:nowrap}.nv-brand span span{display:none}}
-@media(max-width:360px){.nv{gap:10px}.nv-brand{gap:10px}.nv-brand img{width:30px}.nv-brand b{font-size:20px}.menubtn{padding:0 10px;gap:8px}}
+@media(max-width:429px){.nv{gap:10px}.nv-brand{gap:10px}.nv-brand img{width:32px}.nv-brand b{font-size:21px}.nv-support{padding:0 10px;font-size:14px}.navright .menubtn{width:44px;padding:0;justify-content:center}.mb-t{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}}
+@media(max-width:359px){.nv-support{display:none !important}}
+@media(max-width:360px){.nv-brand img{width:30px}.nv-brand b{font-size:20px}}
 
 /* ---------- the green field: heading left, verse right ---------- */
 .field{background:var(--green);color:#fff;padding:clamp(56px,7vw,104px) var(--m) clamp(200px,17vw,260px)}
@@ -127,7 +122,7 @@ figure{margin:0}
 .field-in{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));column-gap:clamp(16px,2vw,32px);align-items:end;max-width:1400px;margin:0 auto}
 .field-say{grid-column:1/7}
 .field h1{font-size:clamp(44px,4.6vw,68px);line-height:1}
-.field-intro{font-size:20px;line-height:1.45;font-weight:500;margin-top:18px;max-width:30ch}
+.field-intro{font-size:20px;line-height:1.45;font-weight:500;margin-top:18px;max-width:34ch}
 .verse{grid-column:8/13;margin:0}
 .verse-ar{font:400 clamp(22px,1.9vw,28px)/1.9 "Amiri",serif;text-align:right}
 .verse-no{font:italic 500 20px/1.45 "Newsreader",Georgia,serif;margin-top:14px;max-width:60ch}
@@ -159,7 +154,7 @@ figure{margin:0}
 .main .give{margin-bottom:32px}
 .side h3{font-size:28px;line-height:1.08}
 .side-line{font-size:16px;margin-top:6px}
-.side .give{margin-top:18px}
+.side .give{margin-top:14px}
 .side .go{margin-top:22px}
 .bank-org{font-size:15px;font-weight:600;margin-top:12px}
 .once{grid-area:once;display:flex;flex-direction:column}
@@ -211,39 +206,8 @@ figure{margin:0}
   .num{font-size:38px}
 }
 
-/* ---------- where the gift goes: one large, two small ---------- */
-.goes{padding:clamp(88px,9vw,140px) var(--m) clamp(64px,7vw,104px)}
-.goes-in{max-width:1400px;margin:0 auto;display:grid;grid-template-columns:repeat(12,minmax(0,1fr));column-gap:clamp(16px,2vw,32px);row-gap:32px}
-.goes-head{grid-column:1/13;display:grid;grid-template-columns:repeat(12,minmax(0,1fr));column-gap:inherit;align-items:end}
-.goes h2{grid-column:1/7;font-size:clamp(34px,3.2vw,48px);line-height:1.04}
-.goes-lead{grid-column:8/13;font-size:18px;max-width:40ch}
-.goes h3{font-size:26px;line-height:1.1;margin-top:16px}
-.goes p.t{font-size:17px;margin-top:6px;max-width:44ch}
-.big{grid-column:1/8;grid-row:2/4}
-.big img{width:100%;aspect-ratio:4/3;object-fit:cover;object-position:50% 50%}
-.big h3{font-size:32px}
-.small{grid-column:8/13}
-.small img{width:100%;aspect-ratio:16/9;object-fit:cover}
-.small.s1{grid-row:2}
-.small.s2{grid-row:3;align-self:end}
-@media(max-width:900px){
-  .goes-head{display:block}
-  .goes-lead{margin-top:12px}
-  .big,.small{grid-column:1/13;grid-row:auto !important}
-  .big img{aspect-ratio:3/2}
-}
-@media(max-width:600px){
-  .goes{padding:72px var(--m) 56px}
-  .goes-in{row-gap:28px}
-  .big h3{font-size:28px}
-  .small{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:14px;align-items:start}
-  .small img{aspect-ratio:1/1}
-  .small h3{margin-top:0;font-size:22px}
-  .small p.t{font-size:15px}
-}
-
 /* ---------- closing line ---------- */
-.close{padding:0 var(--m) clamp(72px,8vw,120px)}
+.close{padding:clamp(72px,8vw,120px) var(--m)}
 .close-in{max-width:1400px;margin:0 auto;border-top:2px solid var(--green);padding-top:36px;display:grid;grid-template-columns:repeat(12,minmax(0,1fr));column-gap:clamp(16px,2vw,32px);align-items:baseline}
 .close-say{grid-column:1/8;font:500 clamp(28px,2.6vw,38px)/1.15 "Newsreader",Georgia,serif;letter-spacing:-.01em}
 .close-ask{grid-column:8/13;font-size:17px}
@@ -261,8 +225,6 @@ figure{margin:0}
 .ft-mark span span{display:block;font-size:15px;font-weight:500;margin-top:4px}
 .ft-acts{display:flex;flex-wrap:wrap;gap:10px;margin-top:32px}
 .ft .go{min-height:48px}
-.ft .go:hover{box-shadow:3px 3px 0 0 #fff}
-.ft .go.ghost{background:transparent;color:#fff;border-color:#fff}
 .ft-cols{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:32px}
 .ft-h{font:600 15px/1.3 "Inter",system-ui,sans-serif;margin:0 0 12px;letter-spacing:0}
 .ft-cols ul{list-style:none;margin:0;padding:0;display:grid;gap:2px}
@@ -285,7 +247,7 @@ figure{margin:0}
 
 @media(prefers-reduced-motion:reduce){
   *{transition:none !important;animation:none !important;scroll-behavior:auto !important}
-  .go:hover{transform:none}
+  .go:hover{transform:none;box-shadow:none !important}
 }
 </style>
 </head>
@@ -311,11 +273,12 @@ figure{margin:0}
       </ul>
     </nav>
     <a class="go nv-cta" href="/test/forslag/blimedlem">Bli medlem <span aria-hidden="true">→</span></a>
-    <button class="menubtn nv-menubtn" type="button" aria-expanded="false" aria-controls="meny"><span class="nv-burger" aria-hidden="true"><i></i><i></i></span>Meny</button>
+    <a class="nv-support" href="/test/forslag/stott-oss" aria-current="page">Støtt oss</a>
+    <button class="menubtn nv-menubtn" type="button" aria-expanded="false" aria-controls="meny"><span class="nv-burger" aria-hidden="true"><i></i><i></i></span><span class="mb-t">Meny</span></button>
   </div>
 </header>
 
-<div class="menu nv-menu" id="meny" role="dialog" aria-label="Meny">
+<div class="menu nv-menu on-dark" id="meny" role="dialog" aria-label="Meny">
   <div class="top"><span class="nv-menu-name">Center Rahma</span><button class="menubtn nv-close" type="button" data-close>Lukk</button></div>
   <ul>
     <li><a href="/test/forslag">Hjem</a></li>
@@ -323,7 +286,7 @@ figure{margin:0}
     <li><a href="/test/forslag/stott-oss" aria-current="page">Støtt oss</a></li>
     <li><a href="/test/forslag/kontakt-oss">Kontakt oss</a></li>
   </ul>
-  <a class="go" href="/test/forslag/blimedlem">Bli medlem <span aria-hidden="true">→</span></a>
+  <a class="go light" href="/test/forslag/blimedlem">Bli medlem <span aria-hidden="true">→</span></a>
   <p class="nv-menu-facts">Tvetenveien 152A, 0671 Oslo<br>Fredagsbønn: khutbah 13:00 · bønn 13:20</p>
 </div>
 
@@ -333,7 +296,7 @@ figure{margin:0}
   <div class="field-in">
     <div class="field-say">
       <h1 id="h1">Det gode lever videre.</h1>
-      <p class="field-intro">Et fellesskap bæres av mange. Takk for at din gave er en del av Rahma.</p>
+      <p class="field-intro">Støtten din går til alt vi gjør, fra undervisningen og Rahma skole til Ung Rahma og den nye moskeen.</p>
     </div>
     <blockquote class="verse">
       <p class="verse-ar" lang="ar" dir="rtl">لَن تَنَالُوا۟ ٱلْبِرَّ حَتَّىٰ تُنفِقُوا۟ مِمَّا تُحِبُّونَ ۚ وَمَا تُنفِقُوا۟ مِن شَىْءٍۢ فَإِنَّ ٱللَّهَ بِهِۦ عَلِيمٌۭ</p>
@@ -349,9 +312,8 @@ figure{margin:0}
   <div class="block">
 
     <article class="part main" aria-labelledby="h-fast">
-      <h3 id="h-fast">Bli fast giver</h3>
-      <p class="main-lead">Litt hver måned. Mye over tid.</p>
-      <p class="main-why">Lys, varme og husleie kommer hver måned. En fast gave er med på å holde døra åpen hver dag.</p>
+      <h3 id="h-fast">Fast månedlig beløp</h3>
+      <p class="main-lead">Et fast beløp trekkes hver måned.</p>
       <div class="give">
         <div>
           <p class="num"><small>Vipps</small><span data-num>43392</span></p>
@@ -360,14 +322,13 @@ figure{margin:0}
             <span class="cp-msg" id="m-43392" role="status" aria-live="polite"></span>
           </div>
         </div>
-        <figure class="qr"><img src="/test/img/vipps-43392.png" width="136" height="136" alt="QR-kode til Vipps 43392, fast giver" loading="lazy"><figcaption>Skann med kameraet</figcaption></figure>
+        <figure class="qr"><img src="/test/img/vipps-43392.png" width="136" height="136" alt="QR-kode til Vipps 43392, fast månedlig beløp" loading="lazy"><figcaption>Skann med kameraet</figcaption></figure>
       </div>
-      <a class="go" href="https://qr.vipps.no/donations/43392" target="_blank" rel="noopener noreferrer">Bli fast giver på Vipps <span aria-hidden="true">→</span></a>
+      <a class="go" href="https://qr.vipps.no/donations/43392" target="_blank" rel="noopener noreferrer">Sett opp fast beløp i Vipps <span aria-hidden="true">→</span></a>
     </article>
 
     <article class="part side once" aria-labelledby="h-once">
-      <h3 id="h-once">Gi én gang</h3>
-      <p class="side-line">En enkelt gave, uten fast avtale.</p>
+      <h3 id="h-once">Doner</h3>
       <div class="give">
         <div>
           <p class="num"><small>Vipps</small><span data-num>77811</span></p>
@@ -376,53 +337,32 @@ figure{margin:0}
             <span class="cp-msg" id="m-77811" role="status" aria-live="polite"></span>
           </div>
         </div>
-        <figure class="qr"><img src="/test/img/vipps-qr.png" width="136" height="136" alt="QR-kode til Vipps 77811, gave" loading="lazy"><figcaption>Skann med kameraet</figcaption></figure>
+        <figure class="qr"><img src="/test/img/vipps-qr.png" width="136" height="136" alt="QR-kode til Vipps 77811" loading="lazy"><figcaption>Skann med kameraet</figcaption></figure>
       </div>
-      <a class="go line" href="https://qr.vipps.no/vp/EN4k-ZL0M" target="_blank" rel="noopener noreferrer">Gi med Vipps <span aria-hidden="true">→</span></a>
+      <a class="go line" href="https://qr.vipps.no/vp/EN4k-ZL0M" target="_blank" rel="noopener noreferrer">Doner med Vipps <span aria-hidden="true">→</span></a>
     </article>
 
     <article class="part side bank" aria-labelledby="h-bank">
       <div class="bank-txt">
         <h3 id="h-bank">Bankoverføring</h3>
-        <p class="side-line">Skriv til oss, så sender vi kontonummeret. Skriv gjerne hva gaven skal gå til.</p>
+        <p class="side-line">Skriv til oss, så sender vi kontonummeret. Skriv gjerne hva støtten skal gå til.</p>
         <p class="bank-org">Center Rahma · org.nr. 974 444 216</p>
       </div>
-      <a class="go line" href="mailto:post@centerrahma.no?subject=Kontonummer%20for%20gave">Få kontonummeret på e-post <span aria-hidden="true">→</span></a>
+      <a class="go line" href="mailto:post@centerrahma.no?subject=Kontonummer">Få kontonummeret på e-post <span aria-hidden="true">→</span></a>
     </article>
 
   </div>
 </section>
 
-<section class="goes" aria-labelledby="h-goes">
-  <div class="goes-in">
-    <div class="goes-head">
-      <h2 id="h-goes">Gaven din går hit</h2>
-      <p class="goes-lead">Til bønnesalen som står åpen hver dag, og til barna og de unge som samles i Rahma.</p>
-    </div>
-    <figure class="big">
-      <img src="/test/img/hall.jpg" width="2400" height="1351" alt="Bønnesalen med mihraben i treskåret gitterverk" loading="lazy">
-      <figcaption><h3>Bønnesalen</h3><p class="t">Lys, varme, tepper og husleie, slik at døra står åpen hver dag.</p></figcaption>
-    </figure>
-    <figure class="small s1">
-      <img src="/test/img/skole.jpg" width="2000" height="1126" alt="Elever i klasserommet til Rahma skole" loading="lazy">
-      <figcaption><h3>Rahma skole</h3><p class="t">Koran, arabisk og islamkunnskap for barna hver lørdag.</p></figcaption>
-    </figure>
-    <figure class="small s2">
-      <img src="/test/img/ung.jpg" width="2000" height="1500" alt="Barn og unge samlet i en idrettshall" loading="lazy">
-      <figcaption><h3>Ung Rahma</h3><p class="t">Sport, turer og samlinger som holder de unge sammen.</p></figcaption>
-    </figure>
-  </div>
-</section>
-
 <section class="close" aria-label="Takk">
   <div class="close-in">
-    <p class="close-say">Takk for at du bærer Rahma videre.</p>
-    <p class="close-ask">Spørsmål om en gave? Skriv til oss på <a href="mailto:post@centerrahma.no">post@centerrahma.no</a></p>
+    <p class="close-say">Takk for at du støtter Center Rahma.</p>
+    <p class="close-ask">Spørsmål? Skriv til oss på <a href="mailto:post@centerrahma.no">post@centerrahma.no</a></p>
   </div>
 </section>
 
 </main>
-<footer class="ft" id="bunn">
+<footer class="ft on-dark" id="bunn">
   <div class="ft-top">
     <div>
       <a class="ft-mark" href="/test/forslag" aria-label="Center Rahma, til forsiden">
@@ -430,8 +370,8 @@ figure{margin:0}
         <span><b>Center Rahma</b><span>Masjid Rahma, Tvetenveien 152A, 0671 Oslo</span></span>
       </a>
       <div class="ft-acts">
-        <a class="go" href="/test/forslag/stott-oss">Støtt oss <span aria-hidden="true">→</span></a>
-        <a class="go ghost" href="/test/forslag/blimedlem">Bli medlem <span aria-hidden="true">→</span></a>
+        <a class="go light" href="/test/forslag/stott-oss">Støtt oss <span aria-hidden="true">→</span></a>
+        <a class="go" href="/test/forslag/blimedlem">Bli medlem <span aria-hidden="true">→</span></a>
       </div>
     </div>
     <nav class="ft-cols" aria-label="Bunnmeny">
