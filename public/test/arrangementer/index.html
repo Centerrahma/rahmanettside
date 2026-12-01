@@ -870,7 +870,7 @@ figcaption,.legal,.band .two p{max-width:64ch}
 .mk-note{font-size:14px;color:#3d4d48;margin-top:28px;max-width:70ch}
 /* the poster dialog, shared */
 .evd{border:0;padding:0;background:transparent;max-width:none;max-height:none;color:#fff}
-.evd::backdrop{background:rgba(3,20,16,.9)}
+.evd::backdrop{background:rgba(3,20,16,.97)}
 .evd-in{display:flex;align-items:flex-end;gap:32px}
 .evd-big{height:min(86vh,880px);aspect-ratio:210/297;background:#fff}
 .evd-big svg,.evd-big img{width:100%;height:100%;display:block;object-fit:cover}
@@ -952,8 +952,22 @@ figcaption,.legal,.band .two p{max-width:64ch}
  .uc-foot{flex-direction:column;gap:6px}
 }
 </style>
+<style id="impeccable-polish">/* impeccable polish, critique 2026-12-01: white focus rings on dark, no seams, skip link, stronger fields, no side stripes, no gold */
+/* site-wide: seams, focus on dark, skip link */
+body{background:#fff}
+.nv-util :focus-visible,.p-ctas :focus-visible,.a9 :focus-visible,.fs2-tabs button:focus-visible,
+.st9-panel :focus-visible,.st-switch :focus-visible,.st9-numrow :focus-visible,.bk-dark :focus-visible,
+.kc :focus-visible,.a2-side :focus-visible,.sd :focus-visible{outline:3px solid #fff !important;outline-offset:3px}
+.sd .sd-it:not(.sd-month) :focus-visible{outline-color:#062a23 !important}
+.skip{position:absolute;left:12px;top:-80px;z-index:999;background:#062a23;color:#fff;padding:12px 18px;font:600 15px/1 "Inter",system-ui,sans-serif;text-decoration:none}
+.skip:focus{top:12px;outline:3px solid #157a55;outline-offset:2px}
+
+.evd .uc-news,.evd .uc-news *{font-family:"Inter",system-ui,sans-serif}
+.evd .uc-more{display:none}
+</style>
 </head>
 <body>
+<a class="skip" href="#top">Hopp til innholdet</a>
 <svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false"><defs>
 <pattern id="rz" width="100" height="100" patternUnits="userSpaceOnUse" x="10" y="10"><g fill="none" stroke="#157a55" stroke-width="2.5">
 <polygon points="50,10 61.7,21.7 78.3,21.7 78.3,38.3 90,50 78.3,61.7 78.3,78.3 61.7,78.3 50,90 38.3,78.3 21.7,78.3 21.7,61.7 10,50 21.7,38.3 21.7,21.7 38.3,21.7"/>
@@ -1214,7 +1228,7 @@ figcaption,.legal,.band .two p{max-width:64ch}
 <script>
 (function(){
   var rzMenu=document.getElementById('meny'), rzOpen=document.querySelector('.navright .menubtn');
-  function rzSetMenu(o){rzMenu.classList.toggle('open',o);rzOpen.setAttribute('aria-expanded',o);if(o){rzMenu.querySelector('[data-close]').focus();}else{rzOpen.focus();}}
+  function rzSetMenu(o){rzMenu.classList.toggle('open',o);rzOpen.setAttribute('aria-expanded',o);if(o){rzMenu.querySelector('[data-close]').focus();}else{rzOpen.focus();}}document.addEventListener('keydown',function(e){if(e.key==='Escape'&&rzMenu.classList.contains('open'))setTimeout(function(){rzSetMenu(false)},0)});
   rzOpen.addEventListener('click',function(){rzSetMenu(true)});
   rzMenu.addEventListener('click',function(e){if(e.target.hasAttribute('data-close')||e.target.tagName==='A')rzSetMenu(false)});
   var RZ=window.RZ_EV;

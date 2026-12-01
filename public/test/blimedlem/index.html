@@ -939,8 +939,24 @@ figcaption,.legal,.band .two p{max-width:64ch}
 @media(max-width:1080px){.a2{grid-template-columns:minmax(0,1fr)}}
 @media(max-width:700px){.a2-why{grid-template-columns:minmax(0,1fr)}.a2-why li+li{box-shadow:inset 0 2px 0 rgba(255,255,255,.28)}.a2-join{min-width:0;width:100%}.a2-card{box-shadow:inset 0 0 0 8px #fff,inset 0 0 0 10px #157a55,8px 8px 0 0 #157a55}.a2-top{padding:32px 24px 24px}}
 </style>
+<style id="impeccable-polish">/* impeccable polish, critique 2026-12-01: white focus rings on dark, no seams, skip link, stronger fields, no side stripes, no gold */
+/* site-wide: seams, focus on dark, skip link */
+body{background:#fff}
+.nv-util :focus-visible,.p-ctas :focus-visible,.a9 :focus-visible,.fs2-tabs button:focus-visible,
+.st9-panel :focus-visible,.st-switch :focus-visible,.st9-numrow :focus-visible,.bk-dark :focus-visible,
+.kc :focus-visible,.a2-side :focus-visible,.sd :focus-visible{outline:3px solid #fff !important;outline-offset:3px}
+.sd .sd-it:not(.sd-month) :focus-visible{outline-color:#062a23 !important}
+.skip{position:absolute;left:12px;top:-80px;z-index:999;background:#062a23;color:#fff;padding:12px 18px;font:600 15px/1 "Inter",system-ui,sans-serif;text-decoration:none}
+.skip:focus{top:12px;outline:3px solid #157a55;outline-offset:2px}
+
+.ko section{box-shadow:none !important;padding-left:0 !important;padding-top:20px;border-top:1px solid rgba(255,255,255,.22)}
+.a2-pre{margin:14px auto 0;max-width:46ch;font-size:15px;line-height:1.5;color:#0d1f1b}
+.a2-pre a{color:#0d1f1b;font-weight:600;text-underline-offset:3px}
+.ko-v{opacity:1 !important}
+</style>
 </head>
 <body>
+<a class="skip" href="#top">Hopp til innholdet</a>
 <div class="nv-util" aria-label="Kort om moskeen">
   <span>Masjid Rahma · Tvetenveien 152A, 0671 Oslo</span>
   <span>Fredagsbønn: khutbah 13:00 · bønn 13:20</span>
@@ -988,7 +1004,8 @@ figcaption,.legal,.band .two p{max-width:64ch}
       <h1 id="h1">Bli medlem i&nbsp;Center Rahma</h1>
       <p class="a2-intro">Ønsker du å bli medlem i Center Rahma? Du kan enkelt melde deg inn via innmeldingsskjemaet vårt.</p>
       <p class="a2-sub">Som medlem støtter du arbeidet vårt og bidrar til vårt religiøse tilbud, aktiviteter og fellesskap.</p>
-      <a class="go join a2-join" href="https://centerrahma.portal.styreweb.com/arrangement/Register?ID=82679-DWBL" target="_blank" rel="noopener noreferrer">Innmeldingsskjema <span aria-hidden="true">→</span></a>
+      <a class="go join a2-join" href="https://centerrahma.portal.styreweb.com/arrangement/Register?ID=82679-DWBL" target="_blank" rel="noopener noreferrer">Til innmeldingsskjemaet <span aria-hidden="true">↗</span><span class="sr"> (åpnes i ny fane)</span></a>
+      <p class="a2-pre">Registrert i et annet trossamfunn? Meld deg ut der først. <a href="https://person.brreg.no/nb/minside" target="_blank" rel="noopener noreferrer">Sjekk hos Brønnøysundregistrene ↗</a></p>
     </div>
     <ul class="a2-why" aria-label="Hvorfor bli medlem"><li><h2>Du støtter moskeen</h2><p>Tros- og livssynssamfunn får tilskudd fra staten for hvert registrerte medlem. Medlemskapet ditt gir oss den støtten vi trenger.</p></li><li><h2>Du styrker fellesskapet</h2><p>Jo flere vi er, jo mer kan vi gjøre. Undervisningen, Rahma skole, Ung Rahma og alt det andre vi gjør, får vi til fordi dere støtter oss.</p></li><li><h2>Du hjelper fellesskapet å vokse</h2><p>Du støtter moskeen, og du hjelper det muslimske fellesskapet i Norge å vokse.</p></li></ul>
   </article>
@@ -1054,7 +1071,7 @@ figcaption,.legal,.band .two p{max-width:64ch}
 <script>
 (function(){
   var mzMenu=document.getElementById('meny'), mzOpen=document.querySelector('.navright .menubtn');
-  function mzSet(o){mzMenu.classList.toggle('open',o);mzOpen.setAttribute('aria-expanded',o);if(o){mzMenu.querySelector('[data-close]').focus();}else{mzOpen.focus();}}
+  function mzSet(o){mzMenu.classList.toggle('open',o);mzOpen.setAttribute('aria-expanded',o);if(o){mzMenu.querySelector('[data-close]').focus();}else{mzOpen.focus();}}document.addEventListener('keydown',function(e){if(e.key==='Escape'&&mzMenu.classList.contains('open'))setTimeout(function(){mzSet(false)},0)});
   mzOpen.addEventListener('click',function(){mzSet(true)});
   mzMenu.addEventListener('click',function(e){if(e.target.hasAttribute('data-close')||e.target.tagName==='A')mzSet(false)});
   // C: who is joining changes the guidance
