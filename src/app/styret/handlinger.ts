@@ -1,7 +1,7 @@
 'use server';
 
-// Saving, publishing and deleting posts from /styret. Every action checks the lock first.
-// T1 replaces styretApent()/LOKAL_BRUKER with the signed-in board member.
+// Saving, publishing and deleting posts from /styret. Every action checks the signed-in board
+// member first: actions can be called directly, without the pages' layout.
 // Publishing sends the post to every active channel (lib/publisering/send.ts): the website, and
 // Facebook and Instagram once their settings are in Vercel.
 import { revalidatePath } from 'next/cache';
@@ -12,7 +12,7 @@ import { behandleBilde } from '@/lib/innlegg/opplasting';
 import { metaFraMiljo } from '@/lib/publisering/meta';
 import { oppdaterUte, sendUt, slettUte } from '@/lib/publisering/send';
 import { aktiveKanaler, lesKanaler } from '@/lib/publisering/status';
-import { LOKAL_BRUKER, styretApent } from '@/lib/styret/las';
+import { kreverStyremedlem } from '@/lib/styret/innlogget';
 import { lesSkjema, type Verdier } from '@/lib/styret/skjema';
 
 export interface SkjemaTilstand {
@@ -25,11 +25,11 @@ export interface SkjemaTilstand {
 /** The address Meta fetches pictures and links from. */
 const NETTSTED = process.env.NETTSTED_URL ?? 'https://www.centerrahma.no';
 
-function lager() {
-  if (!styretApent()) notFound();
+async function lager() {
+  const bruker = await kreverStyremedlem();
   const l = innleggLager();
   if (!l) throw new Error('DATABASE_URL er ikke satt.');
-  return l;
+  return { l, bruker };
 }
 
 /** The public pages a post shows on, refreshed at once instead of after their cache time. */
@@ -70,7 +70,7 @@ async function send(l: InnleggLager, id: string, medUsikre = false) {
 
 /** New post or edit (hidden field id). handling = «lagre» or «publiser». */
 export async function lagreInnlegg(forrige: SkjemaTilstand, f: FormData): Promise<SkjemaTilstand> {
-  const l = lager();
+  const { l, bruker } = await lager();
   const { input, feil, verdier } = lesSkjema(f);
 
   const fil = bildeFil(f);
@@ -79,7 +79,7 @@ export async function lagreInnlegg(forrige: SkjemaTilstand, f: FormData): Promis
   if (!input || Object.keys(feil).length > 0) return { feil, verdier, forsok: forrige.forsok + 1 };
 
   const id = f.get('id');
-  const lagret = typeof id === 'string' && id ? await l.oppdater(id, input) : await l.opprett(input, LOKAL_BRUKER);
+  const lagret = typeof id === 'string' && id ? await l.oppdater(id, input) : await l.opprett(input, bruker);
   if (!lagret) notFound();
 
   if (bilde?.ok) await l.settBilde(lagret.id, bilde.jpeg);
@@ -103,14 +103,14 @@ export async function lagreInnlegg(forrige: SkjemaTilstand, f: FormData): Promis
  * run was cut off; the board asks for that only after checking the post is not there.
  */
 export async function provIgjen(id: string, medUsikre = false) {
-  const l = lager();
+  const { l } = await lager();
   const innlegg = await send(l, id, medUsikre);
   oppfrisk(innlegg);
   redirect(`/styret/${id}?lagret=sendt`);
 }
 
 export async function slettInnlegg(id: string) {
-  const l = lager();
+  const { l } = await lager();
   const i = await l.hent(id);
   let merknader: string[] = [];
   if (i) {

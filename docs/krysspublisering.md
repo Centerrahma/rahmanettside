@@ -11,6 +11,8 @@ Ingen hemmeligheter (passord, «client secret», tokener) skal sendes på e-post
 - Man logger inn med **Google** eller **Microsoft**, etter eget valg.
 - Bare e-postadressene i innstillingen **`STYRET_TILGANG`** i Vercel slipper inn (se del 4). En gyldig Google- eller Microsoft-konto er ikke nok i seg selv.
 - Listen holdes kort, 3–4 personer. For å legge til eller fjerne noen endrer man innstillingen og lager en ny deploy. Adressene ligger ikke i koden, fordi repoet er offentlig.
+- **Microsoft:** jobbkontoer slipper bare inn fra moskeens egen Microsoft 365 (centerrahma.no). Personlige Microsoft-kontoer slipper bare inn med Hotmail-, Outlook-, Live- eller MSN-adresser. Andre adresser (for eksempel Gmail) må logge inn med Google. Grunnen er at en annen organisasjon kan gi sine brukere hvilken som helst adresse, så Microsoft-adressen stoles bare på der den ikke kan lånes.
+- **Google:** appen står i «Testing». Da må hver Google-adresse også legges inn som testbruker i Google (Audience → Test users). Et nytt styremedlem med Gmail legges altså inn to steder: som testbruker hos Google og i `STYRET_TILGANG`. Google viser en advarsel om at appen ikke er verifisert; trykk «Fortsett».
 - Hvert styremedlem bør ha sin egen adresse på listen. Hvis alle logger inn med samme konto, ser man ikke hvem som har publisert hva, og alle må få nytt passord når én person går ut av styret.
 
 ## 1. Spørsmål til IT (Microsoft 365)
@@ -27,7 +29,7 @@ E-posten for centerrahma.no går til Microsoft 365. Det viser domenets e-postopp
    - Brukertype: **External**.
    - Appnavn: «Center Rahma». Støtte-e-post: en adresse moskeen eier.
    - Tilganger (scopes): bare `openid`, `email` og `profile`. Da trengs ingen gjennomgang fra Google.
-   - Sett publiseringsstatus til **In production**. I «Testing» slipper bare adresser som er lagt inn som testbrukere, inn.
+   - Publiseringsstatus: **Testing** holder (valgt 2026-12-01). Legg styrets Gmail-adresser inn som testbrukere. «In production» krever bekreftelse av merkevaren hvis appen har logo.
 3. **Credentials → Create credentials → OAuth client ID**:
    - Type: **Web application**.
    - Authorized redirect URIs:
@@ -67,7 +69,9 @@ Innleggene og bildene deres lagres i samme database, så det trengs ingen egen b
 | `AUTH_MICROSOFT_ENTRA_ID_SECRET` | Client secret fra del 3 |
 | `STYRET_TILGANG` | E-postadressene som får logge inn, adskilt med komma (for eksempel din Gmail-adresse og post@centerrahma.no) |
 
-Utstederen for Microsoft (`AUTH_MICROSOFT_ENTRA_ID_ISSUER`) settes når innloggingen bygges, fordi verdien avhenger av kontotypene i del 3.
+`AUTH_MICROSOFT_ENTRA_ID_ISSUER` trengs ikke. Hver innlogging slås på av seg selv når de to innstillingene dens finnes, så Google kan tas i bruk før Microsoft er klar.
+
+Kryss av for både **Production** og **Preview** på hver innstilling.
 
 Nye innstillinger, også endringer i `STYRET_TILGANG`, gjelder først etter neste deploy.
 
@@ -88,6 +92,12 @@ Dette trengs først når publiseringen til Meta bygges (T9–T11), men det kan t
 
 Koden er ferdig og står avslått til disse finnes. Når de er lagt inn og deployet, viser `/styret` Facebook og Instagram som kanaler. Koden er bare testet mot innspilte svar, aldri mot ekte Meta. Første ekte innlegg sendes ikke uten avtale, og det første som skal sjekkes, er at Meta får hentet bildet fra `www.centerrahma.no/api/innlegg/…/bilde.jpg`: nettsiden har en bot-sjekk som avviser skript, og den kan stoppe Meta.
 
-## Når del 1–4 er klare
+## Teste på en Preview-adresse
 
-Si fra, så bygges innloggingen (T1) og skjemaet (T3). Status står i `tasks/todo.md`.
+Google og Microsoft sender bare tilbake til adresser som er registrert. Før innloggingen testes på Preview, legg til Preview-adressen til grenen (den faste, `…-git-<gren>-….vercel.app`) som ekstra redirect URI: `https://<preview-adressen>/api/auth/callback/google` hos Google, og tilsvarende `…/microsoft-entra-id` i Entra.
+
+## Teste lokalt
+
+Kjør på port 3000 (den er registrert hos Google) med innstillingene i `.env.local` og `AUTH_TRUST_HOST=true`. Uten innlogging kan sidene prøves med `STYRET_LOKAL=1`; det virker aldri på Vercel.
+
+Status står i `tasks/todo.md`.

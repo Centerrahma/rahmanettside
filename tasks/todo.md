@@ -4,7 +4,7 @@ Plan: `tasks/plan.md`. For hver oppgave gjelder `npm test`, `npm run build` og `
 
 ## Fase 1: Fundament
 
-- [ ] **T1: Styret logger inn med Google eller Microsoft** (M) *Besluttet 2026-11-30. Venter på en Google OAuth-klient, en Entra-app og innstillingene i Vercel (docs/krysspublisering.md).*
+- [x] **T1: Styret logger inn med Google eller Microsoft** (M) *Bygget 2026-12-01 med next-auth 5.0.0-beta.32: `src/auth.ts`, regelen i `lib/styret/tilgang.ts` (testet), porten i `lib/styret/innlogget.ts` (sjekker listen på nytt ved hver forespørsel, brukt av sidene, handlingene og bilde-/forhåndsvisningsrutene), `/styret/logg-inn`, logg ut. Microsoft: jobbkontoer bare fra moskeens tenant, personlige bare Hotmail/Outlook/Live/MSN (nOAuth). Sjekket lokalt med falske nøkler og egenlagde øktcookies; ekte innlogging hos Google og Microsoft er ikke prøvd.*
   - Akseptanse: Auth.js med Google- og Microsoft Entra-leverandør. Innloggingen avvises med mindre e-postadressen (verifisert av leverandøren) står i `STYRET_TILGANG` (kommaliste i Vercel, sammenlignet uten store/små bokstaver). `/styret` sender andre til innlogging. `/styret` har `noindex` og er utelatt i `robots.ts`.
   - Tilgangslisten ligger i en innstilling og ikke i koden, fordi repoet er offentlig. Brukeren valgte en fast liste for 3–4 personer i stedet for en administrasjonsside (2026-11-30).
   - post@centerrahma.no er en vanlig Microsoft 365-bruker og logger inn med Microsoft. Skal Microsoft-innloggingen også ta personlige kontoer (Hotmail/Outlook), må Entra-appen bruke `common`. Sjekk da i Auth.js-dokumentasjonen hvordan utstederen settes.

@@ -3,7 +3,7 @@ import { innleggLager } from '@/lib/innlegg/db';
 import { tilInput } from '@/lib/innlegg/lager';
 import { lagAutoBilde } from '@/lib/publisering/auto-bilde';
 import { tilInstagram } from '@/lib/innlegg/opplasting';
-import { styretApent } from '@/lib/styret/las';
+import { styremedlem } from '@/lib/styret/innlogget';
 
 // A post's picture at one public address: Instagram, Facebook, og:image and the WhatsApp
 // share all use it. An uploaded picture comes from the database; otherwise the picture is made
@@ -36,9 +36,9 @@ export async function GET(req: Request, { params }: { params: Promise<{ id: stri
   try {
     const innlegg = await lager.hent(id);
     if (!innlegg) return ikkeFunnet();
-    // T1: replace styretApent() with a check of the signed-in board member.
+    // drafts only for the board; published pictures stay public, since Meta fetches them
     const utkast = !innlegg.publisert;
-    if (utkast && !styretApent()) return ikkeFunnet();
+    if (utkast && !(await styremedlem())) return ikkeFunnet();
     const cache = utkast ? 'private, no-store' : CACHE;
     const lastetOpp = innlegg.harBilde ? await lager.hentBilde(id) : null;
     const jpeg = lastetOpp ?? (await lagAutoBilde(tilInput(innlegg)));
