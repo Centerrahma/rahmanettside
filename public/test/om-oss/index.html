@@ -1,0 +1,430 @@
+<!doctype html>
+<html lang="no">
+<head>
+<meta charset="utf-8">
+<meta name="robots" content="noindex, nofollow">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Om oss · Center Rahma</title>
+<meta name="description" content="Om Center Rahma: fra et leid lokale på Grønland til eget lokale på Tveita.">
+<!--
+  /test/om-oss: Om oss, chosen version K «Mot lyset» (owner's pick, 2026-12-01). Built by build_om3.py in the
+  impeccable-critique session's scratchpad; header, footer and buttons follow the other /test pages.
+
+  - The page gets lighter as the story moves: the top and 1992 on the darkest green, 2020 lighter, the before/after
+    slider where the green meets the light, «Moskeen i dag» back on deep green, the teaching section light.
+  - The slider: test/img/om/lys-for-*.jpg (RahmaGalleri2, cropped) and lys-etter-*.jpg (mihrab-forside-lys), aligned so
+    the arches sit in the same place. Range input: mouse, touch and arrow keys; one gentle nudge the first time, none
+    under reduced motion.
+  - Text from no.json → heritage, with the owner's changes: «eget lokale på Tveita»; the 2025 text says the renovation
+    is done; the umbrella-organisation sentence is removed and «Undervisning er en av våre viktigste aktiviteter.» is
+    the heading of the teaching section. Services grouped by rhythm (Hver dag, Hver fredag, Hver uke, Gjennom året,
+    Når du trenger det); those five labels are new wording.
+
+  Open questions for the board:
+  - The history says «Tvetenveien 152»; the rest of the site says 152A. Which one?
+  - Photos of Grønlandsleiret 17 or the 2020 premises would strengthen the history, if the board has any.
+-->
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;0,6..72,600;1,6..72,400;1,6..72,500&family=Inter:wght@400;500;600;700&family=Amiri&display=swap" rel="stylesheet">
+<style>
+:root{
+  --green:#062a23;      /* deep green */
+  --green-2:#041d18;    /* footer bottom */
+  --emerald:#157a55;    /* buttons */
+  --ink:#0d1f1b;
+  --mist:#eef3f1;
+  --rule:#dfe7e3;
+  --paper:#fbfdfc;      /* tinted white */
+  --m:clamp(20px,6vw,96px);
+  --util:0px;--nav:84px;
+  --ease:cubic-bezier(.2,.8,.3,1);
+}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%;scroll-behavior:smooth}
+body{margin:0;background:var(--paper);color:var(--ink);font:400 17px/1.55 "Inter",system-ui,sans-serif;-webkit-font-smoothing:antialiased;-moz-osx-font-smoothing:grayscale;font-variant-numeric:lining-nums tabular-nums}
+img{display:block;max-width:100%;height:auto}
+a{color:inherit}
+p{margin:0}
+h1,h2,h3{font-family:"Newsreader",Georgia,serif;font-weight:500;margin:0;letter-spacing:-.015em;text-wrap:balance;color:inherit}
+figure{margin:0}
+:focus-visible{outline:3px solid var(--green);outline-offset:3px}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+.skip{position:absolute;left:12px;top:-80px;z-index:999;background:var(--green);color:#fff;padding:12px 18px;font:600 15px/1 "Inter",system-ui,sans-serif;text-decoration:none}
+.skip:focus{top:12px;outline:3px solid var(--emerald);outline-offset:2px}
+
+/* ---------- buttons: only clickable things lift ---------- */
+.go{display:inline-flex;align-items:center;justify-content:space-between;gap:14px;min-height:50px;padding:0 22px;background:var(--emerald);color:#fff;border:2px solid var(--emerald);font:600 16px/1.2 "Inter",system-ui,sans-serif;text-decoration:none;cursor:pointer;transition:transform .2s var(--ease),box-shadow .2s var(--ease)}
+.go:hover{transform:translate(-4px,-4px);box-shadow:4px 4px 0 0 var(--emerald)}
+.go:active{transform:none;box-shadow:none;transition-duration:.08s}
+.go span{display:inline-block;transition:transform .2s var(--ease)}
+.go:hover span{transform:translateX(3px)}
+.go.line{background:transparent;color:var(--green);border-color:var(--green)}
+/* on deep green: white primary, emerald secondary, white offset */
+.go.light{background:var(--paper);color:var(--green);border-color:var(--paper)}
+.on-dark .go:hover{box-shadow:4px 4px 0 0 #fff}
+
+/* ---------- util bar + nav ---------- */
+.nv-util{height:var(--util);display:flex;align-items:center;justify-content:space-between;gap:24px;padding:0 var(--m);background:var(--green);color:#fff;font:500 14px/1 "Inter",system-ui,sans-serif}
+.nv-util a{color:#fff;text-decoration:underline;text-underline-offset:3px}
+.nv-util :focus-visible{outline-color:#fff}
+.nv{position:sticky;top:0;z-index:40;height:var(--nav);display:flex;align-items:center;justify-content:space-between;gap:32px;padding:0 var(--m);background:#fff}
+.nv-brand{display:flex;align-items:center;gap:14px;min-height:44px;text-decoration:none;color:var(--ink)}
+.nv-brand img{width:44px;height:auto}
+.nv-brand b{display:block;font-family:"Newsreader",Georgia,serif;font-weight:500;font-size:26px;line-height:1;letter-spacing:-.01em}
+.nv-brand span span{display:block;font-size:14px;font-weight:500;margin-top:4px}
+.navright{display:flex;align-items:center;gap:36px}
+.nv-links{display:flex;align-items:center;gap:30px;list-style:none;margin:0;padding:0}
+.nv-links a{position:relative;display:inline-flex;align-items:center;height:44px;font-size:16px;font-weight:500;color:var(--ink);text-decoration:none}
+.nv-links a::after{content:"";position:absolute;left:0;right:0;bottom:6px;height:2px;background:var(--green);transform:scaleX(0);transform-origin:left;transition:transform .3s var(--ease)}
+.nv-links a:hover::after,.nv-links a:focus-visible::after,.nv-links a[aria-current]::after{transform:scaleX(1)}
+.nv-links a[aria-current]{font-weight:600}
+.nv-cta{min-height:46px;padding:0 20px}
+.menubtn{display:none;align-items:center;gap:10px;height:44px;padding:0 14px;border:2px solid var(--green);background:#fff;color:var(--green);font:600 15px/1 "Inter",system-ui,sans-serif;cursor:pointer}
+.nv-support{display:none;align-items:center;height:44px;padding:0 14px;border:2px solid var(--green);background:#fff;color:var(--green);font:600 15px/1 "Inter",system-ui,sans-serif;text-decoration:none;white-space:nowrap}
+.nv-support[aria-current]{background:var(--green);color:#fff}
+.nv-burger{display:grid;gap:5px;width:18px}
+.nv-burger i{display:block;height:2px;background:currentColor}
+.menu{display:none}
+.menu.open{display:flex;flex-direction:column;position:fixed;inset:0;z-index:50;background:var(--green);color:#fff;padding:20px var(--m) 32px;overflow:auto}
+.menu .top{display:flex;justify-content:space-between;align-items:center;height:48px}
+.nv-menu-name{font-family:"Newsreader",Georgia,serif;font-weight:500;font-size:26px}
+.menu .nv-close{display:inline-flex;border-color:#fff;background:transparent;color:#fff}
+.menu ul{list-style:none;margin:36px 0 0;padding:0;display:grid;gap:6px}
+.menu ul a{display:block;padding:10px 0;font-family:"Newsreader",Georgia,serif;font-weight:500;font-size:34px;line-height:1.1;color:#fff;text-decoration:none}
+.menu .go{margin-top:28px;min-height:54px;font-size:17px}
+.nv-menu-facts{margin-top:auto;padding-top:32px;font-size:15px;font-weight:500;line-height:1.6}
+.menu :focus-visible{outline-color:#fff}
+@media(max-width:1100px){.nv-links{gap:22px}.navright{gap:24px}}
+@media(max-width:980px){.nv-links,.navright>.nv-cta{display:none}.navright .menubtn,.nv-support{display:inline-flex}.navright{gap:8px}}
+@media(max-width:900px){:root{--util:0px}.nv-util{display:none}}
+@media(max-width:600px){:root{--nav:68px}.nv-brand img{width:36px}.nv-brand b{font-size:23px;white-space:nowrap}.nv-brand span span{display:none}}
+@media(max-width:429px){.nv{gap:10px}.nv-brand{gap:10px}.nv-brand img{width:32px}.nv-brand b{font-size:21px}.nv-support{padding:0 10px;font-size:14px}.navright .menubtn{width:44px;padding:0;justify-content:center}.mb-t{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}}
+@media(max-width:359px){.nv-support{display:none !important}}
+@media(max-width:360px){.nv-brand img{width:30px}.nv-brand b{font-size:20px}}
+
+
+/* ---------- shared for the Om oss mockups ---------- */
+.wrap{max-width:1400px;margin:0 auto}
+.grid{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));column-gap:clamp(16px,2vw,32px)}
+.h2{font-size:clamp(36px,3.4vw,52px);line-height:1.04}
+.lead{font-size:clamp(19px,1.5vw,22px);line-height:1.5;font-weight:500}
+.body p+p{margin-top:1em}
+.cap{font-size:14px;font-weight:500;margin-top:10px;color:#3c4f4a}
+.on-dark .cap{color:#d7e3df}
+.mock-tag{position:fixed;right:12px;bottom:12px;z-index:60;background:var(--paper);color:var(--green);border:2px solid var(--green);padding:8px 12px;font:600 13px/1 "Inter",system-ui,sans-serif;text-decoration:none}
+@media(max-width:600px){.mock-tag{display:none}}
+
+/* ---------- before / after: two aligned photos, a range input on top ---------- */
+.ba{position:relative;overflow:hidden;--x:50%;touch-action:pan-y;background:#0b2f28;user-select:none;-webkit-user-select:none}
+.ba picture{display:contents}
+.ba img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.ba-before{clip-path:inset(0 calc(100% - var(--x)) 0 0)}
+.ba-line{position:absolute;top:0;bottom:0;left:var(--x);width:2px;margin-left:-1px;background:var(--paper);pointer-events:none}
+.ba-knob{position:absolute;top:50%;left:var(--x);width:52px;height:52px;margin:-26px 0 0 -26px;background:var(--paper);color:var(--green);display:grid;place-items:center;pointer-events:none;box-shadow:4px 4px 0 0 var(--emerald);transition:transform .2s var(--ease),box-shadow .2s var(--ease)}
+.ba-knob svg{width:26px;height:26px}
+.ba:hover .ba-knob{transform:translate(-2px,-2px);box-shadow:6px 6px 0 0 var(--emerald)}
+.ba input{position:absolute;inset:0;width:100%;height:100%;opacity:0;margin:0;cursor:ew-resize;-webkit-appearance:none;appearance:none}
+.ba input:focus-visible{outline:none}
+.ba:focus-within .ba-knob{outline:3px solid var(--green);outline-offset:2px;box-shadow:4px 4px 0 0 var(--emerald),0 0 0 9px var(--paper)}
+.ba-tag{position:absolute;top:16px;padding:7px 11px;font:600 14px/1 "Inter",system-ui,sans-serif;pointer-events:none;transition:opacity .25s var(--ease)}
+.ba-tag.l{left:16px;background:var(--green);color:#fff}
+.ba-tag.r{right:16px;background:var(--paper);color:var(--green)}
+.ba-help{font-size:15px;font-weight:500}
+@media(prefers-reduced-motion:reduce){.ba-knob,.ba-tag{transition:none}}
+
+.rytme{padding:clamp(88px,9vw,144px) var(--m) 0}
+.rytme-top{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));column-gap:clamp(16px,2vw,32px);align-items:end}
+.rytme-top h2{grid-column:1/6}
+.rytme-top p{grid-column:7/12;font-size:18px}
+.rytme-row{margin-top:clamp(40px,4vw,56px);display:grid;grid-template-columns:repeat(5,minmax(0,1fr));border-top:2px solid var(--green)}
+.rytme-row section{padding:22px clamp(14px,1.6vw,24px) 26px 0}
+.rytme-row section+section{padding-left:clamp(14px,1.6vw,24px);border-left:1px solid var(--rule)}
+.rytme-row h3{font:500 clamp(22px,1.8vw,26px)/1.1 "Newsreader",Georgia,serif;color:var(--emerald)}
+.rytme-row p{margin-top:12px;font-size:16px;font-weight:500;line-height:1.45}
+.rytme-row p+p{margin-top:10px;padding-top:10px;border-top:1px solid var(--rule)}
+@media(max-width:1100px){.rytme-row{grid-template-columns:repeat(3,minmax(0,1fr))}.rytme-row section:nth-child(4){border-left:0;padding-left:0}}
+@media(max-width:900px){.rytme-top{display:block}.rytme-top p{margin-top:14px}}
+@media(max-width:640px){.rytme-row{grid-template-columns:1fr}.rytme-row section,.rytme-row section+section{border-left:0;padding-left:0;border-bottom:1px solid var(--rule)}.rytme-row section:last-child{border-bottom:0}
+  .rytme-row section{display:grid;grid-template-columns:118px minmax(0,1fr);gap:14px}.rytme-row p{margin-top:0}.rytme-row p+p{grid-column:2}}
+
+.k0{background:#041d18;color:#fff;padding:clamp(72px,8vw,136px) var(--m) clamp(56px,6vw,96px)}
+.k0 :focus-visible{outline-color:#fff}
+.k0 h1{font-size:clamp(52px,5.4vw,80px);line-height:1}
+.k0 .lead{margin-top:22px;max-width:44ch;color:#e4efeb}
+.k0-say{grid-column:1/8}
+.k0-hint{grid-column:9/13;align-self:end;font:400 clamp(20px,1.6vw,24px)/1.35 "Newsreader",Georgia,serif;color:#cfe3dc;max-width:24ch}
+@media(max-width:900px){.k0 .grid{display:block}.k0-hint{margin-top:28px}}
+.kch{padding:clamp(64px,7vw,112px) var(--m)}
+.kch .grid{align-items:start}
+.kch .kh{grid-column:1/5}
+.kch .kk{font-size:15px;font-weight:600}
+.kch h2{font-size:clamp(34px,3.2vw,48px);line-height:1.04;margin-top:10px}
+.kch .ktx{grid-column:6/12;font-size:clamp(17px,1.35vw,20px);line-height:1.6;max-width:58ch}
+.kch .ktx small{display:block;margin-top:18px;font-size:15px;font-weight:600}
+.k1{background:#062a23;color:#fff}
+.k1 .kk,.k1 small{color:#9fd3bd}
+.k2{background:#0f4a3b;color:#fff}
+.k2 .kk,.k2 small{color:#bfe6d6}
+@media(max-width:900px){.kch .grid{display:block}.kch .ktx{margin-top:18px}}
+/* the slider sits where the dark ends and the light begins */
+.kba{background:linear-gradient(#0f4a3b 0 38%,var(--mist) 38%);padding:0 var(--m) clamp(56px,6vw,88px)}
+.kba-in{max-width:1400px;margin:0 auto}
+.kba .ba{aspect-ratio:16/9;max-height:84vh;margin:0 auto}
+.kba-cap{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));column-gap:clamp(16px,2vw,32px);margin-top:28px;color:var(--ink)}
+.kba-cap .kh{grid-column:1/5}
+.kba-cap .kk{font-size:15px;font-weight:600;color:var(--emerald)}
+.kba-cap h2{font-size:clamp(34px,3.2vw,48px);line-height:1.04;margin-top:10px;color:var(--green)}
+.kba-cap .ktx{grid-column:6/12;font-size:clamp(17px,1.35vw,20px);line-height:1.6}
+.kba-cap .ba-help{margin-top:12px;font-size:15px;color:#3c4f4a}
+@media(max-width:900px){.kba-cap{display:block}.kba-cap .ktx{margin-top:16px}}
+@media(max-width:700px){.kba .ba{aspect-ratio:4/5}.kba{background:linear-gradient(#0f4a3b 0 30%,var(--mist) 30%)}}
+.rytme{background:var(--green);color:#fff;padding-bottom:clamp(64px,7vw,104px);margin:0}
+.rytme :focus-visible{outline-color:#fff}
+.rytme .rytme-top p{color:#e4efeb}
+.rytme .rytme-row{border-top-color:rgba(255,255,255,.55)}
+.rytme .rytme-row h3{color:#9fd3bd}
+.rytme .rytme-row section+section,.rytme .rytme-row p+p{border-color:rgba(255,255,255,.22)}
+@media(max-width:640px){.rytme .rytme-row section{border-bottom-color:rgba(255,255,255,.22)}}
+.kh h2{margin-top:0 !important}
+/* in the light: who we are */
+.kw{padding:clamp(88px,9vw,144px) var(--m) 0}
+.kw-ph{grid-column:1/6}
+.kw-ph img{width:100%;aspect-ratio:4/5;object-fit:cover}
+.kw-tx{grid-column:7/12;align-self:center}
+.kw-tx .lead{margin-top:20px}
+.kw-tx blockquote{margin:28px 0 0;padding-top:22px;border-top:2px solid var(--green)}
+.kw-tx blockquote p{font:400 clamp(22px,1.8vw,28px)/1.35 "Newsreader",Georgia,serif}
+@media(max-width:900px){.kw .grid{display:block}.kw-tx{margin-top:32px}.kw-ph img{aspect-ratio:4/3}}
+
+/* ---------- close: contact line + two buttons ---------- */
+.kt{padding:clamp(72px,8vw,120px) var(--m)}
+.kt-in{border-top:2px solid var(--green);padding-top:36px;display:grid;grid-template-columns:repeat(12,minmax(0,1fr));column-gap:clamp(16px,2vw,32px);row-gap:20px;align-items:start}
+.kt-h{grid-column:1/5;font-size:clamp(30px,2.6vw,40px);line-height:1.08}
+.kt-p{grid-column:5/11;font-size:clamp(19px,1.5vw,22px);line-height:1.5;font-weight:500;max-width:52ch}
+.kt-acts{grid-column:5/13;display:flex;flex-wrap:wrap;gap:12px;margin-top:8px}
+@media(max-width:900px){.kt-in{display:block}.kt-p{margin-top:14px}.kt-acts{margin-top:26px}}
+@media(max-width:600px){.kt-acts .go{width:100%}}
+
+/* ---------- footer ---------- */
+.ft{background:var(--green);color:#fff;font-size:16px;line-height:1.5}
+.ft :focus-visible{outline:3px solid #fff;outline-offset:3px}
+.ft-top{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:48px;padding:clamp(64px,7vw,104px) var(--m) clamp(56px,6vw,88px)}
+.ft-mark{display:inline-flex;align-items:center;gap:18px;text-decoration:none}
+.ft-mark img{width:52px;height:auto}
+.ft-mark b{display:block;font-family:"Newsreader",Georgia,serif;font-weight:500;font-size:34px;line-height:1.05;letter-spacing:-.01em}
+.ft-mark span span{display:block;font-size:15px;font-weight:500;margin-top:4px}
+.ft-acts{display:flex;flex-wrap:wrap;gap:10px;margin-top:32px}
+.ft .go{min-height:48px}
+.ft-cols{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:32px}
+.ft-h{font:600 15px/1.3 "Inter",system-ui,sans-serif;margin:0 0 12px;letter-spacing:0}
+.ft-cols ul{list-style:none;margin:0;padding:0;display:grid;gap:2px}
+.ft-cols a{display:inline-flex;align-items:center;min-height:44px;font-size:17px;font-weight:500;text-decoration:underline;text-decoration-color:transparent;text-decoration-thickness:2px;text-underline-offset:5px;transition:text-decoration-color .2s}
+.ft-cols a:hover{text-decoration-color:currentColor}
+.ft-bot{background:var(--green-2);padding:20px var(--m)}
+.ft-legal{display:flex;flex-wrap:wrap;gap:6px 28px;font-size:14px;font-weight:500}
+.ft-legal a{text-decoration:underline;text-underline-offset:3px}
+@media(max-width:900px){.ft-top{grid-template-columns:1fr;gap:44px}}
+@media(max-width:600px){
+  .ft-top{padding:56px var(--m) 48px}
+  .ft-acts .go{flex:1 1 100%}
+  .ft-cols{grid-template-columns:1fr 1fr;gap:28px 20px}
+  .ft-cols>div:last-child{grid-column:1/-1}
+  .ft-mark b{font-size:28px}
+  .ft-mark img{width:44px}
+  .ft-bot{padding:20px var(--m) 28px}
+  .ft-legal{flex-direction:column}
+}
+
+@media(prefers-reduced-motion:reduce){
+  *{transition:none !important;animation:none !important;scroll-behavior:auto !important}
+  .go:hover{transform:none;box-shadow:none !important}
+}
+</style>
+</head>
+<body>
+<a class="skip" href="#top">Hopp til innholdet</a>
+<header class="nv" id="nv">
+  <a class="nv-brand" href="/test" aria-label="Center Rahma, til forsiden">
+    <img src="/test/img/rahma-logo.png" width="601" height="640" alt="">
+    <span><b>Center Rahma</b><span>Moské og læringssenter</span></span>
+  </a>
+  <div class="navright">
+    <nav aria-label="Hovedmeny">
+      <ul class="nv-links">
+        <li><a href="/test">Hjem</a></li>
+        <li><a href="/test/arrangementer">Arrangementer</a></li>
+        <li><a href="/test/stott-oss">Støtt oss</a></li>
+        <li><a href="/test/kontakt-oss">Kontakt oss</a></li>
+      </ul>
+    </nav>
+    <a class="go nv-cta" href="/test/blimedlem">Bli medlem <span aria-hidden="true">→</span></a>
+    <a class="nv-support" href="/test/stott-oss">Støtt oss</a>
+    <button class="menubtn nv-menubtn" type="button" aria-expanded="false" aria-controls="meny"><span class="nv-burger" aria-hidden="true"><i></i><i></i></span><span class="mb-t">Meny</span></button>
+  </div>
+</header>
+
+<div class="menu nv-menu on-dark" id="meny" role="dialog" aria-label="Meny">
+  <div class="top"><span class="nv-menu-name">Center Rahma</span><button class="menubtn nv-close" type="button" data-close>Lukk</button></div>
+  <ul>
+    <li><a href="/test">Hjem</a></li>
+    <li><a href="/test/arrangementer">Arrangementer</a></li>
+    <li><a href="/test/stott-oss">Støtt oss</a></li>
+    <li><a href="/test/kontakt-oss">Kontakt oss</a></li>
+  </ul>
+  <a class="go light" href="/test/blimedlem">Bli medlem <span aria-hidden="true">→</span></a>
+  <p class="nv-menu-facts">Tvetenveien 152A, 0671 Oslo<br>Fredagsbønn: khutbah 13:00 · bønn 13:20</p>
+</div>
+
+<main id="top">
+
+<section class="k0 on-dark" aria-labelledby="h1">
+  <div class="wrap grid">
+    <div class="k0-say"><h1 id="h1">Om oss</h1><p class="lead">Center Rahma er et religiøst senter for tilbedelse og et viktig møtested for muslimer i Norge. Senteret fungerer både som et sted for bønn og som et samlingspunkt under islamske høytider.</p></div>
+    <p class="k0-hint">Fra et leid lokale på Grønland til eget lokale på Tveita.</p>
+  </div>
+</section>
+<section class="kch k1 on-dark" aria-labelledby="k-1992">
+  <div class="wrap grid">
+    <div class="kh"><h2 id="k-1992">Grunnlagt på Grønland</h2></div>
+    <p class="ktx">Center Rahma har sine røtter i det marokkanske miljøet i Oslo på begynnelsen av 1990-tallet. I 1992 ble senteret etablert av en liten gruppe ildsjeler. Det første tilholdsstedet var et leid lokale i Grønlandsleiret 17 på Grønland. Selv om lokalet ikke var optimalt for moskédrift og sosiale aktiviteter, fungerte det som senterets base helt frem til 2020.</p>
+  </div>
+</section>
+<section class="kch k2 on-dark" aria-labelledby="k-2020">
+  <div class="wrap grid">
+    <div class="kh"><h2 id="k-2020">Ny start på Tveita</h2></div>
+    <p class="ktx">Etter utbruddet av Covid-19 flyttet Center Rahma til nye leide lokaler på Tveita. Parallelt med dette har senteret i mange år arbeidet for å sikre et permanent tilholdssted.</p>
+  </div>
+</section>
+<section class="kba" aria-labelledby="k-2025">
+  <div class="kba-in">
+    <div class="ba " data-ba>
+      <picture><source media="(max-width:700px)" srcset="/test/img/om/lys-etter-sq.jpg"><img src="/test/img/om/lys-etter-wide.jpg" width="1360" height="850" alt="Mihraben i dag: to buer i lyst, utskåret tre med Koranen 72:18 over, blått teppe og vinduer mot byen" loading="lazy"></picture>
+      <picture><source media="(max-width:700px)" srcset="/test/img/om/lys-for-sq.jpg"><img class="ba-before" src="/test/img/om/lys-for-wide.jpg" width="1360" height="850" alt="De samme buene under oppussingen: bare plater, stige og betonggulv" loading="lazy"></picture>
+      <span class="ba-tag l" aria-hidden="true">Under oppussingen</span><span class="ba-tag r" aria-hidden="true">I dag</span>
+      <span class="ba-line" aria-hidden="true"></span><span class="ba-knob" aria-hidden="true"><svg viewBox="0 0 26 26" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="square"><path d="M9 7 3 13l6 6M17 7l6 6-6 6"/></svg></span>
+      <input type="range" min="0" max="100" value="50" step="1" aria-label="Sammenlign oppussingen med mihraben i dag">
+    </div>
+    <div class="kba-cap">
+      <div class="kh"><h2 id="k-2025">Permanent hjem</h2></div>
+      <div class="ktx"><p>I 2025 ble dette endelig en realitet da vi kjøpte lokaler i Tvetenveien 152 på Tveita. Oppussingen er ferdig, og dette er nå vår varige base og møteplass for medlemmer og besøkende.</p><p class="ba-help">Dra streken for å se de samme buene før og nå.</p></div>
+    </div>
+  </div>
+</section>
+<section class="rytme" aria-labelledby="h-tj">
+  <div class="wrap">
+    <div class="rytme-top"><h2 class="h2" id="h-tj">Moskeen i dag</h2><p>Center Rahma tilbyr et bredt spekter av aktiviteter og tjenester for medlemmer og besøkende.</p></div>
+    <div class="rytme-row"><section><h3>Hver dag</h3><p>Fem daglige bønner ledet av vår imam</p></section><section><h3>Hver fredag</h3><p>Fredagsbønn</p></section><section><h3>Hver uke</h3><p>Undervisning i religion og arabisk for barn og ungdom</p></section><section><h3>Gjennom året</h3><p>Feiring av Eid og andre religiøse høytider</p><p>Sosiale sammenkomster åpne for alle</p><p>Lokaler tilgjengelig for høytidsfeiringer, bryllup, dåp og andre passende arrangementer</p></section><section><h3>Når du trenger det</h3><p>Rådgivning og veiledning for medlemmer som har behov for det</p><p>Et trygt og inkluderende møtested for alle aldre og kjønn</p></section></div>
+  </div>
+</section>
+<section class="kw" aria-labelledby="h-kort">
+  <div class="wrap grid">
+    <figure class="kw-ph"><img src="/test/img/medlem.jpg" width="1333" height="2000" alt="Barn sitter på teppet i moskeen med bøker foran seg" loading="lazy"><figcaption class="cap">I moskeen</figcaption></figure>
+    <div class="kw-tx">
+      <h2 class="h2" id="h-kort">Undervisning er en av våre viktigste aktiviteter.</h2>
+      <blockquote><p>Vi er svært takknemlige for våre dedikerte frivillige lærere, som hver uke bruker av sin fritid for å undervise og støtte den kommende generasjonen muslimer i både arabisk og islamsk lære.</p></blockquote>
+    </div>
+  </div>
+</section>
+<section class="kt" aria-labelledby="h-kt">
+  <div class="wrap kt-in">
+    <h2 id="h-kt" class="kt-h">Ta kontakt</h2>
+    <p class="kt-p">Vi legger stor vekt på god kontakt med våre medlemmer, og bistår gjerne både med daglige gjøremål og større utfordringer. Center Rahma ønsker å være tilgjengelig når det trengs.</p>
+    <div class="kt-acts">
+      <a class="go" href="/test/kontakt-oss">Kontakt oss <span aria-hidden="true">→</span></a>
+      <a class="go line" href="/test/blimedlem">Bli medlem <span aria-hidden="true">→</span></a>
+    </div>
+  </div>
+</section>
+
+</main>
+<footer class="ft on-dark" id="bunn">
+  <div class="ft-top">
+    <div>
+      <a class="ft-mark" href="/test" aria-label="Center Rahma, til forsiden">
+        <img src="/test/img/rahma-logo-hvit.png" width="438" height="600" alt="">
+        <span><b>Center Rahma</b><span>Masjid Rahma, Tvetenveien 152A, 0671 Oslo</span></span>
+      </a>
+      <div class="ft-acts">
+        <a class="go light" href="/test/stott-oss">Støtt oss <span aria-hidden="true">→</span></a>
+        <a class="go" href="/test/blimedlem">Bli medlem <span aria-hidden="true">→</span></a>
+      </div>
+    </div>
+    <nav class="ft-cols" aria-label="Bunnmeny">
+      <div>
+        <h2 class="ft-h">Moskeen</h2>
+        <ul>
+          <li><a href="https://www.centerrahma.no/Bonnetider_2026.pdf" download="Bønnetider 2026.pdf">Bønnetider 2026</a></li>
+          <li><a href="/test#kontakt">Fredagsbønn</a></li>
+          <li><a href="/test#kontakt">Finn fram</a></li>
+          <li><a href="/test/om-oss" aria-current="page">Om oss</a></li>
+        </ul>
+      </div>
+      <div>
+        <h2 class="ft-h">Fellesskapet</h2>
+        <ul>
+          <li><a href="/test/arrangementer">Arrangementer</a></li>
+          <li><a href="/test/blimedlem">Bli medlem</a></li>
+        </ul>
+      </div>
+      <div>
+        <h2 class="ft-h">Kontakt</h2>
+        <ul>
+          <li><a href="mailto:post@centerrahma.no">post@centerrahma.no</a></li>
+          <li><a href="/test/kontakt-oss">Kontakt oss</a></li>
+          <li><a href="/test/stott-oss">Støtt oss</a></li>
+          <li><a href="https://www.facebook.com/masjidrahma" target="_blank" rel="noopener noreferrer">Facebook</a></li>
+        </ul>
+      </div>
+    </nav>
+  </div>
+  <div class="ft-bot">
+    <div class="ft-legal">
+      <span>© 2026 Center Rahma · Org.nr. 974 444 216</span>
+      <span>Bønnetider fra iBønn</span>
+      <span>Nettsiden er laget av <a href="https://www.idweb.no" target="_blank" rel="noopener noreferrer">IDweb</a></span>
+    </div>
+  </div>
+</footer>
+<script>
+(function(){
+  // phone menu: open, close with Lukk, a link, or Esc
+  var szMenu=document.getElementById('meny'), szOpen=document.querySelector('.navright .menubtn');
+  function szSet(o){szMenu.classList.toggle('open',o);szOpen.setAttribute('aria-expanded',o);if(o){szMenu.querySelector('[data-close]').focus();}else{szOpen.focus();}}
+  document.addEventListener('keydown',function(e){if(e.key==='Escape'&&szMenu.classList.contains('open'))setTimeout(function(){szSet(false)},0)});
+  szOpen.addEventListener('click',function(){szSet(true)});
+  szMenu.addEventListener('click',function(e){if(e.target.hasAttribute('data-close')||e.target.tagName==='A')szSet(false)});
+
+
+  // before / after: the range input sets --x; tags fade as the line passes them; one gentle nudge the first time
+  [].slice.call(document.querySelectorAll('[data-ba]')).forEach(function(w){
+    var r=w.querySelector('input'), tl=w.querySelector('.ba-tag.l'), tr=w.querySelector('.ba-tag.r'), touched=false;
+    var stories=document.querySelectorAll('[data-ba-story]');
+    function baSet(v){
+      v=Math.max(0,Math.min(100,v));
+      w.style.setProperty('--x',v+'%');
+      if(tl)tl.style.opacity=v<16?0:1; if(tr)tr.style.opacity=v>84?0:1;
+      r.setAttribute('aria-valuetext',v>=50?'Mest oppussingen ('+Math.round(v)+' prosent)':'Mest mihraben i dag ('+Math.round(100-v)+' prosent)');
+      [].forEach.call(stories,function(s){s.classList.toggle('on',(s.getAttribute('data-ba-story')==='for')===(v>=50))});
+    }
+    r.addEventListener('input',function(){touched=true;baSet(+r.value)});
+    baSet(+r.value);
+    if(window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches)return;
+    if(!('IntersectionObserver' in window))return;
+    var io=new IntersectionObserver(function(es){
+      if(!es[0].isIntersecting)return; io.disconnect();
+      var t0=null, start=+r.value;
+      function step(t){
+        if(touched)return; if(!t0)t0=t; var p=Math.min(1,(t-t0)/1600);
+        var v=start-22*Math.sin(Math.PI*p)*(1-p*0.15);
+        r.value=v; baSet(v); if(p<1)requestAnimationFrame(step); else {r.value=start;baSet(start);}
+      }
+      setTimeout(function(){requestAnimationFrame(step)},500);
+    },{threshold:.6});
+    io.observe(w);
+  });
+
+})();
+</script>
+</body>
+</html>
