@@ -5,7 +5,7 @@
   Decisions taken (owner asleep, "just make it"):
   1. The white card on the deep green field stays: double rule, square corners, hard emerald offset.
      It now reads as a membership card: issuer row (logo, Center Rahma, org.nr. 974 444 216),
-     the line «Medlem i Center Rahma», a printed blank name line and a small drawn eight-point seal.
+     the line «Medlem i Center Rahma», a printed blank name line and the Center Rahma logo as the seal (round 3: the eight-point star was removed on the owner's request).
      The name line is print (aria-hidden), not an input, and carries no member number, date or validity.
   2. Center Rahma appears once in the card's text (the membership line); the logo row says
      «Moské og læringssenter». The h1 is «Bli medlem»; the intro that repeated the h1 is gone.
@@ -330,15 +330,7 @@ h1,h2,h3{font-family:"Newsreader",Georgia,serif;font-weight:500;margin:0;letter-
       <h1 id="h1">Bli medlem</h1>
       <p class="member">Medlem i Center Rahma</p>
       <div class="nameline" aria-hidden="true"><i></i><span>Navn</span></div>
-      <svg class="seal" viewBox="0 0 100 100" aria-hidden="true" focusable="false">
-        <g fill="none" stroke="currentColor" stroke-width="2.2" stroke-linejoin="miter">
-          <circle cx="50" cy="50" r="46"/>
-          <circle cx="50" cy="50" r="41" stroke-width="1"/>
-          <rect x="24" y="24" width="52" height="52"/>
-          <rect x="24" y="24" width="52" height="52" transform="rotate(45 50 50)"/>
-          <circle cx="50" cy="50" r="12" stroke-width="1.6"/>
-        </g>
-      </svg>
+      <img class="seal" src="/test/img/rahma-logo.png" width="601" height="640" alt="">
     </div>
 
     <p class="lede">Som medlem støtter du arbeidet vårt og bidrar til vårt religiøse tilbud, aktiviteter og fellesskap.</p>
