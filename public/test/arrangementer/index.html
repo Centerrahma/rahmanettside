@@ -395,7 +395,7 @@ h1,h2,h3,h4{margin:0;font-family:"Newsreader",Georgia,serif;font-weight:500;lett
 
 <section class="uc" id="uka" aria-labelledby="uka-h">
   <div class="uc-top">
-    <div><h2 id="uka-h">Denne uka spesielt</h2><p class="uc-lead">Arrangementer og nyheter i tillegg til det faste. Velg en plakat for å se den stor og legge den i kalenderen.</p></div>
+    <div><h2 id="uka-h">Denne uken</h2></div>
   </div>
   <div class="uc-bar">
     <div class="uc-nav">
@@ -553,7 +553,7 @@ h1,h2,h3,h4{margin:0;font-family:"Newsreader",Georgia,serif;font-weight:500;lett
     all('[data-step="-1"]').forEach(function(b){b.disabled=I===0});
     all('[data-step="1"]').forEach(function(b){b.disabled=I===weeks.length-1});
     all('[data-home]').forEach(function(b){b.hidden=I===0});
-    head.textContent=I===0?'Denne uka spesielt':'Spesielt i '+L[I].toLowerCase();
+    head.textContent=I===0?'Denne uken':L[I];
     if(fromBottom)sec.scrollIntoView({behavior:reduce?'auto':'smooth',block:'start'});
   }
   all('[data-step]').forEach(function(b){b.addEventListener('click',function(){go(I+(+b.dataset.step),b.hasAttribute('data-bottom'))})});
