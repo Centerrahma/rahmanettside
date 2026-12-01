@@ -28,7 +28,6 @@
 .picture{position:relative;aspect-ratio:4/5;background:#e8dbc3}
 .picture img{object-fit:cover}
 .body{min-width:0}
-.label{font-size:14px;letter-spacing:.14em;text-transform:uppercase;color:#0f5d4e;margin:0 0 14px}
 .body h1{margin:0 0 18px}
 .facts{margin:0 0 28px;display:grid;gap:6px;font-size:18px;line-height:1.5}
 .text p{font-size:19px;line-height:1.65;margin:0 0 1.1em;max-width:62ch;white-space:pre-line}

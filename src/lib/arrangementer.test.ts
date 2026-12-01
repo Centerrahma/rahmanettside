@@ -278,3 +278,11 @@ test('an Internal event with a stock picture still gets nothing', async () => {
   assert.deepEqual(await fetchPublicBanner('12'), { ok: false, reason: 'not-public' });
   assert.equal(urls.length, 1);
 });
+
+test('events come from SharePoint unless EVENTS_SOURCE says innlegg', async () => {
+  const { eventsSource } = await import('./arrangementer.ts');
+  assert.equal(eventsSource({}), 'sharepoint');
+  assert.equal(eventsSource({ EVENTS_SOURCE: 'sharepoint' }), 'sharepoint');
+  assert.equal(eventsSource({ EVENTS_SOURCE: 'innlegg' }), 'innlegg');
+  assert.equal(eventsSource({ EVENTS_SOURCE: 'Innlegg ' }), 'sharepoint');
+});

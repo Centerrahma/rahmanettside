@@ -21,6 +21,7 @@ export async function POST(request: NextRequest) {
   }
   // Also drops the cached Graph response, which is tagged to this page.
   revalidatePath('/arrangementer');
+  revalidatePath('/test');
   revalidateTag('arrangementer', { expire: 0 });
   return NextResponse.json({ revalidated: true });
 }

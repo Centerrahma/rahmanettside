@@ -4,9 +4,7 @@ import type { Innlegg } from './lager.ts';
 
 export const NYHETER_REVALIDATE_SECONDS = 60;
 
-/** The post's picture; the version changes on every edit, so no cache keeps an old picture. */
-export const bildeAdresse = (i: Pick<Innlegg, 'id' | 'oppdatert'>) =>
-  `/api/innlegg/${i.id}/bilde.jpg?v=${Date.parse(i.oppdatert)}`;
+export { bildeAdresse, innleggAdresse } from './adresse.ts';
 
 /** Null when DATABASE_URL is missing; the page then shows its empty state and stays out of search. */
 export async function publiserteKunngjoringer(maks?: number): Promise<Innlegg[] | null> {

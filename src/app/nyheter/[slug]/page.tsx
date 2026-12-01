@@ -39,21 +39,22 @@ export default async function InnleggPage({ params }: Props) {
   const innlegg = await publisertInnlegg((await params).slug);
   if (!innlegg) notFound();
   const arrangement = innlegg.type === 'arrangement' && innlegg.start;
+  const visBilde = innlegg.harBilde || !innlegg.tekst;
   return (
     <main className={s.screen} data-nyheter-page>
       <div className={s.wrap}>
         <Link className={s.back} href={arrangement ? '/arrangementer' : '/nyheter'}>
           <span aria-hidden="true">←</span> {arrangement ? 'Alle arrangementer' : 'Alle nyheter'}
         </Link>
-        {/* The made picture repeats the text, so the page shows a picture only when one was uploaded. */}
-        <article className={innlegg.harBilde ? s.article : s.articleText}>
-          {innlegg.harBilde && (
+        {/* An uploaded picture always shows. The made poster repeats the text, so it shows only when
+            the post has no text of its own (the user's choice, 2026-12-01). */}
+        <article className={visBilde ? s.article : s.articleText}>
+          {visBilde && (
             <div className={s.picture}>
-              <Image src={bildeAdresse(innlegg)} alt={`Bilde til ${innlegg.tittel}`} fill unoptimized priority sizes="(max-width: 900px) 90vw, 420px" />
+              <Image src={bildeAdresse(innlegg)} alt={innlegg.harBilde ? `Bilde til ${innlegg.tittel}` : `Plakat: ${innlegg.tittel}`} fill unoptimized priority sizes="(max-width: 900px) 90vw, 420px" />
             </div>
           )}
           <div className={s.body}>
-            <p className={s.label}>{arrangement ? 'Arrangement' : 'Kunngjøring'}</p>
             <h1>{innlegg.tittel}</h1>
             <div className={s.facts}>
               {arrangement ? (

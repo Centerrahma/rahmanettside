@@ -39,7 +39,7 @@ Plan: `tasks/plan.md`. For hver oppgave gjelder `npm test`, `npm run build` og `
   - Verifisering: Manuelt på 390 og 1440 px. Den bygde HTML-en har riktig `og:image`.
   - Filer: `src/app/nyheter/page.tsx`, `src/app/nyheter/[slug]/page.tsx`, `src/components/forside/...`, `src/app/sitemap.ts`
 
-- [ ] **T6: Arrangementer fra eget lager bak `fetchPublicEvents()`** (S)
+- [x] **T6: Arrangementer fra eget lager bak `fetchPublicEvents()`** (S) *Bygget 2026-12-01: `EVENTS_SOURCE=innlegg` velger lageret, alt annet SharePoint. PublicEvent fikk valgfritt `href`. Ikke slått på i produksjon.*
   - Akseptanse: Med `EVENTS_SOURCE=innlegg` returneres publiserte arrangementer som `PublicEvent`, med samme filtrering (ikke passert, soonest først). Med `sharepoint` (standard) er alt som i dag. Ingen av de ni filene som importerer funksjonen endres.
   - Verifisering: Enhetstester av mappingen til `PublicEvent`. Manuelt: /arrangementer og forsidekalenderen med begge kildene.
   - Filer: `src/lib/arrangementer.ts`, `src/lib/innlegg/arrangementer.ts`, `src/lib/innlegg/arrangementer.test.ts`
@@ -50,7 +50,7 @@ Plan: `tasks/plan.md`. For hver oppgave gjelder `npm test`, `npm run build` og `
   - Verifisering: Enhetstest av `pending()` og statusovergangene. Manuelt: publiser, rediger og slett et testinnlegg lokalt.
   - Filer: `src/lib/publisering/status.ts`, `src/lib/publisering/status.test.ts`, `src/app/styret/[id]/page.tsx`, `src/app/api/styret/innlegg/[id]/publiser/route.ts`
 
-- [ ] **T5b: Innleggene på oppslagstavla i /test** (M) *Besluttet 2026-11-30: /test (public/test/index.html) blir den nye forsiden, og tavla «Arrangementer» skal vise både arrangementer og kunngjøringer som plakater. Den erstatter A/B/C-forslagene. Krever at /test bygges om fra statisk HTML til en Next-side (egen oppgave). Auto-bildet tegnes i samme stil som plakatene på /test.*
+- [x] **T5b: Innleggene på oppslagstavla i /test** (M) *Bygget 2026-12-01: /test serveres av `src/app/test/route.ts` fra malen `src/app/test/forside.html`, og bare tavla byttes ut (`lib/forside/tavle.ts` + `tavle-html.ts`). Regler: kunngjøringer fra de siste 14 dagene (maks 2) først, så kommende arrangementer, maks 5. Tom tavle fjerner seksjonen. Bønnepanelet og skjemaene på /test er fortsatt statiske; full ombygging til React tas når /test skal bli forsiden.* (opprinnelig: *Besluttet 2026-11-30: /test (public/test/index.html) blir den nye forsiden, og tavla «Arrangementer» skal vise både arrangementer og kunngjøringer som plakater. Den erstatter A/B/C-forslagene. Krever at /test bygges om fra statisk HTML til en Next-side (egen oppgave). Auto-bildet tegnes i samme stil som plakatene på /test.*
 
 ### Sjekkpunkt B
 - [ ] Innlegg fra `/styret` vises på /nyheter, på forsiden og under /arrangementer (lokalt og i Preview).

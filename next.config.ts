@@ -27,6 +27,8 @@ const securityHeaders = [
 const nextConfig: NextConfig = {
   // the picture made for posts without one reads the logo and fonts at request time
   outputFileTracingIncludes: {
+    // /test reads its page template at request time (src/app/test/route.ts)
+    '/test': ['./src/app/test/forside.html'],
     '/api/innlegg/[id]/bilde.jpg': [
       './public/rahma_logo_hvit.png',
       './node_modules/@fontsource/newsreader/files/newsreader-latin-500-normal.woff',
@@ -84,10 +86,6 @@ const nextConfig: NextConfig = {
         headers: [{ key: 'X-Robots-Tag', value: 'noindex, nofollow' }],
       },
     ];
-  },
-  // serve public/test/index.html at /test
-  async rewrites() {
-    return [{ source: '/test', destination: '/test/index.html' }];
   },
 };
 

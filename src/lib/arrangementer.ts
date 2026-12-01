@@ -4,6 +4,8 @@
 // Internal, so nothing is published by accident.
 // Setup: docs/sharepoint-arrangementer.md.
 import { GRAPH_BASE, REQUEST_TIMEOUT_MS, SHAREPOINT_APP, getGraphToken } from './graph.ts';
+import { innleggLager } from './innlegg/db.ts';
+import { innleggTilArrangementer } from './innlegg/arrangementer.ts';
 
 /**
  * Internal column names in the SharePoint list, the set tested in Graph Explorer
@@ -31,6 +33,8 @@ export interface PublicEvent {
   location: string | null;
   /** Our own address for the event's picture, never SharePoint's: visitors are not signed in there. */
   image: string | null;
+  /** The event's own page, for events written on /styret; SharePoint events have none. */
+  href?: string;
 }
 
 type Fields = Record<string, unknown>;
@@ -75,8 +79,19 @@ export function toPublicEvents(items: GraphItem[], now: Date): PublicEvent[] {
     .sort((a, b) => Date.parse(a.start) - Date.parse(b.start));
 }
 
-/** Null when the list is not configured yet (no site or list ID). Throws when Graph fails. */
+/**
+ * The source of the site's events: EVENTS_SOURCE=innlegg reads the events written on /styret;
+ * anything else (the default) reads SharePoint. A setting, so the switch can be undone in Vercel.
+ */
+export const eventsSource = (env: Record<string, string | undefined> = process.env) =>
+  env.EVENTS_SOURCE === 'innlegg' ? 'innlegg' : 'sharepoint';
+
+/** Null when the source is not configured yet. Throws when it fails. */
 export async function fetchPublicEvents(now = new Date()): Promise<PublicEvent[] | null> {
+  if (eventsSource() === 'innlegg') {
+    const lager = innleggLager();
+    return lager ? innleggTilArrangementer(await lager.publiserte('arrangement', 200), now) : null;
+  }
   const { SHAREPOINT_SITE_ID, SHAREPOINT_LIST_ID } = process.env;
   if (!SHAREPOINT_SITE_ID || !SHAREPOINT_LIST_ID) return null;
 

@@ -30,6 +30,7 @@ function oppfrisk(i: Pick<Innlegg, 'slug'>) {
   revalidatePath(`/nyheter/${i.slug}`);
   revalidatePath('/arrangementer');
   revalidatePath('/');
+  revalidatePath('/test');
   revalidatePath('/styret');
 }
 
