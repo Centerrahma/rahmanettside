@@ -83,12 +83,6 @@ const nextConfig: NextConfig = {
       { source: '/test/stott-oss', destination: '/test/stott-oss/index.html' },
       { source: '/test/kontakt-oss', destination: '/test/kontakt-oss/index.html' },
       { source: '/test/blimedlem', destination: '/test/blimedlem/index.html' },
-      // impeccable proposals: an improved version of each /test page, for the board to compare
-      { source: '/test/forslag', destination: '/test/forslag/index.html' },
-      { source: '/test/forslag/arrangementer', destination: '/test/forslag/arrangementer/index.html' },
-      { source: '/test/forslag/stott-oss', destination: '/test/forslag/stott-oss/index.html' },
-      { source: '/test/forslag/kontakt-oss', destination: '/test/forslag/kontakt-oss/index.html' },
-      { source: '/test/forslag/blimedlem', destination: '/test/forslag/blimedlem/index.html' },
     ];
   },
 };
