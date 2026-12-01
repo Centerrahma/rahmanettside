@@ -337,10 +337,12 @@ h3{font-size:24px;line-height:1.12}
   .bk-rows{gap:22px;margin-top:24px}
   .bk-dot{display:none}
   .bk-nb{display:block}
-  .bk-rows li{grid-template-columns:44px minmax(0,1fr);gap:14px;align-items:start}
+  .bk-rows li{grid-template-columns:44px minmax(0,1fr) 44px;gap:14px;align-items:center}
   .bk-ico{width:44px;height:44px}
-  .bk-act{grid-column:2;justify-self:start;margin-top:-6px}
-  .bk-big{font-size:18px}
+  .bk-act{grid-column:3;justify-self:end;width:44px;height:44px;min-height:44px;padding:0;justify-content:center;font-size:0;gap:0}
+  .bk-act span{font-size:18px}
+  .bk-big{font-size:17px}
+  .bk-big{overflow-wrap:normal;word-break:keep-all}
   .bk-letter{padding:26px 20px 28px}
   .bk-pair{grid-template-columns:1fr}
   .bk-send{flex-direction:column-reverse;align-items:stretch}
@@ -422,6 +424,15 @@ h3{font-size:24px;line-height:1.12}
   .env.run .env-stamp,.env.run .env-date,.env.run .env-thanks{opacity:1}
   .env.run .env-sheet{transform:translateY(9%)}
 }
+
+/* round 3: a giving verse under Støtt moskeen (3:92, the same text as Støtt oss) */
+.st-verse{margin:36px 0 0;padding-top:24px;border-top:1px solid rgba(251,253,252,.3);max-width:46ch}
+.st-verse-ar{margin:0;font:400 clamp(22px,1.8vw,26px)/1.9 "Amiri",serif;text-align:right}
+.st-verse-no{margin:12px 0 0;font:italic 500 18px/1.5 "Newsreader",Georgia,serif}
+.st-verse-ref{margin:8px 0 0;font-size:14px;font-weight:600}
+@media(max-width:760px){.st-verse{border-top-color:var(--line)}.st-verse-ar{font-size:21px}.st-verse-no{font-size:17px}}
+@media(max-width:400px){.bk-big{font-size:16px}}
+@media(max-width:370px){.bk-big{font-size:15px}}
 </style>
 </head>
 <body>
@@ -614,18 +625,23 @@ h3{font-size:24px;line-height:1.12}
       <p>Staten gir tilskudd for hvert registrerte medlem.</p>
       <a class="tlink" href="/test/forslag/blimedlem">Bli medlem <span aria-hidden="true">→</span></a>
     </div>
+    <blockquote class="st-verse">
+      <p class="st-verse-ar" lang="ar" dir="rtl">لَن تَنَالُوا۟ ٱلْبِرَّ حَتَّىٰ تُنفِقُوا۟ مِمَّا تُحِبُّونَ ۚ وَمَا تُنفِقُوا۟ مِن شَىْءٍۢ فَإِنَّ ٱللَّهَ بِهِۦ عَلِيمٌۭ</p>
+      <p class="st-verse-no">«Dere når ikke det gode før dere gir av det dere er glad i. Og hva dere enn gir, så vet Allah om det.»</p>
+      <p class="st-verse-ref">Koranen 3:92</p>
+    </blockquote>
     <p class="st-org">Center Rahma · org.nr. 974 444 216</p>
   </div>
   <div class="st-right">
     <div class="st-panel">
       <div class="st-switch" role="group" aria-label="Hvor ofte vil du gi?">
-        <button type="button" aria-pressed="true" data-k="once">Doner</button>
+        <button type="button" aria-pressed="true" data-k="once">Én gang</button>
         <button type="button" aria-pressed="false" data-k="month">Fast månedlig</button>
       </div>
       <div class="st-main">
         <div aria-live="polite" aria-atomic="true">
-          <h3 data-st="t">Doner</h3>
-          <p class="st-line" data-st="l">Én gang, når det passer deg.</p>
+          <h3 data-st="t">Én gang</h3>
+          <p class="st-line" data-st="l">Når det passer deg.</p>
           <div class="st-numrow">
             <p class="st-num"><span class="st-v">Vipps</span><b data-st="n">77811</b></p>
             <button type="button" class="btn btn-line st-copy" data-copy>Kopier nummer</button>
@@ -636,7 +652,7 @@ h3{font-size:24px;line-height:1.12}
           <figcaption>Skann med kameraet</figcaption>
         </figure>
       </div>
-      <a class="btn st-go" data-st="u" href="https://qr.vipps.no/vp/EN4k-ZL0M" target="_blank" rel="noopener noreferrer"><span data-st="a">Doner med Vipps</span><span aria-hidden="true">→</span></a>
+      <a class="btn st-go" data-st="u" href="https://qr.vipps.no/vp/EN4k-ZL0M" target="_blank" rel="noopener noreferrer"><span data-st="a">Støtt med Vipps</span><span aria-hidden="true">→</span></a>
       <p class="st-more"><a class="tlink" href="mailto:post@centerrahma.no?subject=Kontonummer">Få kontonummeret på e-post <span aria-hidden="true">→</span></a></p>
     </div>
   </div>
@@ -780,7 +796,7 @@ h3{font-size:24px;line-height:1.12}
   });
 
   // «Støtt moskeen»: the switch picks one-off or monthly; ?gi=maned opens on monthly for checking
-  var W={once:{t:'Doner',l:'Én gang, når det passer deg.',n:'77811',u:'https://qr.vipps.no/vp/EN4k-ZL0M',q:'/test/img/vipps-qr.png',a:'Doner med Vipps'},month:{t:'Fast månedlig beløp',l:'Et fast beløp trekkes hver måned.',n:'43392',u:'https://qr.vipps.no/donations/43392',q:'/test/img/vipps-43392.png',a:'Sett opp fast beløp i Vipps'}};
+  var W={once:{t:'Én gang',l:'Når det passer deg.',n:'77811',u:'https://qr.vipps.no/vp/EN4k-ZL0M',q:'/test/img/vipps-qr.png',a:'Støtt med Vipps'},month:{t:'Fast månedlig beløp',l:'Et fast beløp trekkes hver måned.',n:'43392',u:'https://qr.vipps.no/donations/43392',q:'/test/img/vipps-43392.png',a:'Sett opp fast beløp i Vipps'}};
   var sb=[].slice.call(document.querySelectorAll('.st-switch button'));
   function stq(k){return document.querySelector('[data-st='+k+']');}
   function give(k){
