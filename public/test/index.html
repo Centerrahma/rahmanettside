@@ -60,7 +60,7 @@ Questions for the board (missing facts, not invented):
   --mist:#eef3f1;
   --line:#dfe7e3;
   --m:clamp(20px,6vw,96px);
-  --util:40px; --nav:84px;
+  --util:0px; --nav:84px;
   --bsh:var(--emerald); /* the hover block behind a clickable thing: emerald on light, white on dark */
   --ease:cubic-bezier(.22,1,.36,1); /* ease-out-quint */
   --sans:"Inter",system-ui,sans-serif;
@@ -96,8 +96,6 @@ h3{font-size:24px;line-height:1.12}
 .tlink:hover{text-decoration-thickness:2.5px}
 
 /* ---------- util bar + nav ---------- */
-.nv-util{height:var(--util);display:flex;align-items:center;justify-content:space-between;gap:24px;padding:0 var(--m);background:var(--green);font:500 14px/1 var(--sans)}
-.nv-util a{text-decoration:underline;text-underline-offset:3px;padding:12px 0}
 .nv{position:sticky;top:0;z-index:40;height:var(--nav);display:flex;align-items:center;justify-content:space-between;gap:32px;padding:0 var(--m);background:var(--paper);border-bottom:1px solid transparent;transition:border-color .25s}
 .nv.scrolled{border-bottom-color:var(--line)}
 .nv-brand{display:flex;align-items:center;gap:14px;text-decoration:none;color:var(--ink)}
@@ -128,7 +126,7 @@ h3{font-size:24px;line-height:1.12}
 .nv-menu-facts{margin-top:auto;padding-top:32px;font-size:15px;font-weight:500;line-height:1.6}
 @media(max-width:1100px){.nv-links{gap:22px}.navright{gap:24px}}
 @media(max-width:980px){.nv-links,.navright>.nv-cta{display:none}.menubtn,.nv-give{display:inline-flex}.navright{gap:10px}}
-@media(max-width:900px){:root{--util:0px}.nv-util{display:none}}
+@media(max-width:900px){:root{--util:0px}}
 @media(max-width:600px){:root{--nav:68px}.nv-brand img{width:36px}.nv-brand b{font-size:23px;white-space:nowrap}.nv-brand span span{display:none}}
 @media(max-width:430px){.nv{gap:10px}.nv-brand{gap:10px}.nv-brand img{width:32px}.nv-brand b{font-size:21px}
   .navright{gap:10px}.nv-give{padding:0 10px;font-size:14px}
@@ -438,10 +436,6 @@ h3{font-size:24px;line-height:1.12}
 <body>
 <a class="skip" href="#top">Hopp til innholdet</a>
 
-<div class="nv-util dk">
-  <span>Center Rahma · Tvetenveien 152A, 0671 Oslo</span>
-  <a href="mailto:post@centerrahma.no">post@centerrahma.no</a>
-</div>
 <header class="nv" id="nv">
   <a class="nv-brand" href="/test" aria-label="Center Rahma, forsiden">
     <img src="/test/img/rahma-logo.png" width="601" height="640" alt="">
