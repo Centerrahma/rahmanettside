@@ -75,13 +75,14 @@ const nextConfig: NextConfig = {
       },
     ];
   },
-  // serve public/test/index.html at /test, and the events, giving and contact pages under it
+  // serve public/test/index.html at /test, and the events, giving, contact and membership pages under it
   async rewrites() {
     return [
       { source: '/test', destination: '/test/index.html' },
       { source: '/test/arrangementer', destination: '/test/arrangementer/index.html' },
       { source: '/test/stott-oss', destination: '/test/stott-oss/index.html' },
       { source: '/test/kontakt-oss', destination: '/test/kontakt-oss/index.html' },
+      { source: '/test/blimedlem', destination: '/test/blimedlem/index.html' },
     ];
   },
 };
