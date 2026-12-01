@@ -119,6 +119,13 @@ describe('innlegg store', { skip: url ? false : 'TEST_DATABASE_URL is not set' }
     assert.equal(await lager.hentBilde(ny.id), null);
   });
 
+  test('the channel status is stored and read back', async () => {
+    const ny = await lager.opprett({ type: 'kunngjoring', tittel: 'Kanaler', tekst: 'a' }, 'x');
+    const kanaler = { nettside: { tilstand: 'publisert', tid: 'a' }, facebook: { tilstand: 'feilet', feil: 'Token', tid: 'b' } };
+    await lager.settKanaler(ny.id, kanaler);
+    assert.deepEqual((await lager.hent(ny.id))?.kanaler, kanaler);
+  });
+
   test('an id that is not a uuid finds nothing instead of throwing', async () => {
     assert.equal(await lager.hent('123'), null);
   });

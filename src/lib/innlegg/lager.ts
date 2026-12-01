@@ -167,6 +167,12 @@ export function lagInnleggLager(sql: Sql) {
       });
     },
 
+    /** Where the post has gone out (src/lib/publisering/status.ts). */
+    async settKanaler(id: string, kanaler: Record<string, unknown>): Promise<void> {
+      if (!UUID.test(id)) return;
+      await sql`update innlegg set kanaler = ${sql.json(kanaler as never)} where id = ${id}`;
+    },
+
     async slett(id: string): Promise<boolean> {
       if (!UUID.test(id)) return false;
       const r = await sql`delete from innlegg where id = ${id}`;

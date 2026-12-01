@@ -45,7 +45,7 @@ Plan: `tasks/plan.md`. For hver oppgave gjelder `npm test`, `npm run build` og `
   - Filer: `src/lib/arrangementer.ts`, `src/lib/innlegg/arrangementer.ts`, `src/lib/innlegg/arrangementer.test.ts`
   - Spør først før `EVENTS_SOURCE=innlegg` settes i produksjon.
 
-- [ ] **T7: Forhåndsvisning, Publiser-knapp og status per kanal** (M)
+- [x] **T7: Forhåndsvisning, Publiser-knapp og status per kanal** (M) *Bygget 2026-12-01: `lib/publisering/status.ts` + `send.ts`; nettsiden først, så Facebook og Instagram; «Prøv igjen» sender bare til det som mangler; redigering oppdaterer Facebook-teksten; sletting sletter Facebook-innlegget og ber om sletting i Instagram-appen.*
   - Akseptanse: Forhåndsvisningen viser innlegget slik det blir på nettsiden, Facebook og Instagram. Publiser setter nettsiden til `publisert` og revaliderer de berørte sidene. Statuslisten viser hver kanal. Prøv igjen sender bare til kanaler som ikke er publisert. Redigering oppdaterer nettsiden, og sletting fjerner innlegget fra nettsiden.
   - Verifisering: Enhetstest av `pending()` og statusovergangene. Manuelt: publiser, rediger og slett et testinnlegg lokalt.
   - Filer: `src/lib/publisering/status.ts`, `src/lib/publisering/status.test.ts`, `src/app/styret/[id]/page.tsx`, `src/app/api/styret/innlegg/[id]/publiser/route.ts`
@@ -58,7 +58,7 @@ Plan: `tasks/plan.md`. For hver oppgave gjelder `npm test`, `npm run build` og `
 
 ## Fase 3: WhatsApp
 
-- [ ] **T8: Del til WhatsApp-kanalen** (S)
+- [x] **T8: Del til WhatsApp-kanalen** (S) *Bygget 2026-12-01 (`DelWhatsApp.tsx`). Gjenstår: prøve på ekte Android og iPhone at kanalen kan velges.*
   - Akseptanse: Etter publisering finnes knappen «Del til WhatsApp». På mobil bruker den `navigator.share` med bilde og tekst når `canShare({ files })` er sant. Ellers brukes `wa.me/?text=` med tekst og lenke til innlegget. Knappene «Kopier tekst» og «Last ned bilde» er alltid med.
   - Verifisering: Enhetstest av tekst og lenke. **Test på ekte telefon** (Android og iPhone) at WhatsApp-kanalen kan velges. Resultatet noteres i specen.
   - Filer: `src/components/styret/DelWhatsApp.tsx`, `src/lib/publisering/whatsapp.ts`, `src/lib/publisering/whatsapp.test.ts`
@@ -73,15 +73,24 @@ Plan: `tasks/plan.md`. For hver oppgave gjelder `npm test`, `npm run build` og `
   - Verifisering: `GET /{page-id}?fields=name` og `GET /{ig-user-id}/content_publishing_limit` svarer med tokenen.
   - Filer: `docs/krysspublisering.md`
 
-- [ ] **T10: Publisering til Facebook** (M)
+- [x] **T10: Publisering til Facebook** (M) *Kode og tester mot innspilte svar ferdig 2026-12-01 (`lib/publisering/meta.ts`, Graph API v26.0). Avslått til META_*-innstillingene finnes. Første ekte post: spør brukeren.*
   - Akseptanse: Publiser poster tekst og bilde til siden og lagrer post-id. En feil lagres med Metas melding, uten å stoppe andre kanaler. Redigering oppdaterer teksten. Sletting tilbyr å slette posten.
   - Verifisering: Tester mot innspilte svar (suksess, utløpt token, rate limit). Første ekte post går til en test-side eller som skjult post, **etter å ha spurt brukeren**.
   - Filer: `src/lib/publisering/facebook.ts`, `src/lib/publisering/facebook.test.ts`, `src/app/api/styret/innlegg/[id]/publiser/route.ts`
 
-- [ ] **T11: Publisering til Instagram** (M)
+- [x] **T11: Publisering til Instagram** (M) *Kode og tester ferdig 2026-12-01: container → FINISHED → publish, bildet får hvite kanter til 4:5–1,91:1 (`?f=ig`). Sletting/endring må gjøres i appen. Første ekte post: spør brukeren.*
   - Akseptanse: Først opprettes en container med `image_url` (innleggets offentlige JPEG) og caption, deretter `media_publish`. Media-id lagres. Styresiden sier at Instagram-innlegg ikke kan redigeres via API-et. Sletting forklarer at det gjøres i appen hvis API-et ikke tillater det.
   - Verifisering: Tester mot innspilte svar, inkludert at containeren ikke er klar ennå. Første ekte post **etter å ha spurt brukeren**.
   - Filer: `src/lib/publisering/instagram.ts`, `src/lib/publisering/instagram.test.ts`, `src/app/api/styret/innlegg/[id]/publiser/route.ts`
+
+### Å sjekke når Meta er koblet til (notert 2026-12-01)
+- [ ] Meta må få hentet `/api/innlegg/<id>/bilde.jpg` fra live-siden. Vercels bot-sjekk har avvist skript siden ~2026-10-07; samme sjekk gjelder forhåndsvisning av lenker.
+- [ ] Bekreft at POST /{post-id} med `message` endrer teksten på et bildeinnlegg, og at DELETE /{post-id} sletter det.
+- [ ] Bekreft at Instagram-innlegg ikke kan slettes via API-et (koden ber styret slette i appen).
+- [ ] Hent `?f=ig` for et høyt opplastet bilde og sjekk formen (bare hjelpefunksjonen er testet).
+- [ ] Et nytt bilde på et publisert innlegg endres ikke på Facebook. Si det i merknaden til styret.
+- [ ] `merknad` i adressen viser vilkårlig tekst. Bytt til faste koder når innloggingen (T1) kommer.
+- [ ] WhatsApp på ekte Android og iPhone: at kanalen kan velges, og at teksten følger med bildet.
 
 ### Sjekkpunkt D: ferdig
 - [ ] Alle suksesskriteriene i specen er oppfylt.

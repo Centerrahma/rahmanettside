@@ -38,3 +38,15 @@ test('a file over the limit is refused before it is read', async () => {
   const r = await behandleBilde(Buffer.alloc(MAKS_BYTES + 1));
   assert.equal(r.ok, false);
 });
+
+test('for Instagram a tall poster gets white sides to reach 4:5, and a wide photo gets bands to reach 1.91:1', async () => {
+  const { tilInstagram } = await import('./opplasting.ts');
+  const hoy = await tilInstagram(await bilde(707, 1000));
+  const h = await sharp(hoy).metadata();
+  assert.ok(Math.abs(h.width! / h.height! - 0.8) < 0.01, `${h.width}×${h.height}`);
+  const bred = await tilInstagram(await bilde(3000, 1000));
+  const b = await sharp(bred).metadata();
+  assert.ok(Math.abs(b.width! / b.height! - 1.91) < 0.01, `${b.width}×${b.height}`);
+  const passer = await bilde(1080, 1350);
+  assert.equal(await tilInstagram(passer), passer); // already fine: left as it is
+});

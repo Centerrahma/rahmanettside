@@ -70,6 +70,23 @@
 .slett{background:#fff;color:var(--feil);border:2px solid var(--feil)}
 .slett:hover{background:#fbeceb}
 
+.advarsel{margin:0 0 24px;padding:14px 16px;background:#fff6d6;border-left:4px solid #b88a00;font-size:17px;line-height:1.45}
+.kanaler,.whatsapp{margin:8px 0 32px;padding:20px;border:2px solid var(--strek)}
+.kanaler h2,.whatsapp h2,.delOverskrift{margin:0 0 14px;font:500 24px/1.2 var(--serif)}
+.delOverskrift{margin-top:8px}
+.kanaler ul{list-style:none;margin:0 0 16px;padding:0;display:grid;gap:10px}
+.kanaler li{display:grid;grid-template-columns:110px minmax(0,1fr);gap:12px;font-size:16px;line-height:1.45}
+.kanalNavn{font-weight:600}
+.kanaler li[data-tilstand=publisert] .kanalStatus{color:var(--smaragd-mork)}
+.kanaler li[data-tilstand=feilet] .kanalStatus{color:var(--feil)}
+.kanaler li[data-tilstand=usikker] .kanalStatus{color:#8a6400}
+.kanaler li[data-tilstand=av] .kanalStatus,.kanaler li[data-tilstand=venter] .kanalStatus{color:var(--dempet)}
+.kanaler a{color:var(--smaragd)}
+.knapperRad{display:flex;flex-wrap:wrap;gap:12px}
+.waTekst{margin-top:16px;font-size:15px}
+.waTekst summary{cursor:pointer;min-height:44px;display:flex;align-items:center}
+.waTekst pre{white-space:pre-wrap;font:inherit;margin:8px 0 0;padding:12px;background:#f5f7f6}
+
 @media(max-width:600px){
   .rad{grid-template-columns:1fr}
   .linje{grid-template-columns:52px minmax(0,1fr);gap:12px}
@@ -77,4 +94,6 @@
   .linje .status{grid-column:2;justify-self:start}
   .knapper{display:grid}
   .knapper .primaer,.knapper .sekundaer{width:100%}
+  .knapperRad{display:grid}
+  .kanaler li{grid-template-columns:1fr;gap:2px}
 }

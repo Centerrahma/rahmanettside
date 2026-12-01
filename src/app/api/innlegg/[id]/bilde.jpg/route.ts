@@ -2,6 +2,7 @@ import { NextResponse } from 'next/server';
 import { innleggLager } from '@/lib/innlegg/db';
 import { tilInput } from '@/lib/innlegg/lager';
 import { lagAutoBilde } from '@/lib/publisering/auto-bilde';
+import { tilInstagram } from '@/lib/innlegg/opplasting';
 import { styretApent } from '@/lib/styret/las';
 
 // A post's picture at one public address: Instagram, Facebook, og:image and the WhatsApp
@@ -26,8 +27,10 @@ const jpegSvar = (jpeg: Buffer, cache: string) =>
     },
   });
 
-export async function GET(_req: Request, { params }: { params: Promise<{ id: string }> }) {
+export async function GET(req: Request, { params }: { params: Promise<{ id: string }> }) {
   const { id } = await params;
+  // ?f=ig: the same picture in a shape Instagram accepts (4:5 to 1.91:1)
+  const instagram = new URL(req.url).searchParams.get('f') === 'ig';
   const lager = innleggLager();
   if (!lager) return ikkeFunnet();
   try {
@@ -38,7 +41,8 @@ export async function GET(_req: Request, { params }: { params: Promise<{ id: str
     if (utkast && !styretApent()) return ikkeFunnet();
     const cache = utkast ? 'private, no-store' : CACHE;
     const lastetOpp = innlegg.harBilde ? await lager.hentBilde(id) : null;
-    return jpegSvar(lastetOpp ?? (await lagAutoBilde(tilInput(innlegg))), cache);
+    const jpeg = lastetOpp ?? (await lagAutoBilde(tilInput(innlegg)));
+    return jpegSvar(instagram ? await tilInstagram(jpeg) : jpeg, cache);
   } catch (err) {
     console.error(`[innlegg] Could not serve the picture for ${id}:`, err);
     return NextResponse.json({ error: 'Unavailable' }, { status: 502, headers: { 'Cache-Control': 'no-store' } });

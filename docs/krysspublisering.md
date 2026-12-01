@@ -76,7 +76,17 @@ Nye innstillinger, også endringer i `STYRET_TILGANG`, gjelder først etter nest
 Dette trengs først når publiseringen til Meta bygges (T9–T11), men det kan ta uker hvis Meta vil gjennomgå appen.
 
 - [ ] Gjør Instagram om til **bedriftskonto** (Innstillinger → Kontotype og verktøy → Bytt til profesjonell konto → Bedrift) og koble den til moskeens Facebook-side.
-- [ ] Finn ut hvem som er **administrator for Facebook-siden og i Meta Business**. Den personen lager appen og systembrukeren når vi kommer dit.
+- [ ] Finn ut hvem som er **administrator for Facebook-siden og i Meta Business**. Den personen gjør resten:
+- [ ] I [Meta Business](https://business.facebook.com): lag en app (type «Business»), og en **systembruker** med tilgang til Facebook-siden og Instagram-kontoen. Gi systembrukeren tillatelser til å poste på siden og på Instagram, og lag en token. *Ikke bekreftet ennå (sjekkes i Meta når appen lages): nøyaktig hvilke tillatelser som trengs (trolig `pages_manage_posts`, `pages_read_engagement`, `pages_show_list`, `instagram_basic`, `instagram_content_publish` og `business_management`), om Meta må godkjenne appen, og hvor lenge tokenen varer.*
+- [ ] Legg disse inn i Vercel (Production):
+
+| Variabel | Verdi |
+|---|---|
+| `META_SYSTEM_TOKEN` | Tokenen til systembrukeren |
+| `META_PAGE_ID` | ID-en til Facebook-siden |
+| `META_IG_USER_ID` | ID-en til Instagram-bedriftskontoen (Instagram Business Account ID) |
+
+Koden er ferdig og står avslått til disse finnes. Når de er lagt inn og deployet, viser `/styret` Facebook og Instagram som kanaler. Koden er bare testet mot innspilte svar, aldri mot ekte Meta. Første ekte innlegg sendes ikke uten avtale, og det første som skal sjekkes, er at Meta får hentet bildet fra `www.centerrahma.no/api/innlegg/…/bilde.jpg`: nettsiden har en bot-sjekk som avviser skript, og den kan stoppe Meta.
 
 ## Når del 1–4 er klare
 

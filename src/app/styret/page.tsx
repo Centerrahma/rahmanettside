@@ -4,10 +4,11 @@ import { datoTekst } from '@/lib/innlegg/visning';
 import { datoLinje } from '@/lib/publisering/auto-bilde-tekst';
 import s from '@/components/styret/styret.module.css';
 
-export default async function StyretOversikt({ searchParams }: { searchParams: Promise<{ slettet?: string }> }) {
+export default async function StyretOversikt({ searchParams }: { searchParams: Promise<{ slettet?: string; merknad?: string }> }) {
   const lager = innleggLager();
   const innlegg = lager ? await lager.liste() : [];
-  const slettet = (await searchParams).slettet === 'ja';
+  const { slettet: slettetParam, merknad } = await searchParams;
+  const slettet = slettetParam === 'ja';
 
   return (
     <div className={s.innhold}>
@@ -16,6 +17,7 @@ export default async function StyretOversikt({ searchParams }: { searchParams: P
         <Link className={s.primaer} href="/styret/nytt">Nytt innlegg <span aria-hidden="true">+</span></Link>
       </header>
       {slettet && <p className={s.melding} role="status">Innlegget er slettet.</p>}
+      {merknad && <p className={s.advarsel} role="status">{merknad}</p>}
       {!lager && <p className={s.feilsamlet}>Databasen er ikke koblet til (DATABASE_URL mangler).</p>}
 
       {innlegg.length === 0 ? (

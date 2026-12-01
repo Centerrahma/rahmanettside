@@ -57,6 +57,10 @@ function Felter({ id, harBilde = false, publisert = false, versjon = '', tilstan
   const [lagerPlakat, settLagerPlakat] = useState(false);
   const skjema = useRef<HTMLFormElement>(null);
   const filFelt = useRef<HTMLInputElement>(null);
+  // Which button was pressed. Kept in a field of its own: the pressed button's name and value did
+  // not always reach the action (found when «Publiser» on a draft saved it as a draft again).
+  const handling = useRef<HTMLInputElement>(null);
+  const velg = (h: 'lagre' | 'publiser') => () => { if (handling.current) handling.current.value = h; };
 
   useEffect(() => () => { if (valgtBilde) URL.revokeObjectURL(valgtBilde); }, [valgtBilde]);
   useEffect(() => () => { if (plakat) URL.revokeObjectURL(plakat); }, [plakat]);
@@ -95,6 +99,7 @@ function Felter({ id, harBilde = false, publisert = false, versjon = '', tilstan
   return (
     <form ref={skjema} action={send} className={s.skjema} noValidate>
       {id && <input type="hidden" name="id" value={id} />}
+      <input ref={handling} type="hidden" name="handling" defaultValue="lagre" />
 
       <fieldset className={s.typer}>
         <legend>Hva slags innlegg?</legend>
@@ -178,11 +183,11 @@ function Felter({ id, harBilde = false, publisert = false, versjon = '', tilstan
 
       <div className={s.knapper}>
         {publisert ? (
-          <button className={s.primaer} name="handling" value="lagre" disabled={sender}>{sender ? 'Lagrer …' : 'Lagre endringene'}</button>
+          <button className={s.primaer} data-handling="lagre" onClick={velg('lagre')} disabled={sender}>{sender ? 'Lagrer …' : 'Lagre endringene'}</button>
         ) : (
           <>
-            <button className={s.primaer} name="handling" value="publiser" disabled={sender}>{sender ? 'Lagrer …' : 'Publiser'}</button>
-            <button className={s.sekundaer} name="handling" value="lagre" disabled={sender}>Lagre som utkast</button>
+            <button className={s.primaer} data-handling="publiser" onClick={velg('publiser')} disabled={sender}>{sender ? 'Lagrer …' : 'Publiser'}</button>
+            <button className={s.sekundaer} data-handling="lagre" onClick={velg('lagre')} disabled={sender}>Lagre som utkast</button>
           </>
         )}
       </div>
