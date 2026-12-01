@@ -58,7 +58,7 @@
   --mist:#eef3f1; --line:#dfe7e3; --rule:#9fb3ab; --field:#6f8a80; --paper:#fbfdfc;
   --error:#b42318;
   --m:clamp(20px,6vw,96px);
-  --util:40px; --nav:84px;
+  --util:0px; --nav:84px;
   --out:cubic-bezier(.25,1,.5,1);
   --out-strong:cubic-bezier(.16,1,.3,1);
 }
@@ -72,7 +72,6 @@ h1,h2,h3{font-family:"Newsreader",Georgia,serif;font-weight:500;letter-spacing:-
 [hidden]{display:none !important}
 .sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
 :focus-visible{outline:3px solid var(--emerald);outline-offset:3px}
-.nv-util :focus-visible,.nv-menu :focus-visible,.ft1 :focus-visible{outline-color:var(--paper)}
 ::selection{background:var(--emerald);color:var(--paper)}
 
 /* the one button language: emerald, lifts with a sharp offset block on hover, presses flat */
@@ -89,8 +88,6 @@ h1,h2,h3{font-family:"Newsreader",Georgia,serif;font-weight:500;letter-spacing:-
 .skip:focus{top:12px;outline:3px solid var(--emerald);outline-offset:2px}
 
 /* ---------- util bar, nav, phone menu (shared look) ---------- */
-.nv-util{height:var(--util);display:flex;align-items:center;justify-content:space-between;gap:24px;padding:0 var(--m);background:var(--green);color:var(--paper);font:500 14px/1 "Inter",system-ui,sans-serif}
-.nv-util a{color:var(--paper);text-decoration:underline;text-underline-offset:3px;display:inline-flex;align-items:center;min-height:32px}
 .nv{position:sticky;top:0;z-index:40;height:var(--nav);display:flex;align-items:center;justify-content:space-between;gap:32px;padding:0 var(--m);background:var(--paper);box-shadow:0 1px 0 var(--line)}
 .nv-brand{display:flex;align-items:center;gap:14px;text-decoration:none;color:var(--ink)}
 .nv-brand img{width:44px;height:auto}
@@ -120,7 +117,7 @@ h1,h2,h3{font-family:"Newsreader",Georgia,serif;font-weight:500;letter-spacing:-
 .nv-menu-facts{margin-top:auto;padding-top:32px;font-size:15px;font-weight:500;line-height:1.6}
 @media(max-width:1100px){.nv-links{gap:22px}.navright{gap:24px}}
 @media(max-width:980px){.nv-links,.navright>.nv-cta{display:none}.nv-menubtn,.nv-give{display:inline-flex}.navright{gap:8px}}
-@media(max-width:900px){:root{--util:0px}.nv-util{display:none}}
+@media(max-width:900px){:root{--util:0px}}
 @media(max-width:600px){:root{--nav:68px}.nv{gap:10px}.nv-brand{gap:10px}.nv-brand img{width:34px}.nv-brand b{font-size:22px;white-space:nowrap}.nv-brand span span{display:none}.nv-give,.nv-menubtn{height:42px;padding:0 11px;font-size:14px}.nv-menubtn{gap:8px}}
 @media(max-width:429px){.nv{gap:10px}.nv-brand img{width:32px}.nv-brand b{font-size:21px}.nv-give{height:44px;padding:0 10px;font-size:14px}.nv-menubtn{width:44px;height:44px;padding:0;justify-content:center}.nv-menubtn .mb-t{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}}
 @media(max-width:360px){.nv-brand img{width:30px}.nv-brand b{font-size:20px}}
@@ -327,11 +324,6 @@ h1,h2,h3{font-family:"Newsreader",Georgia,serif;font-weight:500;letter-spacing:-
 </head>
 <body>
 <a class="skip" href="#top">Hopp til innholdet</a>
-<div class="nv-util" aria-label="Kort om moskeen">
-  <span>Center Rahma · Tvetenveien 152A, 0671 Oslo</span>
-  <span>Fredagsbønn: khutbah 13:00 · bønn 13:20</span>
-  <a href="mailto:post@centerrahma.no">post@centerrahma.no</a>
-</div>
 <header class="nv" id="nv">
   <a class="nv-brand" href="/test" aria-label="Center Rahma, til forsiden">
     <img src="/test/img/rahma-logo.png" width="601" height="640" alt="">
