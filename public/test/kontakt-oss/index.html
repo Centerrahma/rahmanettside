@@ -581,7 +581,7 @@ figcaption,.legal,.band .two p{max-width:64ch}
 .env.run .env-card{animation:envFlip .75s 2.5s cubic-bezier(.6,.05,.3,1) both}
 .env.run .env-sheet{animation:envSheet .85s .4s cubic-bezier(.45,.05,.3,1) both}
 .env.run .env-flap{animation:envFlap .55s 1.35s cubic-bezier(.5,0,.3,1) both}
-.env.run .env-seal{animation:envSeal .35s 1.95s cubic-bezier(.3,1.4,.5,1) both}
+.env.run .env-seal{animation:envSeal .35s 1.95s cubic-bezier(.25,1,.5,1) both}
 .env.run .env-stamp{animation:envPop .32s 3.25s cubic-bezier(.2,.9,.3,1) both}
 .env.run .env-date{animation:envFade .4s 3.5s ease-out both}
 .env.run .env-thanks{animation:envUp .5s 3.85s cubic-bezier(.2,.7,.3,1) both}
@@ -951,8 +951,27 @@ figcaption,.legal,.band .two p{max-width:64ch}
 }
 @media(max-width:600px){.kc-card{box-shadow:8px 8px 0 0 #157a55}.kc-ways{grid-template-columns:minmax(0,1fr)}.kc-mark{width:96px;height:96px}.kc-stamp{width:78px;height:96px}.kc-addr .send .go,.kc-msg .go{width:100%}}
 </style>
+<style id="impeccable-polish">/* impeccable polish, critique 2026-12-01: white focus rings on dark, no seams, skip link, stronger fields, no side stripes, no gold */
+/* site-wide: seams, focus on dark, skip link */
+body{background:#fff}
+.nv-util :focus-visible,.p-ctas :focus-visible,.a9 :focus-visible,.fs2-tabs button:focus-visible,
+.st9-panel :focus-visible,.st-switch :focus-visible,.st9-numrow :focus-visible,.bk-dark :focus-visible,
+.kc :focus-visible,.a2-side :focus-visible,.sd :focus-visible{outline:3px solid #fff !important;outline-offset:3px}
+.sd .sd-it:not(.sd-month) :focus-visible{outline-color:#062a23 !important}
+.skip{position:absolute;left:12px;top:-80px;z-index:999;background:#062a23;color:#fff;padding:12px 18px;font:600 15px/1 "Inter",system-ui,sans-serif;text-decoration:none}
+.skip:focus{top:12px;outline:3px solid #157a55;outline-offset:2px}
+
+.kc .kc-card input,.kc .kc-card select{box-shadow:inset 0 0 0 2px #6f8a80}
+.kc-area textarea{padding:9px 6px 0 !important;background:repeating-linear-gradient(#fff 0 39px,#9fb3ab 39px 41px) local !important}
+.kc-addr{box-shadow:inset 1px 0 0 rgba(6,42,35,.3) !important}
+@media(max-width:980px){.kc-addr{box-shadow:inset 0 1px 0 rgba(6,42,35,.3) !important}}
+@media(max-width:760px){.kc-to{box-shadow:0 1px 0 rgba(6,42,35,.3) !important}.kc-card .pair{order:5 !important}.kc-emne{order:6 !important}}
+.env{scroll-margin-top:calc(var(--nav,68px) + 16px)}
+.kc .kc-card :focus-visible{outline-color:#157a55 !important}
+</style>
 </head>
 <body>
+<a class="skip" href="#top">Hopp til innholdet</a>
 <div class="nv-util" aria-label="Kort om moskeen">
   <span>Masjid Rahma · Tvetenveien 152A, 0671 Oslo</span>
   <span>Fredagsbønn: khutbah 13:00 · bønn 13:20</span>
@@ -1003,7 +1022,7 @@ figcaption,.legal,.band .two p{max-width:64ch}
     </div>
     <div class="kc-addr">
       <div class="kc-top">
-        <p class="kc-mark" aria-hidden="true"><span>OSLO</span><b>1. desember 2026</b></p>
+        <p class="kc-mark" aria-hidden="true"><span>OSLO</span><b data-mark-date>1. desember 2026</b></p>
         <span class="kc-stamp" aria-hidden="true"><img src="/test/img/rahma-logo-hvit.png" width="438" height="600" alt=""></span>
       </div>
       <p class="kc-to"><b>Masjid Rahma</b>Tvetenveien 152A<br>0671 Oslo</p>
@@ -1032,7 +1051,7 @@ figcaption,.legal,.band .two p{max-width:64ch}
             </div>
           </div>
         </div>
-        <div class="env-thanks"><p><b data-env-thanks>Takk!</b> Kortet ditt er sendt. Vi svarer så snart vi kan.</p><button type="button" class="go inv" data-env-again>Skriv et nytt kort</button></div></div>
+        <div class="env-thanks" role="status"><p><b data-env-thanks>Takk!</b> Kortet ditt er sendt. Vi svarer så snart vi kan.</p><button type="button" class="go inv" data-env-again>Skriv et nytt kort</button></div></div>
   </div>
   <ul class="kc-ways">
     <li><a href="https://www.google.com/maps/dir/?api=1&amp;destination=Tvetenveien+152A,+0671+Oslo" target="_blank" rel="noopener noreferrer"><span class="ico" aria-hidden="true"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="square" stroke-linejoin="miter"><path d="M12 21s-7-6.2-7-11.5a7 7 0 0 1 14 0C19 14.8 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></svg></span><span><b>Finn fram</b>Tvetenveien 152A, 0671 Oslo</span></a></li>
@@ -1098,7 +1117,7 @@ figcaption,.legal,.band .two p{max-width:64ch}
 <script>
 (function(){
   var kzMenu=document.getElementById('meny'), kzOpen=document.querySelector('.navright .menubtn');
-  function kzSet(o){kzMenu.classList.toggle('open',o);kzOpen.setAttribute('aria-expanded',o);if(o){kzMenu.querySelector('[data-close]').focus();}else{kzOpen.focus();}}
+  function kzSet(o){kzMenu.classList.toggle('open',o);kzOpen.setAttribute('aria-expanded',o);if(o){kzMenu.querySelector('[data-close]').focus();}else{kzOpen.focus();}}document.addEventListener('keydown',function(e){if(e.key==='Escape'&&kzMenu.classList.contains('open'))setTimeout(function(){kzSet(false)},0)});
   kzOpen.addEventListener('click',function(){kzSet(true)});
   kzMenu.addEventListener('click',function(e){if(e.target.hasAttribute('data-close')||e.target.tagName==='A')kzSet(false)});
   // topic choosers fill the form's topic and its helper line
@@ -1119,7 +1138,7 @@ figcaption,.legal,.band .two p{max-width:64ch}
       kcQ('[data-env-from]').textContent='Hilsen '+nm;
       kcQ('[data-env-thanks]').textContent='Takk'+(nm?', '+nm.split(' ')[0]:'')+'!';
       kcQ('[data-env-date]').textContent=new Date().toLocaleDateString('nb-NO',{day:'2-digit',month:'2-digit',year:'2-digit'});
-      function kcRun(){kcF.classList.remove('leaving');kcF.hidden=true;kcE.hidden=false;kcE.classList.remove('run');void kcE.offsetWidth;kcE.classList.add('run');kcE.focus();}
+      function kcRun(){kcF.classList.remove('leaving');kcF.hidden=true;kcE.hidden=false;kcE.classList.remove('run');void kcE.offsetWidth;kcE.classList.add('run');kcE.focus({preventScroll:true});kcE.scrollIntoView({block:'center'});}
       if(kcRM){kcRun();return;}
       kcF.classList.add('leaving'); setTimeout(kcRun,500);
     });
@@ -1137,5 +1156,6 @@ figcaption,.legal,.band .two p{max-width:64ch}
   });
 })();
 </script>
+<script>(function(){var b=document.querySelector('[data-mark-date]');if(b)b.textContent=new Date().toLocaleDateString('nb-NO',{day:'numeric',month:'long',year:'numeric'});})();</script>
 </body>
 </html>
