@@ -16,9 +16,9 @@ export function Footer() {
             <h4>Moskeen</h4>
             <ul>
               <li><a href={YEAR_PDF.href} download={YEAR_PDF.filename}>Bønnetider 2026</a></li>
-              <li><Link href="/#besok">Fredagsbønn</Link></li>
-              <li><Link href="/#besok">Finn fram</Link></li>
-              <li><Link href="/heritage">Om oss</Link></li>
+              <li><Link href="/#fredagsbonn">Fredagsbønn</Link></li>
+              <li><Link href="/#kontakt">Finn fram</Link></li>
+              <li><Link href="/om-oss">Om oss</Link></li>
             </ul>
           </div>
           <div>
