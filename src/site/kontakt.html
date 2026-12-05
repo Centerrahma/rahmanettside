@@ -1,7 +1,7 @@
 <!doctype html>
 <!--
   Forslag: Kontakt oss (impeccable craft pass, brand register), 2026-12-01.
-  Built from public/test/kontakt-oss/index.html. The form sends nothing (mockup).
+  Built from public/kontakt/index.html. The form sends nothing (mockup).
 
   Decisions taken (owner asleep, "just make it"):
   1. The postcard and the envelope stay; they are the page. The card is now the only block on the page:
@@ -45,7 +45,6 @@
 <html lang="no">
 <head>
 <meta charset="utf-8">
-<meta name="robots" content="noindex, nofollow">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Kontakt oss · Center Rahma</title>
 <meta name="description" content="Kontakt Center Rahma i Tvetenveien 152A, Oslo: skriv et kort til moskeen, finn fram, eller følg oss på Facebook.">
@@ -325,21 +324,21 @@ h1,h2,h3{font-family:"Newsreader",Georgia,serif;font-weight:500;letter-spacing:-
 <body>
 <a class="skip" href="#top">Hopp til innholdet</a>
 <header class="nv" id="nv">
-  <a class="nv-brand" href="/test" aria-label="Center Rahma, til forsiden">
-    <img src="/test/img/rahma-logo.png" width="601" height="640" alt="">
+  <a class="nv-brand" href="/" aria-label="Center Rahma, til forsiden">
+    <img src="/img/rahma-logo.png" width="601" height="640" alt="">
     <span><b>Center Rahma</b><span>Moské og læringssenter</span></span>
   </a>
   <div class="navright">
     <nav aria-label="Hovedmeny">
       <ul class="nv-links">
-        <li><a href="/test">Hjem</a></li>
-        <li><a href="/test/arrangementer">Arrangementer</a></li>
-        <li><a href="/test/stott-oss">Støtt oss</a></li>
-        <li><a href="/test/kontakt-oss" aria-current="page">Kontakt oss</a></li>
+        <li><a href="/">Hjem</a></li>
+        <li><a href="/arrangementer">Arrangementer</a></li>
+        <li><a href="/stott-oss">Støtt oss</a></li>
+        <li><a href="/kontakt" aria-current="page">Kontakt oss</a></li>
       </ul>
     </nav>
-    <a class="go nv-cta" href="/test/blimedlem">Bli medlem <span aria-hidden="true">→</span></a>
-    <a class="nv-give" href="/test/stott-oss">Støtt oss</a>
+    <a class="go nv-cta" href="/blimedlem">Bli medlem <span aria-hidden="true">→</span></a>
+    <a class="nv-give" href="/stott-oss">Støtt oss</a>
     <button class="nv-menubtn" type="button" aria-expanded="false" aria-controls="meny"><span class="nv-burger" aria-hidden="true"><i></i><i></i></span><span class="mb-t">Meny</span></button>
   </div>
 </header>
@@ -347,12 +346,14 @@ h1,h2,h3{font-family:"Newsreader",Georgia,serif;font-weight:500;letter-spacing:-
 <div class="menu nv-menu" id="meny" role="dialog" aria-modal="true" aria-label="Meny">
   <div class="top"><span class="nv-menu-name">Center Rahma</span><button class="nv-close" type="button" data-close>Lukk</button></div>
   <ul>
-    <li><a href="/test">Hjem</a></li>
-    <li><a href="/test/arrangementer">Arrangementer</a></li>
-    <li><a href="/test/stott-oss">Støtt oss</a></li>
-    <li><a href="/test/kontakt-oss" aria-current="page">Kontakt oss</a></li>
+    <li><a href="/">Hjem</a></li>
+    <li><a href="/arrangementer">Arrangementer</a></li>
+    <li><a href="/rahma-skole">Rahma skole</a></li>
+    <li><a href="/ung-rahma">Ung Rahma</a></li>
+    <li><a href="/stott-oss">Støtt oss</a></li>
+    <li><a href="/kontakt" aria-current="page">Kontakt oss</a></li>
   </ul>
-  <a class="go nv-menu-cta" href="/test/blimedlem">Bli medlem <span aria-hidden="true">→</span></a>
+  <a class="go nv-menu-cta" href="/blimedlem">Bli medlem <span aria-hidden="true">→</span></a>
   <p class="nv-menu-facts">Tvetenveien 152A, 0671 Oslo<br>Fredagsbønn: khutbah 13:00 · bønn 13:20</p>
 </div>
 
@@ -371,7 +372,7 @@ h1,h2,h3{font-family:"Newsreader",Georgia,serif;font-weight:500;letter-spacing:-
         <div class="card-write">
           <div class="card-dear">
             <p>Til Center Rahma,</p>
-            <span class="mini" aria-hidden="true"><span class="stamp"><img src="/test/img/rahma-logo-hvit.png" width="438" height="600" alt=""></span></span>
+            <span class="mini" aria-hidden="true"><span class="stamp"><img src="/img/rahma-logo-hvit.png" width="438" height="600" alt=""></span></span>
           </div>
 
           <div class="fld write" data-f="message">
@@ -400,6 +401,7 @@ h1,h2,h3{font-family:"Newsreader",Georgia,serif;font-weight:500;letter-spacing:-
             </div>
             <button class="go" type="submit" data-send><span data-send-label>Send kortet</span> <span aria-hidden="true">→</span></button>
           </div>
+          <input type="text" name="website" tabindex="-1" autocomplete="off" aria-hidden="true" style="position:absolute;left:-9999px;width:0;height:0;opacity:0">
           <p class="send-note">Vi svarer så snart vi kan.</p>
 
           <div class="fail" role="alert" tabindex="-1" data-fail hidden>
@@ -415,7 +417,7 @@ h1,h2,h3{font-family:"Newsreader",Georgia,serif;font-weight:500;letter-spacing:-
         <div class="card-side" id="kom-innom">
           <div class="side-top" aria-hidden="true">
             <p class="pmark"><span>OSLO</span><b data-mark-date>1. desember 2026</b></p>
-            <span class="stamp"><img src="/test/img/rahma-logo-hvit.png" width="438" height="600" alt=""></span>
+            <span class="stamp"><img src="/img/rahma-logo-hvit.png" width="438" height="600" alt=""></span>
           </div>
           <address class="to">
             <span class="sr">Adresse: </span>
@@ -449,7 +451,7 @@ h1,h2,h3{font-family:"Newsreader",Georgia,serif;font-weight:500;letter-spacing:-
             </div>
             <div class="env-front">
               <div class="env-addr"><b>Center Rahma</b><span>Tvetenveien 152A</span><span>0671 Oslo</span></div>
-              <span class="env-stamp"><img src="/test/img/rahma-logo-hvit.png" width="438" height="600" alt=""></span>
+              <span class="env-stamp"><img src="/img/rahma-logo-hvit.png" width="438" height="600" alt=""></span>
               <span class="env-date">Oslo <b data-env-date></b></span>
             </div>
           </div>
@@ -469,13 +471,13 @@ h1,h2,h3{font-family:"Newsreader",Georgia,serif;font-weight:500;letter-spacing:-
 <footer class="ft1" id="bunn">
   <div class="ft1-top">
     <div class="ft1-id">
-      <a class="ft-mark" href="/test" aria-label="Center Rahma, til forsiden">
-        <img src="/test/img/rahma-logo-hvit.png" width="438" height="600" alt="">
+      <a class="ft-mark" href="/" aria-label="Center Rahma, til forsiden">
+        <img src="/img/rahma-logo-hvit.png" width="438" height="600" alt="">
         <span><b>Center Rahma</b><span>Tvetenveien 152A, 0671 Oslo</span></span>
       </a>
       <div class="ft1-acts">
-        <a class="go ft1-pri" href="/test/stott-oss">Støtt oss <span aria-hidden="true">→</span></a>
-        <a class="go ft1-sec" href="/test/blimedlem">Bli medlem <span aria-hidden="true">→</span></a>
+        <a class="go ft1-pri" href="/stott-oss">Støtt oss <span aria-hidden="true">→</span></a>
+        <a class="go ft1-sec" href="/blimedlem">Bli medlem <span aria-hidden="true">→</span></a>
       </div>
     </div>
     <nav class="ft-cols" aria-label="Bunnmeny">
@@ -483,24 +485,26 @@ h1,h2,h3{font-family:"Newsreader",Georgia,serif;font-weight:500;letter-spacing:-
         <h2 class="ft-h">Moskeen</h2>
         <ul>
           <li><a href="https://www.centerrahma.no/Bonnetider_2026.pdf" download="Bønnetider 2026.pdf">Bønnetider 2026</a></li>
-          <li><a href="/test/kontakt-oss#kom-innom">Fredagsbønn</a></li>
-          <li><a href="/test/kontakt-oss#kom-innom">Finn fram</a></li>
-          <li><a href="/test/om-oss">Om oss</a></li>
+          <li><a href="/kontakt#kom-innom">Fredagsbønn</a></li>
+          <li><a href="/kontakt#kom-innom">Finn fram</a></li>
+          <li><a href="/om-oss">Om oss</a></li>
         </ul>
       </div>
       <div>
         <h2 class="ft-h">Fellesskapet</h2>
         <ul>
-          <li><a href="/test/arrangementer">Arrangementer</a></li>
-          <li><a href="/test/blimedlem">Bli medlem</a></li>
+          <li><a href="/arrangementer">Arrangementer</a></li>
+          <li><a href="/rahma-skole">Rahma skole</a></li>
+          <li><a href="/ung-rahma">Ung Rahma</a></li>
+          <li><a href="/blimedlem">Bli medlem</a></li>
         </ul>
       </div>
       <div>
         <h2 class="ft-h">Kontakt</h2>
         <ul>
           <li><a href="mailto:post@centerrahma.no">post@centerrahma.no</a></li>
-          <li><a href="/test/kontakt-oss" aria-current="page">Kontakt oss</a></li>
-          <li><a href="/test/stott-oss">Støtt oss</a></li>
+          <li><a href="/kontakt" aria-current="page">Kontakt oss</a></li>
+          <li><a href="/stott-oss">Støtt oss</a></li>
           <li><a href="https://www.facebook.com/masjidrahma" target="_blank" rel="noopener noreferrer">Facebook<span class="sr"> (åpnes i ny fane)</span></a></li>
         </ul>
       </div>
@@ -509,7 +513,7 @@ h1,h2,h3{font-family:"Newsreader",Georgia,serif;font-weight:500;letter-spacing:-
   <div class="ft1-bot">
     <div class="ft-legal">
       <span>© 2026 Center Rahma · Org.nr. 974 444 216</span>
-      <span>Bønnetider fra iBønn</span>
+      <span>Bønnetider fra MyMasjid</span>
       <span>Nettsiden er laget av <a href="https://www.idweb.no" target="_blank" rel="noopener noreferrer">IDweb</a></span>
     </div>
   </div>
@@ -530,7 +534,6 @@ h1,h2,h3{font-family:"Newsreader",Georgia,serif;font-weight:500;letter-spacing:-
   var sendBtn=f.querySelector('[data-send]'), sendLbl=f.querySelector('[data-send-label]'), fail=f.querySelector('[data-fail]');
   var thanksBox=env.querySelector('[data-env-thanks-box]');
   var RM=matchMedia('(prefers-reduced-motion: reduce)').matches;
-  var FAIL=new URLSearchParams(location.search).get('feil')==='1';
   var tried=false, busy=false, endTimer=0;
   function q(s){return env.querySelector(s);}
 
@@ -596,7 +599,10 @@ h1,h2,h3{font-family:"Newsreader",Georgia,serif;font-weight:500;letter-spacing:-
     var bad=checkAll();
     if(bad){fail.hidden=true; bad.focus(); return;}
     fail.hidden=true; setBusy(true);
-    setTimeout(function(){setBusy(false); if(FAIL){showFail();return;} send();}, RM?400:900);
+    var g=function(n){return f.elements[n].value;};
+    fetch('/api/contact',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({name:g('name').trim(),email:g('email').trim(),topic:g('topic'),message:g('message'),website:g('website')})})
+      .then(function(r){if(!r.ok)throw new Error(r.status);setBusy(false);send();})
+      .catch(function(){setBusy(false);showFail();});
   });
 
   /* skip to the end: a click on the envelope, or Esc */

@@ -1,7 +1,7 @@
 <!doctype html>
 <!--
   Forslag: Arrangementer (impeccable craft, brand register), 1. desember 2026.
-  Built from public/test/arrangementer/index.html (the fixed page). The events week is frozen at 30 Nov 2026.
+  Built from public/arrangementer/index.html (the fixed page). The events week is frozen at 30 Nov 2026.
 
   Decisions taken (the owner said "just make it"):
   1. The page is split in two. «Fast hver uke» is a green field joined to the white title block at the top:
@@ -17,7 +17,7 @@
      verbatim (Torsdag, etter isha, no clock time added), the dated 18 Dec event stays untouched in its week,
      and dars is not restated anywhere else. Flagged for the board below.
   4. News are written notices, not buttons. Each ends in a real link: the school sign-up links to
-     /test/kontakt-oss (no invented form); the prayer-times notice links to the only calendar file
+     /kontakt (no invented form); the prayer-times notice links to the only calendar file
      in the page, Bonnetider_2026.pdf, and the label says 2026 so it does not pretend to be the 2027 file.
      News no longer open the dialog, so the cloned dead «Les mer» and the font switch are gone.
   5. One day header per day. Items on the same day sit side by side under one header (the day spans as many
@@ -55,7 +55,6 @@
 <html lang="no">
 <head>
 <meta charset="utf-8">
-<meta name="robots" content="noindex, nofollow">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Arrangementer · Center Rahma</title>
 <meta name="description" content="Det faste programmet i Masjid Rahma, og det som skjer i tillegg, en uke av gangen.">
@@ -333,21 +332,21 @@ h1,h2,h3,h4{margin:0;font-family:"Newsreader",Georgia,serif;font-weight:500;lett
 <a class="skip" href="#top">Hopp til innholdet</a>
 
 <header class="nv" id="nv">
-  <a class="nv-brand" href="/test" aria-label="Center Rahma, til forsiden">
-    <img src="/test/img/rahma-logo.png" width="601" height="640" alt="">
+  <a class="nv-brand" href="/" aria-label="Center Rahma, til forsiden">
+    <img src="/img/rahma-logo.png" width="601" height="640" alt="">
     <span><b>Center Rahma</b><span>Moské og læringssenter</span></span>
   </a>
   <div class="navright">
     <nav aria-label="Hovedmeny">
       <ul class="nv-links">
-        <li><a href="/test">Hjem</a></li>
-        <li><a href="/test/arrangementer" aria-current="page">Arrangementer</a></li>
-        <li><a href="/test/stott-oss">Støtt oss</a></li>
-        <li><a href="/test/kontakt-oss">Kontakt oss</a></li>
+        <li><a href="/">Hjem</a></li>
+        <li><a href="/arrangementer" aria-current="page">Arrangementer</a></li>
+        <li><a href="/stott-oss">Støtt oss</a></li>
+        <li><a href="/kontakt">Kontakt oss</a></li>
       </ul>
     </nav>
-    <a class="btn nv-cta" href="/test/blimedlem">Bli medlem <span aria-hidden="true">→</span></a>
-    <a class="nv-give" href="/test/stott-oss">Støtt oss</a>
+    <a class="btn nv-cta" href="/blimedlem">Bli medlem <span aria-hidden="true">→</span></a>
+    <a class="nv-give" href="/stott-oss">Støtt oss</a>
     <button class="menubtn nv-menubtn" type="button" aria-expanded="false" aria-controls="meny"><span class="nv-burger" aria-hidden="true"><i></i><i></i></span><span class="mlab">Meny</span></button>
   </div>
 </header>
@@ -355,12 +354,14 @@ h1,h2,h3,h4{margin:0;font-family:"Newsreader",Georgia,serif;font-weight:500;lett
 <div class="menu nv-menu" id="meny" role="dialog" aria-label="Meny">
   <div class="top"><span class="nv-menu-name">Center Rahma</span><button class="nv-close" type="button" data-close>Lukk</button></div>
   <ul>
-    <li><a href="/test">Hjem</a></li>
-    <li><a href="/test/arrangementer" aria-current="page">Arrangementer</a></li>
-    <li><a href="/test/stott-oss">Støtt oss</a></li>
-    <li><a href="/test/kontakt-oss">Kontakt oss</a></li>
+    <li><a href="/">Hjem</a></li>
+    <li><a href="/arrangementer" aria-current="page">Arrangementer</a></li>
+    <li><a href="/rahma-skole">Rahma skole</a></li>
+    <li><a href="/ung-rahma">Ung Rahma</a></li>
+    <li><a href="/stott-oss">Støtt oss</a></li>
+    <li><a href="/kontakt">Kontakt oss</a></li>
   </ul>
-  <a class="btn on-dark nv-menu-cta" href="/test/blimedlem">Bli medlem <span aria-hidden="true">→</span></a>
+  <a class="btn on-dark nv-menu-cta" href="/blimedlem">Bli medlem <span aria-hidden="true">→</span></a>
   <p class="nv-menu-facts">Tvetenveien 152A, 0671 Oslo<br>Fredagsbønn: khutbah 13:00 · bønn 13:20</p>
 </div>
 
@@ -397,7 +398,7 @@ h1,h2,h3,h4{margin:0;font-family:"Newsreader",Georgia,serif;font-weight:500;lett
       <button type="button" class="uc-home" data-home hidden>Denne uka</button>
     </div>
   </div>
-  <div class="uc-board"><ol class="uc-week" data-w="0" aria-label="Uke 49, 30. november – 6. desember"><li class="uc-day is-today has-news" style="--n:1"><h3 class="uc-dh"><span class="uc-dt">Man 30. nov<span class=uc-now> · i dag</span></span></h3><div class="uc-items"><div class="uc-cell is-news"><article class="uc-news" aria-labelledby="nw14"><p class="uc-nk">Nyhet</p><h4 id="nw14">Påmelding til Rahma skole våren 2027</h4><p class="uc-nd">Påmeldingen er åpen til 15. januar. Barn fra 6 til 15 år, lørdager kl. 10 til 14.</p><a class="uc-more" href="/test/kontakt-oss">Kontakt oss om påmelding <span aria-hidden="true">→</span></a></article></div></div></li><li class="uc-day has-news" style="--n:1"><h3 class="uc-dh"><span class="uc-dt">Tir 1. des</span></h3><div class="uc-items"><div class="uc-cell is-news"><article class="uc-news" aria-labelledby="nw15"><p class="uc-nk">Nyhet</p><h4 id="nw15">Bønnetidene for 2027 er klare</h4><p class="uc-nd">Kalenderen for hele året kan lastes ned fra nettsiden og henges på kjøleskapet.</p><a class="uc-more" href="https://www.centerrahma.no/Bonnetider_2026.pdf" download="Bønnetider 2026.pdf">Last ned bønnetider 2026 (PDF) <span aria-hidden="true">→</span></a></article></div></div></li><li class="uc-day" style="--n:1"><h3 class="uc-dh"><span class="uc-dt">Lør 5. des</span></h3><div class="uc-items"><div class="uc-cell"><button type="button" class="uc-ev" data-show="1" aria-label="Familiekveld i moskeen, kl. 17:00–20:00. Se plakaten stor"><span class="uc-pst"><svg class="pst-svg" viewBox="0 0 600 848" role="img" aria-label="Plakat: Familiekveld i moskeen, lørdag 5. desember kl. 17:00–20:00" xmlns="http://www.w3.org/2000/svg" focusable="false">
+  <div class="uc-board"><ol class="uc-week" data-w="0" aria-label="Uke 49, 30. november – 6. desember"><li class="uc-day is-today has-news" style="--n:1"><h3 class="uc-dh"><span class="uc-dt">Man 30. nov<span class=uc-now> · i dag</span></span></h3><div class="uc-items"><div class="uc-cell is-news"><article class="uc-news" aria-labelledby="nw14"><p class="uc-nk">Nyhet</p><h4 id="nw14">Påmelding til Rahma skole våren 2027</h4><p class="uc-nd">Påmeldingen er åpen til 15. januar. Barn fra 6 til 15 år, lørdager kl. 10 til 14.</p><a class="uc-more" href="/kontakt">Kontakt oss om påmelding <span aria-hidden="true">→</span></a></article></div></div></li><li class="uc-day has-news" style="--n:1"><h3 class="uc-dh"><span class="uc-dt">Tir 1. des</span></h3><div class="uc-items"><div class="uc-cell is-news"><article class="uc-news" aria-labelledby="nw15"><p class="uc-nk">Nyhet</p><h4 id="nw15">Bønnetidene for 2027 er klare</h4><p class="uc-nd">Kalenderen for hele året kan lastes ned fra nettsiden og henges på kjøleskapet.</p><a class="uc-more" href="https://www.centerrahma.no/Bonnetider_2026.pdf" download="Bønnetider 2026.pdf">Last ned bønnetider 2026 (PDF) <span aria-hidden="true">→</span></a></article></div></div></li><li class="uc-day" style="--n:1"><h3 class="uc-dh"><span class="uc-dt">Lør 5. des</span></h3><div class="uc-items"><div class="uc-cell"><button type="button" class="uc-ev" data-show="1" aria-label="Familiekveld i moskeen, kl. 17:00–20:00. Se plakaten stor"><span class="uc-pst"><svg class="pst-svg" viewBox="0 0 600 848" role="img" aria-label="Plakat: Familiekveld i moskeen, lørdag 5. desember kl. 17:00–20:00" xmlns="http://www.w3.org/2000/svg" focusable="false">
 <rect width="600" height="848" fill="#fff"/><rect width="600" height="340" fill="#062a23"/>
 <text x="56" y="448" font-family="Newsreader, Georgia, serif" font-weight="500" font-size="80" fill="#062a23">Familiekveld</text>
 <text x="56" y="534" font-family="Newsreader, Georgia, serif" font-weight="500" font-size="80" fill="#062a23">i moskeen</text>
@@ -406,7 +407,7 @@ h1,h2,h3,h4{margin:0;font-family:"Newsreader",Georgia,serif;font-weight:500;lett
 <text x="56" y="736" font-family="Newsreader, Georgia, serif" font-weight="500" font-size="100" fill="#157a55">kl. 17:00</text>
 <rect x="0" y="776" width="600" height="72" fill="#062a23"/>
 <text x="60" y="820" font-family="Inter, system-ui, sans-serif" font-weight="500" font-size="22" fill="#fff">Tvetenveien 152A</text>
-<image href="/test/img/rahma-logo-hvit.png" x="150" y="14" width="300" height="316" preserveAspectRatio="xMidYMid meet"/></svg><span class="uc-zoom" aria-hidden="true">Se stor</span></span><span class="uc-cap"><span class="uc-t">Familiekveld i moskeen</span><span class="uc-m">kl. 17:00–20:00</span></span></button></div></div></li><li class="uc-day" style="--n:1"><h3 class="uc-dh"><span class="uc-dt">Søn 6. des</span></h3><div class="uc-items"><div class="uc-cell"><button type="button" class="uc-ev" data-show="2" aria-label="Ung Rahma: idrettskveld, kl. 18:00–20:30. Se plakaten stor"><span class="uc-pst"><img class="evpic " src="/test/img/ung.jpg" alt="Barn og en leder i idrettshallen på en kveld med Ung Rahma" loading="lazy" style="object-position:50% 45%"><span class="uc-zoom" aria-hidden="true">Se stor</span></span><span class="uc-cap"><span class="uc-t">Ung Rahma: idrettskveld</span><span class="uc-m">kl. 18:00–20:30</span><span class="uc-pl">Høybråten idrettshall</span></span></button></div></div></li><li class="uc-also" style="--n:1"><h3 class="uc-dh"><span class="uc-dt">Fast denne uka</span></h3><div class="uc-also-in"><ul class="uc-also-l"><li><b>Fre 4. des</b> Fredagsbønn, khutbah 13:00 og bønn 13:20</li><li>Dars, Rahma skole og Ung Rahma står i det faste programmet.</li></ul><a class="uc-up" href="#fast">Se det faste programmet <span aria-hidden="true">↑</span></a></div></li></ol><ol class="uc-week" data-w="1" aria-label="Uke 50, 7.–13. desember" hidden><li class="uc-day" style="--n:1"><h3 class="uc-dh"><span class="uc-dt">Tir 8. des</span></h3><div class="uc-items"><div class="uc-cell"><button type="button" class="uc-ev" data-show="3" aria-label="Rahma Kvinner: samtalekveld, kl. 18:30–20:00. Se plakaten stor"><span class="uc-pst"><svg class="pst-svg" viewBox="0 0 600 848" role="img" aria-label="Plakat: Rahma Kvinner: samtalekveld, tirsdag 8. desember kl. 18:30–20:00" xmlns="http://www.w3.org/2000/svg" focusable="false">
+<image href="/img/rahma-logo-hvit.png" x="150" y="14" width="300" height="316" preserveAspectRatio="xMidYMid meet"/></svg><span class="uc-zoom" aria-hidden="true">Se stor</span></span><span class="uc-cap"><span class="uc-t">Familiekveld i moskeen</span><span class="uc-m">kl. 17:00–20:00</span></span></button></div></div></li><li class="uc-day" style="--n:1"><h3 class="uc-dh"><span class="uc-dt">Søn 6. des</span></h3><div class="uc-items"><div class="uc-cell"><button type="button" class="uc-ev" data-show="2" aria-label="Ung Rahma: idrettskveld, kl. 18:00–20:30. Se plakaten stor"><span class="uc-pst"><img class="evpic " src="/img/ung.jpg" alt="Barn og en leder i idrettshallen på en kveld med Ung Rahma" loading="lazy" style="object-position:50% 45%"><span class="uc-zoom" aria-hidden="true">Se stor</span></span><span class="uc-cap"><span class="uc-t">Ung Rahma: idrettskveld</span><span class="uc-m">kl. 18:00–20:30</span><span class="uc-pl">Høybråten idrettshall</span></span></button></div></div></li><li class="uc-also" style="--n:1"><h3 class="uc-dh"><span class="uc-dt">Fast denne uka</span></h3><div class="uc-also-in"><ul class="uc-also-l"><li><b>Fre 4. des</b> Fredagsbønn, khutbah 13:00 og bønn 13:20</li><li>Dars, Rahma skole og Ung Rahma står i det faste programmet.</li></ul><a class="uc-up" href="#fast">Se det faste programmet <span aria-hidden="true">↑</span></a></div></li></ol><ol class="uc-week" data-w="1" aria-label="Uke 50, 7.–13. desember" hidden><li class="uc-day" style="--n:1"><h3 class="uc-dh"><span class="uc-dt">Tir 8. des</span></h3><div class="uc-items"><div class="uc-cell"><button type="button" class="uc-ev" data-show="3" aria-label="Rahma Kvinner: samtalekveld, kl. 18:30–20:00. Se plakaten stor"><span class="uc-pst"><svg class="pst-svg" viewBox="0 0 600 848" role="img" aria-label="Plakat: Rahma Kvinner: samtalekveld, tirsdag 8. desember kl. 18:30–20:00" xmlns="http://www.w3.org/2000/svg" focusable="false">
 <rect width="600" height="848" fill="#fff"/><rect width="600" height="340" fill="#062a23"/>
 <text x="56" y="448" font-family="Newsreader, Georgia, serif" font-weight="500" font-size="80" fill="#062a23">Samtalekveld</text>
 <text x="56" y="534" font-family="Newsreader, Georgia, serif" font-weight="500" font-size="80" fill="#062a23">for kvinner</text>
@@ -415,7 +416,7 @@ h1,h2,h3,h4{margin:0;font-family:"Newsreader",Georgia,serif;font-weight:500;lett
 <text x="56" y="736" font-family="Newsreader, Georgia, serif" font-weight="500" font-size="100" fill="#157a55">kl. 18:30</text>
 <rect x="0" y="776" width="600" height="72" fill="#062a23"/>
 <text x="60" y="820" font-family="Inter, system-ui, sans-serif" font-weight="500" font-size="22" fill="#fff">Tvetenveien 152A</text>
-<image href="/test/img/rahma-logo-hvit.png" x="150" y="14" width="300" height="316" preserveAspectRatio="xMidYMid meet"/></svg><span class="uc-zoom" aria-hidden="true">Se stor</span></span><span class="uc-cap"><span class="uc-t">Rahma Kvinner: samtalekveld</span><span class="uc-m">kl. 18:30–20:00</span></span></button></div></div></li><li class="uc-day" style="--n:1"><h3 class="uc-dh"><span class="uc-dt">Lør 12. des</span></h3><div class="uc-items"><div class="uc-cell"><button type="button" class="uc-ev" data-show="5" aria-label="Rahma skole: Koranoppvisning, kl. 12:00–14:00. Se plakaten stor"><span class="uc-pst"><img class="evpic " src="/test/img/medlem.jpg" alt="Barn som leser Koranen på teppet i bønnesalen" loading="lazy" style="object-position:50% 35%"><span class="uc-zoom" aria-hidden="true">Se stor</span></span><span class="uc-cap"><span class="uc-t">Rahma skole: Koranoppvisning</span><span class="uc-m">kl. 12:00–14:00</span></span></button></div></div></li><li class="uc-day" style="--n:1"><h3 class="uc-dh"><span class="uc-dt">Søn 13. des</span></h3><div class="uc-items"><div class="uc-cell"><button type="button" class="uc-ev" data-show="6" aria-label="Åpen moské, kl. 12:00–15:00. Se plakaten stor"><span class="uc-pst"><img class="evpic " src="/test/img/hall.jpg" alt="Bønnesalen med mihraben i treskåret gitterverk" loading="lazy" style="object-position:50% 20%"><span class="uc-zoom" aria-hidden="true">Se stor</span></span><span class="uc-cap"><span class="uc-t">Åpen moské</span><span class="uc-m">kl. 12:00–15:00</span></span></button></div></div></li><li class="uc-also" style="--n:2"><h3 class="uc-dh"><span class="uc-dt">Fast denne uka</span></h3><div class="uc-also-in"><ul class="uc-also-l"><li><b>Fre 11. des</b> Fredagsbønn, khutbah 13:00 og bønn 13:20</li><li>Dars, Rahma skole og Ung Rahma står i det faste programmet.</li></ul><a class="uc-up" href="#fast">Se det faste programmet <span aria-hidden="true">↑</span></a></div></li></ol><ol class="uc-week" data-w="2" aria-label="Uke 51, 14.–20. desember" hidden><li class="uc-day" style="--n:1"><h3 class="uc-dh"><span class="uc-dt">Fre 18. des</span></h3><div class="uc-items"><div class="uc-cell"><button type="button" class="uc-ev" data-show="8" aria-label="Dars: Profetens liv, kl. 19:00–20:30. Se plakaten stor"><span class="uc-pst"><svg class="pst-svg" viewBox="0 0 600 848" role="img" aria-label="Plakat: Dars: Profetens liv, fredag 18. desember kl. 19:00–20:30" xmlns="http://www.w3.org/2000/svg" focusable="false">
+<image href="/img/rahma-logo-hvit.png" x="150" y="14" width="300" height="316" preserveAspectRatio="xMidYMid meet"/></svg><span class="uc-zoom" aria-hidden="true">Se stor</span></span><span class="uc-cap"><span class="uc-t">Rahma Kvinner: samtalekveld</span><span class="uc-m">kl. 18:30–20:00</span></span></button></div></div></li><li class="uc-day" style="--n:1"><h3 class="uc-dh"><span class="uc-dt">Lør 12. des</span></h3><div class="uc-items"><div class="uc-cell"><button type="button" class="uc-ev" data-show="5" aria-label="Rahma skole: Koranoppvisning, kl. 12:00–14:00. Se plakaten stor"><span class="uc-pst"><img class="evpic " src="/img/medlem.jpg" alt="Barn som leser Koranen på teppet i bønnesalen" loading="lazy" style="object-position:50% 35%"><span class="uc-zoom" aria-hidden="true">Se stor</span></span><span class="uc-cap"><span class="uc-t">Rahma skole: Koranoppvisning</span><span class="uc-m">kl. 12:00–14:00</span></span></button></div></div></li><li class="uc-day" style="--n:1"><h3 class="uc-dh"><span class="uc-dt">Søn 13. des</span></h3><div class="uc-items"><div class="uc-cell"><button type="button" class="uc-ev" data-show="6" aria-label="Åpen moské, kl. 12:00–15:00. Se plakaten stor"><span class="uc-pst"><img class="evpic " src="/img/hall.jpg" alt="Bønnesalen med mihraben i treskåret gitterverk" loading="lazy" style="object-position:50% 20%"><span class="uc-zoom" aria-hidden="true">Se stor</span></span><span class="uc-cap"><span class="uc-t">Åpen moské</span><span class="uc-m">kl. 12:00–15:00</span></span></button></div></div></li><li class="uc-also" style="--n:2"><h3 class="uc-dh"><span class="uc-dt">Fast denne uka</span></h3><div class="uc-also-in"><ul class="uc-also-l"><li><b>Fre 11. des</b> Fredagsbønn, khutbah 13:00 og bønn 13:20</li><li>Dars, Rahma skole og Ung Rahma står i det faste programmet.</li></ul><a class="uc-up" href="#fast">Se det faste programmet <span aria-hidden="true">↑</span></a></div></li></ol><ol class="uc-week" data-w="2" aria-label="Uke 51, 14.–20. desember" hidden><li class="uc-day" style="--n:1"><h3 class="uc-dh"><span class="uc-dt">Fre 18. des</span></h3><div class="uc-items"><div class="uc-cell"><button type="button" class="uc-ev" data-show="8" aria-label="Dars: Profetens liv, kl. 19:00–20:30. Se plakaten stor"><span class="uc-pst"><svg class="pst-svg" viewBox="0 0 600 848" role="img" aria-label="Plakat: Dars: Profetens liv, fredag 18. desember kl. 19:00–20:30" xmlns="http://www.w3.org/2000/svg" focusable="false">
 <rect width="600" height="848" fill="#fff"/><rect width="600" height="340" fill="#062a23"/>
 <text x="56" y="448" font-family="Newsreader, Georgia, serif" font-weight="500" font-size="70" fill="#062a23">Dars:</text>
 <text x="56" y="534" font-family="Newsreader, Georgia, serif" font-weight="500" font-size="70" fill="#062a23">Profetens liv</text>
@@ -424,7 +425,7 @@ h1,h2,h3,h4{margin:0;font-family:"Newsreader",Georgia,serif;font-weight:500;lett
 <text x="56" y="736" font-family="Newsreader, Georgia, serif" font-weight="500" font-size="100" fill="#157a55">kl. 19:00</text>
 <rect x="0" y="776" width="600" height="72" fill="#062a23"/>
 <text x="60" y="820" font-family="Inter, system-ui, sans-serif" font-weight="500" font-size="22" fill="#fff">Tvetenveien 152A</text>
-<image href="/test/img/rahma-logo-hvit.png" x="150" y="14" width="300" height="316" preserveAspectRatio="xMidYMid meet"/></svg><span class="uc-zoom" aria-hidden="true">Se stor</span></span><span class="uc-cap"><span class="uc-t">Dars: Profetens liv</span><span class="uc-m">kl. 19:00–20:30</span></span></button></div></div></li><li class="uc-day" style="--n:1"><h3 class="uc-dh"><span class="uc-dt">Lør 19. des</span></h3><div class="uc-items"><div class="uc-cell"><button type="button" class="uc-ev" data-show="9" aria-label="Dugnad før vinterferien, kl. 11:00–15:00. Se plakaten stor"><span class="uc-pst"><svg class="pst-svg" viewBox="0 0 600 848" role="img" aria-label="Plakat: Dugnad før vinterferien, lørdag 19. desember kl. 11:00–15:00" xmlns="http://www.w3.org/2000/svg" focusable="false">
+<image href="/img/rahma-logo-hvit.png" x="150" y="14" width="300" height="316" preserveAspectRatio="xMidYMid meet"/></svg><span class="uc-zoom" aria-hidden="true">Se stor</span></span><span class="uc-cap"><span class="uc-t">Dars: Profetens liv</span><span class="uc-m">kl. 19:00–20:30</span></span></button></div></div></li><li class="uc-day" style="--n:1"><h3 class="uc-dh"><span class="uc-dt">Lør 19. des</span></h3><div class="uc-items"><div class="uc-cell"><button type="button" class="uc-ev" data-show="9" aria-label="Dugnad før vinterferien, kl. 11:00–15:00. Se plakaten stor"><span class="uc-pst"><svg class="pst-svg" viewBox="0 0 600 848" role="img" aria-label="Plakat: Dugnad før vinterferien, lørdag 19. desember kl. 11:00–15:00" xmlns="http://www.w3.org/2000/svg" focusable="false">
 <rect width="600" height="848" fill="#157a55"/>
 <rect x="60" y="128" width="480" height="2" fill="#fff"/><rect x="60" y="168" width="176" height="196" fill="#fff"/>
 <text x="148" y="296" font-family="Newsreader, Georgia, serif" font-weight="500" font-size="140" fill="#062a23" text-anchor=middle>19</text>
@@ -434,7 +435,7 @@ h1,h2,h3,h4{margin:0;font-family:"Newsreader",Georgia,serif;font-weight:500;lett
 <text x="60" y="618" font-family="Inter, system-ui, sans-serif" font-weight="600" font-size="30" fill="#fff">Lørdag · kl. 11:00</text>
 <rect x="0" y="776" width="600" height="72" fill="#062a23"/>
 <text x="60" y="820" font-family="Inter, system-ui, sans-serif" font-weight="500" font-size="22" fill="#fff">Tvetenveien 152A</text>
-<image href="/test/img/rahma-logo-hvit.png" x="262" y="140" width="300" height="250" preserveAspectRatio="xMidYMid meet"/></svg><span class="uc-zoom" aria-hidden="true">Se stor</span></span><span class="uc-cap"><span class="uc-t">Dugnad før vinterferien</span><span class="uc-m">kl. 11:00–15:00</span></span></button></div></div></li><li class="uc-also" style="--n:3"><h3 class="uc-dh"><span class="uc-dt">Fast denne uka</span></h3><div class="uc-also-in"><ul class="uc-also-l"><li><b>Fre 18. des</b> Fredagsbønn, khutbah 13:00 og bønn 13:20</li><li>Dars, Rahma skole og Ung Rahma står i det faste programmet.</li></ul><a class="uc-up" href="#fast">Se det faste programmet <span aria-hidden="true">↑</span></a></div></li></ol><ol class="uc-week" data-w="3" aria-label="Uke 52, 21.–27. desember" hidden><li class="uc-also is-empty" style="--n:5"><h3 class="uc-dh"><span class="uc-dt">Fast denne uka</span></h3><div class="uc-also-in"><p class="uc-none">Ingen spesielle arrangementer denne uka.</p><ul class="uc-also-l"><li><b>Fre 25. des</b> Fredagsbønn, khutbah 13:00 og bønn 13:20</li><li>Dars, Rahma skole og Ung Rahma står i det faste programmet.</li></ul><a class="uc-up" href="#fast">Se det faste programmet <span aria-hidden="true">↑</span></a></div></li></ol><ol class="uc-week" data-w="4" aria-label="Uke 53, 28. desember – 3. januar" hidden><li class="uc-also is-empty" style="--n:5"><h3 class="uc-dh"><span class="uc-dt">Fast denne uka</span></h3><div class="uc-also-in"><p class="uc-none">Ingen spesielle arrangementer denne uka.</p><ul class="uc-also-l"><li><b>Fre 1. jan</b> Fredagsbønn, khutbah 13:00 og bønn 13:20</li><li>Dars, Rahma skole og Ung Rahma står i det faste programmet.</li></ul><a class="uc-up" href="#fast">Se det faste programmet <span aria-hidden="true">↑</span></a></div></li></ol><ol class="uc-week" data-w="5" aria-label="Uke 1, 4.–10. januar" hidden><li class="uc-day" style="--n:1"><h3 class="uc-dh"><span class="uc-dt">Lør 9. jan</span></h3><div class="uc-items"><div class="uc-cell"><button type="button" class="uc-ev" data-show="10" aria-label="Årsmøte for medlemmer, kl. 17:00–19:00. Se plakaten stor"><span class="uc-pst"><svg class="pst-svg" viewBox="0 0 600 848" role="img" aria-label="Plakat: Årsmøte for medlemmer, lørdag 9. januar kl. 17:00–19:00" xmlns="http://www.w3.org/2000/svg" focusable="false">
+<image href="/img/rahma-logo-hvit.png" x="262" y="140" width="300" height="250" preserveAspectRatio="xMidYMid meet"/></svg><span class="uc-zoom" aria-hidden="true">Se stor</span></span><span class="uc-cap"><span class="uc-t">Dugnad før vinterferien</span><span class="uc-m">kl. 11:00–15:00</span></span></button></div></div></li><li class="uc-also" style="--n:3"><h3 class="uc-dh"><span class="uc-dt">Fast denne uka</span></h3><div class="uc-also-in"><ul class="uc-also-l"><li><b>Fre 18. des</b> Fredagsbønn, khutbah 13:00 og bønn 13:20</li><li>Dars, Rahma skole og Ung Rahma står i det faste programmet.</li></ul><a class="uc-up" href="#fast">Se det faste programmet <span aria-hidden="true">↑</span></a></div></li></ol><ol class="uc-week" data-w="3" aria-label="Uke 52, 21.–27. desember" hidden><li class="uc-also is-empty" style="--n:5"><h3 class="uc-dh"><span class="uc-dt">Fast denne uka</span></h3><div class="uc-also-in"><p class="uc-none">Ingen spesielle arrangementer denne uka.</p><ul class="uc-also-l"><li><b>Fre 25. des</b> Fredagsbønn, khutbah 13:00 og bønn 13:20</li><li>Dars, Rahma skole og Ung Rahma står i det faste programmet.</li></ul><a class="uc-up" href="#fast">Se det faste programmet <span aria-hidden="true">↑</span></a></div></li></ol><ol class="uc-week" data-w="4" aria-label="Uke 53, 28. desember – 3. januar" hidden><li class="uc-also is-empty" style="--n:5"><h3 class="uc-dh"><span class="uc-dt">Fast denne uka</span></h3><div class="uc-also-in"><p class="uc-none">Ingen spesielle arrangementer denne uka.</p><ul class="uc-also-l"><li><b>Fre 1. jan</b> Fredagsbønn, khutbah 13:00 og bønn 13:20</li><li>Dars, Rahma skole og Ung Rahma står i det faste programmet.</li></ul><a class="uc-up" href="#fast">Se det faste programmet <span aria-hidden="true">↑</span></a></div></li></ol><ol class="uc-week" data-w="5" aria-label="Uke 1, 4.–10. januar" hidden><li class="uc-day" style="--n:1"><h3 class="uc-dh"><span class="uc-dt">Lør 9. jan</span></h3><div class="uc-items"><div class="uc-cell"><button type="button" class="uc-ev" data-show="10" aria-label="Årsmøte for medlemmer, kl. 17:00–19:00. Se plakaten stor"><span class="uc-pst"><svg class="pst-svg" viewBox="0 0 600 848" role="img" aria-label="Plakat: Årsmøte for medlemmer, lørdag 9. januar kl. 17:00–19:00" xmlns="http://www.w3.org/2000/svg" focusable="false">
 <rect width="600" height="848" fill="#fff"/><rect x="16" y="16" width="568" height="816" fill="#062a23"/>
 <rect x="60" y="128" width="480" height="2" fill="#fff"/><rect x="60" y="410" width="480" height="2" fill="#fff"/>
 <text x="56" y="510" font-family="Newsreader, Georgia, serif" font-weight="500" font-size="76" fill="#fff">Årsmøte</text>
@@ -442,7 +443,7 @@ h1,h2,h3,h4{margin:0;font-family:"Newsreader",Georgia,serif;font-weight:500;lett
 <text x="60" y="610" font-family="Inter, system-ui, sans-serif" font-weight="600" font-size="34" fill="#fff">Lørdag 9. januar</text>
 <text x="56" y="726" font-family="Newsreader, Georgia, serif" font-weight="500" font-size="104" fill="#fff">kl. 17:00</text>
 <text x="60" y="800" font-family="Inter, system-ui, sans-serif" font-weight="500" font-size="22" fill="#fff">Tvetenveien 152A</text>
-<image href="/test/img/rahma-logo-hvit.png" x="150" y="138" width="300" height="264" preserveAspectRatio="xMidYMid meet"/></svg><span class="uc-zoom" aria-hidden="true">Se stor</span></span><span class="uc-cap"><span class="uc-t">Årsmøte for medlemmer</span><span class="uc-m">kl. 17:00–19:00</span></span></button></div></div></li><li class="uc-also" style="--n:4"><h3 class="uc-dh"><span class="uc-dt">Fast denne uka</span></h3><div class="uc-also-in"><ul class="uc-also-l"><li><b>Fre 8. jan</b> Fredagsbønn, khutbah 13:00 og bønn 13:20</li><li>Dars, Rahma skole og Ung Rahma står i det faste programmet.</li></ul><a class="uc-up" href="#fast">Se det faste programmet <span aria-hidden="true">↑</span></a></div></li></ol></div>
+<image href="/img/rahma-logo-hvit.png" x="150" y="138" width="300" height="264" preserveAspectRatio="xMidYMid meet"/></svg><span class="uc-zoom" aria-hidden="true">Se stor</span></span><span class="uc-cap"><span class="uc-t">Årsmøte for medlemmer</span><span class="uc-m">kl. 17:00–19:00</span></span></button></div></div></li><li class="uc-also" style="--n:4"><h3 class="uc-dh"><span class="uc-dt">Fast denne uka</span></h3><div class="uc-also-in"><ul class="uc-also-l"><li><b>Fre 8. jan</b> Fredagsbønn, khutbah 13:00 og bønn 13:20</li><li>Dars, Rahma skole og Ung Rahma står i det faste programmet.</li></ul><a class="uc-up" href="#fast">Se det faste programmet <span aria-hidden="true">↑</span></a></div></li></ol></div>
   <nav class="uc-pager" aria-label="Bla mellom ukene">
     <button type="button" class="uc-pb" data-step="-1" data-bottom><span aria-hidden="true">←</span> Forrige uke</button>
     <span class="pg-sp"></span>
@@ -455,13 +456,13 @@ h1,h2,h3,h4{margin:0;font-family:"Newsreader",Georgia,serif;font-weight:500;lett
 <footer class="ft ft1" id="bunn">
   <div class="ft1-top">
     <div class="ft1-id">
-      <a class="ft-mark" href="/test" aria-label="Center Rahma, til forsiden">
-        <img src="/test/img/rahma-logo-hvit.png" width="438" height="600" alt="">
+      <a class="ft-mark" href="/" aria-label="Center Rahma, til forsiden">
+        <img src="/img/rahma-logo-hvit.png" width="438" height="600" alt="">
         <span><b>Center Rahma</b><span>Masjid Rahma, Tvetenveien 152A, 0671 Oslo</span></span>
       </a>
       <div class="ft1-acts on-dark">
-        <a class="btn" href="/test/stott-oss">Støtt oss <span aria-hidden="true">→</span></a>
-        <a class="btn sec" href="/test/blimedlem">Bli medlem <span aria-hidden="true">→</span></a>
+        <a class="btn" href="/stott-oss">Støtt oss <span aria-hidden="true">→</span></a>
+        <a class="btn sec" href="/blimedlem">Bli medlem <span aria-hidden="true">→</span></a>
       </div>
     </div>
     <nav class="ft-cols" aria-label="Bunnmeny">
@@ -469,24 +470,26 @@ h1,h2,h3,h4{margin:0;font-family:"Newsreader",Georgia,serif;font-weight:500;lett
         <h2 class="ft-h">Moskeen</h2>
         <ul>
           <li><a href="https://www.centerrahma.no/Bonnetider_2026.pdf" download="Bønnetider 2026.pdf">Bønnetider 2026</a></li>
-          <li><a href="/test#kontakt">Fredagsbønn</a></li>
-          <li><a href="/test#kontakt">Finn fram</a></li>
-          <li><a href="/test/om-oss">Om oss</a></li>
+          <li><a href="/#kontakt">Fredagsbønn</a></li>
+          <li><a href="/#kontakt">Finn fram</a></li>
+          <li><a href="/om-oss">Om oss</a></li>
         </ul>
       </div>
       <div>
         <h2 class="ft-h">Fellesskapet</h2>
         <ul>
-          <li><a href="/test/arrangementer" aria-current="page">Arrangementer</a></li>
-          <li><a href="/test/blimedlem">Bli medlem</a></li>
+          <li><a href="/arrangementer" aria-current="page">Arrangementer</a></li>
+          <li><a href="/rahma-skole">Rahma skole</a></li>
+          <li><a href="/ung-rahma">Ung Rahma</a></li>
+          <li><a href="/blimedlem">Bli medlem</a></li>
         </ul>
       </div>
       <div>
         <h2 class="ft-h">Kontakt</h2>
         <ul>
           <li><a href="mailto:post@centerrahma.no">post@centerrahma.no</a></li>
-          <li><a href="/test/kontakt-oss">Kontakt oss</a></li>
-          <li><a href="/test/stott-oss">Støtt oss</a></li>
+          <li><a href="/kontakt">Kontakt oss</a></li>
+          <li><a href="/stott-oss">Støtt oss</a></li>
           <li><a href="https://www.facebook.com/masjidrahma" target="_blank" rel="noopener noreferrer">Facebook</a></li>
         </ul>
       </div>
@@ -495,7 +498,7 @@ h1,h2,h3,h4{margin:0;font-family:"Newsreader",Georgia,serif;font-weight:500;lett
   <div class="ft1-bot">
     <div class="ft-legal">
       <span>© 2026 Center Rahma · Org.nr. 974444216</span>
-      <span>Bønnetider fra iBønn</span>
+      <span>Bønnetider fra MyMasjid</span>
       <span>Nettsiden er laget av <a href="https://www.idweb.no" target="_blank" rel="noopener noreferrer">IDweb</a></span>
     </div>
   </div>
