@@ -78,7 +78,7 @@ export function poster(s: Shown): string {
 
 const picture = (s: Shown) =>
   s.ev.image
-    ? `<img src="${esc(s.ev.image)}" alt="${esc(`Plakat: ${s.ev.title}`)}" loading="lazy" style="display:block;width:100%;height:100%;object-fit:cover">`
+    ? `<img src="${esc(s.ev.image)}" alt="${esc(`Plakat: ${s.ev.title}`)}" loading="lazy" onerror="this.style.visibility='hidden'" style="display:block;width:100%;height:100%;object-fit:contain;background:#062a23">`
     : poster(s);
 
 const meta = (s: Shown) => [s.when, s.place].filter(Boolean).join(' · ');
