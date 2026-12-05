@@ -59,8 +59,7 @@ test('forside: today’s prayer times, date and the live noticeboard', () => {
   assert.match(html, /<img src="\/api\/arrangementer\/bilde\/2"/);
   assert.match(html, /kl\. 17:00–20:00 · Tvetenveien 152A/);
   assert.match(html, /"@type":"Mosque"/);
-  assert.doesNotMatch(html.replace(/<ol class="a9-track"[\s\S]*?<\/ol>/, ''), /Ung Rahma|id="t-ung"/, 'Ung Rahma is left out for now');
-  assert.match(html, /id="t-skole" aria-selected="true"/);
+  assert.match(html, /id="t-ung" aria-selected="true"[^>]*>Ung Rahma<\/button><button[^>]*id="t-skole"[^>]*>Rahma skole<\/button><button[^>]*id="t-medlem"/, 'tabs: Ung Rahma, Rahma skole, Bli medlem');
 });
 
 test('forside: without prayer times or events it says so instead of showing old data', () => {
@@ -72,7 +71,7 @@ test('forside: without prayer times or events it says so instead of showing old 
 
 test('forside: an empty list shows a plain line', () => {
   const html = renderSitePage('forside', template('forside'), { schedule, events: [], now });
-  assert.match(html, /Ingen kommende arrangementer akkurat nå/);
+  assert.match(html, /<li class="a9-item a9-none"><p class="a9-m">Ingen kommende arrangementer akkurat nå/, 'marked so the board rule is hidden');
 });
 
 test('arrangementer: weeks from this week to the last event, with the dialog data', () => {
