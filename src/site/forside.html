@@ -16,7 +16,7 @@ Round 2, following the owner's review:
    - posters have no star band and no tracked header; the white logo is centred where they were;
    - the Ung Rahma and Åpen moské template has its band at the bottom, so the logo is centred there and is smaller, about 19% of the poster width.
    The five one-off events (5, 6, 8, 12 and 13 December) come from the frozen arrangementer data.
-4. Vårt fellesskap: the original «Bli medlem» tab and panel are back; the Rahma Kvinner tab is removed.
+4. Vårt fellesskap: tabs for Ung Rahma, Rahma skole and «Bli medlem»; the Rahma Kvinner tab is removed.
 5. Støtt moskeen uses the owner's giving words:
    - the support line, the true member-grant sentence and the «Bli medlem» link;
    - the switch reads «Doner» / «Fast månedlig»;
@@ -179,6 +179,7 @@ h3{font-size:24px;line-height:1.12}
 .a9-lead{font-size:20px;line-height:1.45;font-weight:500;margin-top:12px}
 .a9-board{margin-top:48px;position:relative}
 .a9-board::before{content:"";position:absolute;left:calc(-1 * var(--m));right:calc(-1 * var(--m));top:21px;height:1px;background:var(--paper)}
+.a9-board:has(.a9-none)::before{content:none}
 .a9-track{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:clamp(16px,1.8vw,28px);list-style:none;margin:0;padding:0}
 .a9-item{display:flex;flex-direction:column;min-width:0}
 .a9-tab{position:relative;display:flex;align-items:center;font-size:15px;font-weight:600;margin:0 0 22px;height:44px}
@@ -589,13 +590,16 @@ h3{font-size:24px;line-height:1.12}
 <!-- VÅRT FELLESSKAP: tabs for the groups and «Bli medlem», as on the original page -->
 <section class="fs" id="fellesskap" aria-labelledby="h-fs">
   <div class="fs-in">
-    <div class="fs-photo"><img src="/img/skole.jpg" alt="Elever i et klasserom ser på en skjerm med arabiske bokstaver" class="on" loading="lazy"><img src="/img/medlem.jpg" alt="Barn som spiser sammen i bønnesalen" loading="lazy"></div>
+    <div class="fs-photo"><img src="/img/ung.jpg" alt="Barn og unge samlet i en idrettshall" class="on" loading="lazy"><img src="/img/skole.jpg" alt="Elever i et klasserom ser på en skjerm med arabiske bokstaver" loading="lazy"><img src="/img/medlem.jpg" alt="Barn som spiser sammen i bønnesalen" loading="lazy"></div>
     <div class="fs-card dk">
       <h2 id="h-fs">Vårt fellesskap</h2>
-      <p class="fs-lead">Her lærer barn Koranen og arabisk, og familier møtes.</p>
-      <div class="fs-tabs" role="tablist" aria-label="Velg gruppe"><button type="button" role="tab" id="t-skole" aria-selected="true" aria-controls="p-skole">Rahma skole</button><button type="button" role="tab" id="t-medlem" aria-selected="false" aria-controls="p-medlem" tabindex="-1">Bli medlem</button></div>
+      <p class="fs-lead">Her lærer barn Koranen og arabisk, unge samles til sport og turer, og familier møtes.</p>
+      <div class="fs-tabs" role="tablist" aria-label="Velg gruppe"><button type="button" role="tab" id="t-ung" aria-selected="true" aria-controls="p-ung">Ung Rahma</button><button type="button" role="tab" id="t-skole" aria-selected="false" aria-controls="p-skole" tabindex="-1">Rahma skole</button><button type="button" role="tab" id="t-medlem" aria-selected="false" aria-controls="p-medlem" tabindex="-1">Bli medlem</button></div>
       <div class="fs-panels">
-        <div class="fs-panel" role="tabpanel" id="p-skole" aria-labelledby="t-skole">
+        <div class="fs-panel" role="tabpanel" id="p-ung" aria-labelledby="t-ung">
+          <span class="tag">13 til 25 år</span><p class="txt">Et ungdomsprogram som styrker neste generasjon gjennom tro, læring og lederskap.</p><ul><li><b>Aktiviteter</b><span>Sport, utflukter og sosiale arrangementer som bygger vennskap.</span></li><li><b>Læring</b><span>Islamske studier, Koranen og personlig utvikling i et trygt miljø.</span></li><li><b>Mentorordning</b><span>Erfarne mentorer som hjelper deg å vokse som person og muslim.</span></li></ul>
+        </div>
+        <div class="fs-panel" role="tabpanel" id="p-skole" aria-labelledby="t-skole" hidden>
           <span class="tag">Barn og unge</span><p class="txt">Strukturert undervisning for barn og unge, med kvalifiserte lærere i et trygt miljø.</p><ul><li><b>Koranundervisning</b><span>Tajwid og memorering under veiledning av kvalifiserte lærere.</span></li><li><b>Arabisk språk</b><span>Fra grunnivå til avansert, med vekt på forståelse.</span></li><li><b>Islamske studier</b><span>Fiqh, aqidah og seerah, tilpasset alderen.</span></li></ul>
         </div>
         <div class="fs-panel" role="tabpanel" id="p-medlem" aria-labelledby="t-medlem" hidden>

@@ -101,9 +101,9 @@ function frontItem(s: Shown): string {
 export function withFrontBoard(html: string, events: PublicEvent[] | null): string {
   const items =
     events === null
-      ? '<li class="a9-item"><p class="a9-m">Arrangementene kan ikke vises akkurat nå. Se alle arrangementer under.</p></li>'
+      ? '<li class="a9-item a9-none"><p class="a9-m">Arrangementene kan ikke vises akkurat nå. Se alle arrangementer under.</p></li>'
       : events.length === 0
-        ? '<li class="a9-item"><p class="a9-m">Ingen kommende arrangementer akkurat nå.</p></li>'
+        ? '<li class="a9-item a9-none"><p class="a9-m">Ingen kommende arrangementer akkurat nå.</p></li>'
         : events.slice(0, FRONT_LIMIT).map((e) => frontItem(shown(e))).join('');
   return replaceOnce(html, /(<ol class="a9-track"[^>]*>)[\s\S]*?(<\/ol>)/, (_m, open: string, close: string) => `${open}${items}${close}`);
 }
