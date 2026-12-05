@@ -1,9 +1,0 @@
-/* Kontakt oss. Wide screens get the wall with three cuts in it (Nisjene, .desk), phones and tablets the
-   envelope page (KonvoluttSide, .phone). Under 1180px the wall's three columns get too narrow. */
-.page{overflow:hidden}
-.phone{display:none}
-@media (max-width:1180px){
-  .desk{display:none}
-  .phone{display:block}
-  .page{padding:8px 0 96px}
-}
