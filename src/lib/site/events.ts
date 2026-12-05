@@ -150,7 +150,7 @@ function weekBoard(
     `<li class="uc-also${empty ? ' is-empty' : ''}" style="--n:${5 - (used % 5)}">` +
     '<h3 class="uc-dh"><span class="uc-dt">Fast denne uka</span></h3><div class="uc-also-in">' +
     (empty ? '<p class="uc-none">Ingen spesielle arrangementer denne uka.</p>' : '') +
-    `<ul class="uc-also-l">${fridayLine(monday, jummah)}<li>Dars, Rahma skole og Ung Rahma står i det faste programmet.</li></ul>` +
+    `<ul class="uc-also-l">${fridayLine(monday, jummah)}<li>Rahma skole lørdag og søndag står i det faste programmet.</li></ul>` +
     '<a class="uc-up" href="#fast">Se det faste programmet <span aria-hidden="true">↑</span></a></div></li>';
   return `<ol class="uc-week" data-w="${index}" aria-label="${esc(label)}"${index ? ' hidden' : ''}>${cols}${also}</ol>`;
 }

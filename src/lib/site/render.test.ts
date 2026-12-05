@@ -40,8 +40,7 @@ for (const page of pages) {
     assert.doesNotMatch(html, /Forslag/, 'no proposal title');
     assert.match(html, new RegExp(`<link rel="canonical" href="https://www.centerrahma.no${PAGES[page].path}">`));
     assert.match(html, /<meta property="og:image" content="https:\/\/www.centerrahma.no\/og-forside.png">/);
-    assert.match(html, /href="\/rahma-skole"/);
-    assert.match(html, /href="\/ung-rahma"/);
+    assert.doesNotMatch(html, /href="\/(rahma-skole|ung-rahma)"/, 'the group pages are left out for now');
     assert.doesNotMatch(html, /khutbah 13:00/i, 'the Friday times come from MyMasjid');
     assert.match(html, /khutbah 12:45/);
   });
@@ -93,6 +92,8 @@ test('arrangementer: weeks from this week to the last event, with the dialog dat
   assert.doesNotMatch(html, /window\.RZ_EV=.*<med>/, 'the script data cannot close the script tag');
   assert.match(html, /L=\["Uke 49","Uke 50","Uke 51","Uke 52","Uke 53","Uke 1"\]/);
   assert.doesNotMatch(html, /Dugnad før vinterferien/, 'no invented events left');
+  assert.doesNotMatch(html, /Dars|Ung Rahma<\/p>|kl\. 10–14|kl\. 17–19/, 'no invented weekly programme');
+  assert.equal((html.match(/<p class="fx-n">Oppdaterte tider kommer snart<\/p>/g) ?? []).length, 2);
 });
 
 test('arrangementer: without events every week says it cannot show them', () => {
