@@ -50,6 +50,11 @@ const nextConfig: NextConfig = {
       { source: '/contact', destination: '/kontakt', permanent: true },
       { source: '/new-mosque', destination: '/stott-oss', permanent: true },
       { source: '/become-member', destination: '/blimedlem', permanent: true },
+      { source: '/heritage', destination: '/om-oss', permanent: true },
+      // the board's review links from when the new design lived at /test
+      { source: '/test', destination: '/', permanent: true },
+      { source: '/test/kontakt-oss', destination: '/kontakt', permanent: true },
+      { source: '/test/:page(arrangementer|stott-oss|blimedlem|om-oss)', destination: '/:page', permanent: true },
       // the touch screen's QR codes; temporary, so phones never keep an old link
       ...SKJERM_LINKS.map((link) => ({
         source: `/skjerm/${link.slug}`,
@@ -64,27 +69,16 @@ const nextConfig: NextConfig = {
         source: '/(.*)',
         headers: securityHeaders,
       },
-      {
-        // /test is a static front-page proposal for the board to look at; keep it out of search engines
-        source: '/test/:path*',
-        headers: [{ key: 'X-Robots-Tag', value: 'noindex, nofollow' }],
-      },
-      {
-        source: '/test',
-        headers: [{ key: 'X-Robots-Tag', value: 'noindex, nofollow' }],
-      },
     ];
   },
-  // serve public/test/index.html at /test, and the events, giving, contact, membership and about pages under it
-  async rewrites() {
-    return [
-      { source: '/test', destination: '/test/index.html' },
-      { source: '/test/arrangementer', destination: '/test/arrangementer/index.html' },
-      { source: '/test/stott-oss', destination: '/test/stott-oss/index.html' },
-      { source: '/test/kontakt-oss', destination: '/test/kontakt-oss/index.html' },
-      { source: '/test/blimedlem', destination: '/test/blimedlem/index.html' },
-      { source: '/test/om-oss', destination: '/test/om-oss/index.html' },
-    ];
+  // the pages in src/site are read from disk by their route handlers (src/lib/site/render.ts)
+  outputFileTracingIncludes: {
+    '/': ['./src/site/*.html'],
+    '/arrangementer': ['./src/site/*.html'],
+    '/stott-oss': ['./src/site/*.html'],
+    '/kontakt': ['./src/site/*.html'],
+    '/blimedlem': ['./src/site/*.html'],
+    '/om-oss': ['./src/site/*.html'],
   },
 };
 
