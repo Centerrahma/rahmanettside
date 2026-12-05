@@ -21,7 +21,7 @@ export const PAGES: Record<SitePage, { path: string; title: string; description:
     path: '',
     title: 'Center Rahma – moské og læringssenter i Oslo',
     description:
-      'Center Rahma (Masjid Rahma) er moskeen i Tvetenveien 152A i Oslo. Se dagens bønnetider, fredagsbønnen, arrangementer, Rahma skole og Ung Rahma.',
+      'Center Rahma (Masjid Rahma) er moskeen i Tvetenveien 152A i Oslo. Se dagens bønnetider, fredagsbønnen, arrangementer og Rahma skole.',
   },
   arrangementer: {
     path: '/arrangementer',
