@@ -43,7 +43,7 @@ export function Footer() {
           <span>Bønnetider fra iBønn</span>
           <span>
             Nettsiden er laget av{' '}
-            <a href="https://www.idweb.no" target="_blank" rel="noopener noreferrer">IDweb</a>
+            <a href="https://www.nidus.no" target="_blank" rel="noopener noreferrer">Nidus</a>
           </span>
         </div>
       </div>
