@@ -1,9 +1,10 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
-import { readFileSync } from 'node:fs';
+import { existsSync, readFileSync } from 'node:fs';
 import path from 'node:path';
 import type { PrayerSchedule } from '../../types/prayer.ts';
 import type { PublicEvent } from '../arrangementer.ts';
+import { osloIso } from './dates.ts';
 import { renderSitePage, PAGES, type SitePage } from './render.ts';
 
 const template = (page: SitePage) => readFileSync(path.join(process.cwd(), 'src', 'site', `${page}.html`), 'utf8');
@@ -58,7 +59,7 @@ test('forside: today’s prayer times, date and the live noticeboard', () => {
   assert.doesNotMatch(html, /Koranoppvisning/, 'no invented events left');
   assert.match(html, /<img src="\/api\/arrangementer\/bilde\/2"/);
   assert.match(html, /kl\. 17:00–20:00 · Tvetenveien 152A/);
-  assert.match(html, /"@type":"Mosque"/);
+  assert.match(html, /"@type":\["Mosque","Organization"\]/);
   assert.match(html, /id="t-ung" aria-selected="true"[^>]*>Ung Rahma<\/button><button[^>]*id="t-skole"[^>]*>Rahma skole<\/button><button[^>]*id="t-medlem"/, 'tabs: Ung Rahma, Rahma skole, Bli medlem');
 });
 
@@ -98,3 +99,28 @@ test('arrangementer: without events it says so', () => {
   assert.match(render(null), /window\.RZ_EV=\[\];/);
   assert.doesNotMatch(render([]), /<ol class="uc-row"/);
 });
+
+test('arrangementer: the events are described for search engines', () => {
+  const html = renderSitePage('arrangementer', template('arrangementer'), { schedule, events, now });
+  const ld = JSON.parse(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/.exec(html)![1]);
+  assert.equal(ld['@graph'].length, 3);
+  assert.equal(ld['@graph'][0].startDate, '2026-12-05T17:00:00+01:00');
+  assert.equal(ld['@graph'][0].location.name, 'Center Rahma');
+  assert.equal(ld['@graph'][1].location.name, 'Høybråten idrettshall');
+  assert.equal(ld['@graph'][1].image, 'https://www.centerrahma.no/api/arrangementer/bilde/2');
+  assert.doesNotMatch(html, /ld\+json">[^\n]*<med>/, 'a title cannot close the script tag');
+  assert.doesNotMatch(renderSitePage('arrangementer', template('arrangementer'), { schedule, events: [], now }), /ld\+json/);
+});
+
+test('osloIso follows summer and winter time, also past midnight', () => {
+  assert.equal(osloIso('2027-07-01T16:00:00Z'), '2027-07-01T18:00:00+02:00');
+  assert.equal(osloIso('2026-12-31T23:30:00Z'), '2027-01-01T00:30:00+01:00');
+});
+
+for (const page of pages) {
+  test(`${page}: every picture it names exists`, () => {
+    for (const [, file] of template(page).matchAll(/[" ](\/img\/[\w/.-]+)/g)) {
+      assert.ok(existsSync(path.join(process.cwd(), 'public', file)), file);
+    }
+  });
+}

@@ -9,7 +9,7 @@ import { fetchPublicEvents, type PublicEvent } from '../arrangementer.ts';
 import type { PrayerSchedule } from '@/types/prayer';
 import { esc, replaceOnce, scriptJson, stripComments } from './html.ts';
 import { withJummah, withPrayerPanel } from './prayer.ts';
-import { withEventRow, withFrontBoard } from './events.ts';
+import { withEventRow, withEventsLd, withFrontBoard } from './events.ts';
 
 export type SitePage = 'forside' | 'arrangementer' | 'stott-oss' | 'kontakt' | 'blimedlem' | 'om-oss';
 
@@ -25,41 +25,54 @@ export const PAGES: Record<SitePage, { path: string; title: string; description:
   },
   arrangementer: {
     path: '/arrangementer',
-    title: 'Arrangementer · Center Rahma',
+    title: 'Arrangementer i moskeen på Tveita · Center Rahma, Oslo',
     description: 'Kommende arrangementer i Center Rahma i Tvetenveien 152A i Oslo: dato, klokkeslett og sted.',
   },
   'stott-oss': {
     path: '/stott-oss',
-    title: 'Støtt oss · Center Rahma',
+    title: 'Støtt moskeen med Vipps · Center Rahma, Oslo',
     description: 'Støtt Center Rahma: fast månedlig beløp med Vipps 43392, doner med Vipps 77811, eller få kontonummeret på e-post.',
   },
   kontakt: {
     path: '/kontakt',
-    title: 'Kontakt oss · Center Rahma',
+    title: 'Kontakt oss og finn fram · Center Rahma, moské i Oslo',
     description: 'Kontakt Center Rahma i Tvetenveien 152A, Oslo: skriv et kort til moskeen, finn fram, eller følg oss på Facebook.',
   },
   blimedlem: {
     path: '/blimedlem',
-    title: 'Bli medlem · Center Rahma',
+    title: 'Bli medlem i moskeen · Center Rahma, Oslo',
     description: 'Bli medlem i Center Rahma. Som medlem støtter du arbeidet vårt og bidrar til vårt religiøse tilbud, aktiviteter og fellesskap.',
   },
   'om-oss': {
     path: '/om-oss',
-    title: 'Om oss · Center Rahma',
-    description: 'Om Center Rahma: fra et leid lokale på Grønland i 1992 til eget lokale på Tveita.',
+    title: 'Om oss · Center Rahma, moské i Oslo siden 1992',
+    description: 'Historien om Center Rahma (Masjid Rahma): fra et leid lokale på Grønland i 1992 til egen moské på Tveita i Oslo.',
   },
 };
 
+/** The mosque itself. Position from Kartverket, organisation number and founding date from Brønnøysundregistrene. */
 const MOSQUE_JSON_LD = {
   '@context': 'https://schema.org',
-  '@type': 'Mosque',
-  name: 'Center Rahma',
-  alternateName: ['Masjid Rahma', 'Masjid Rahma Oslo'],
-  url: SITE,
-  email: 'post@centerrahma.no',
-  logo: `${SITE}/img/rahma-logo.png`,
-  sameAs: ['https://www.facebook.com/masjidrahma'],
-  address: { '@type': 'PostalAddress', streetAddress: 'Tvetenveien 152A', addressLocality: 'Oslo', postalCode: '0671', addressCountry: 'NO' },
+  '@graph': [
+    {
+      '@type': ['Mosque', 'Organization'],
+      '@id': `${SITE}/#moske`,
+      name: 'Center Rahma',
+      alternateName: ['Masjid Rahma', 'Masjid Rahma Oslo'],
+      description: PAGES.forside.description,
+      url: SITE,
+      email: 'post@centerrahma.no',
+      logo: `${SITE}/img/rahma-logo.png`,
+      image: `${SITE}/img/hall.jpg`,
+      foundingDate: '1992-05-24',
+      identifier: { '@type': 'PropertyValue', propertyID: 'Organisasjonsnummer', value: '974444216' },
+      address: { '@type': 'PostalAddress', streetAddress: 'Tvetenveien 152A', addressLocality: 'Oslo', postalCode: '0671', addressCountry: 'NO' },
+      geo: { '@type': 'GeoCoordinates', latitude: 59.91622, longitude: 10.84652 },
+      hasMap: 'https://www.google.com/maps/dir/?api=1&destination=Tvetenveien+152A,+0671+Oslo',
+      sameAs: ['https://www.facebook.com/masjidrahma', 'https://www.instagram.com/masjidrahma_/'],
+    },
+    { '@type': 'WebSite', '@id': `${SITE}/#nettsted`, name: 'Center Rahma', alternateName: 'Masjid Rahma', url: SITE, inLanguage: 'nb', publisher: { '@id': `${SITE}/#moske` } },
+  ],
 };
 
 const templates = new Map<SitePage, Promise<string>>();
@@ -141,7 +154,7 @@ export function renderSitePage(
     html = withPrayerPanel(html, schedule, now);
     html = withFrontBoard(html, events);
   }
-  if (page === 'arrangementer') html = withEventRow(html, events, now);
+  if (page === 'arrangementer') html = withEventsLd(withEventRow(html, events, now), events, SITE);
   if (schedule) html = withJummah(html, schedule.jummah);
   return withHead(html, page);
 }
