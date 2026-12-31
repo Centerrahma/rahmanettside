@@ -34,6 +34,15 @@ export const dayMonth = (key: string) => {
 /** "17:00" in Oslo time. */
 export const osloTime = (iso: string) => fTime.format(new Date(iso));
 
+/** "2027-01-03T16:00:00+01:00": the same moment written with Oslo's own clock and offset. */
+export function osloIso(iso: string): string {
+  const at = new Date(iso);
+  const [h, m] = fTime.format(at).split(':').map(Number);
+  const utcMinutes = at.getUTCHours() * 60 + at.getUTCMinutes();
+  const offset = (h * 60 + m - utcMinutes + 1440) % 1440; // Oslo is 60 or 120 minutes ahead
+  return `${new Date(at.getTime() + offset * 60000).toISOString().slice(0, 19)}+0${offset / 60}:00`;
+}
+
 /** "25. jumada II 1448" */
 export const hijriDate = (at: Date) => fHijri.format(at).replace(/\s*AH$/, '');
 

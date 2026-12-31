@@ -94,7 +94,7 @@ function OrganizationJsonLd() {
       addressCountry: 'NO',
     },
     sameAs: [
-      'https://www.facebook.com/masjidrahmaoslo',
+      'https://www.facebook.com/masjidrahma',
     ],
   };
 

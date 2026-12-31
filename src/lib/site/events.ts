@@ -1,7 +1,7 @@
 /** Builds the noticeboard (front page) and the poster row (Arrangementer) from the SharePoint events. */
 import type { PublicEvent } from '../arrangementer.ts';
 import { esc, replaceOnce, scriptJson } from './html.ts';
-import { dayMonth, longDay, osloDay, osloTime, shortDay } from './dates.ts';
+import { dayMonth, longDay, osloDay, osloIso, osloTime, shortDay } from './dates.ts';
 
 const HOME = 'Tvetenveien 152A';
 const FRONT_LIMIT = 6;
@@ -62,7 +62,7 @@ export function poster(s: Shown): string {
   return (
     `<svg class="pst-svg" viewBox="0 0 600 848" role="img" aria-label="${esc(label)}" xmlns="http://www.w3.org/2000/svg" focusable="false">` +
     '<rect width="600" height="848" fill="#fbfdfc"/><rect width="600" height="340" fill="#062a23"/>' +
-    '<image href="/img/rahma-logo-hvit.png" x="195" y="26" width="210" height="288" preserveAspectRatio="xMidYMid meet"/>\n' +
+    '<image href="/img/rahma-logo-hvit-438.webp" x="195" y="26" width="210" height="288" preserveAspectRatio="xMidYMid meet"/>\n' +
     `${text}\n` +
     `<rect x="60" y="${rule}" width="96" height="6" fill="#157a55"/>` +
     `<text x="60" y="${rule + 62}" font-family="Inter, system-ui, sans-serif" font-weight="600" font-size="34" fill="#0d1f1b">${esc(longDay(s.day))}</text>` +
@@ -142,4 +142,33 @@ export function withEventRow(html: string, events: PublicEvent[] | null, now: Da
     list.length ? `${open}${list.map((s, i) => rowItem(s, i, today)).join('')}${close}` : `<p class="uc-none">${none}</p>`,
   );
   return replaceOnce(html, /<script>window\.RZ_EV=[\s\S]*?<\/script>/, () => `<script>window.RZ_EV=${scriptJson(data)};</script>`);
+}
+
+/** Tells search engines about the same events the page shows (schema.org Event). */
+export function withEventsLd(html: string, events: PublicEvent[] | null, site: string): string {
+  if (!events?.length) return html;
+  const graph = events.map((ev) => {
+    const s = shown(ev);
+    const atHome = s.place.startsWith('Tvetenveien 152');
+    return {
+      '@type': 'Event',
+      name: ev.title,
+      startDate: s.start ? osloIso(ev.start) : s.day,
+      ...(s.start && ev.end ? { endDate: osloIso(ev.end) } : {}),
+      eventStatus: 'https://schema.org/EventScheduled',
+      eventAttendanceMode: 'https://schema.org/OfflineEventAttendanceMode',
+      location: atHome
+        ? {
+            '@type': 'Place',
+            name: 'Center Rahma',
+            address: { '@type': 'PostalAddress', streetAddress: HOME, addressLocality: 'Oslo', postalCode: '0671', addressCountry: 'NO' },
+          }
+        : { '@type': 'Place', name: s.place, address: s.place },
+      ...(ev.image ? { image: new URL(ev.image, site).href } : {}),
+      organizer: { '@type': 'Organization', name: 'Center Rahma', url: site },
+      url: `${site}/arrangementer`,
+    };
+  });
+  const tag = `<script type="application/ld+json">${scriptJson({ '@context': 'https://schema.org', '@graph': graph })}</script>`;
+  return replaceOnce(html, /<\/head>/, () => `${tag}\n</head>`);
 }
