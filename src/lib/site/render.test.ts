@@ -74,32 +74,27 @@ test('forside: an empty list shows a plain line', () => {
   assert.match(html, /<li class="a9-item a9-none"><p class="a9-m">Ingen kommende arrangementer akkurat nå/, 'marked so the board rule is hidden');
 });
 
-test('arrangementer: weeks from this week to the last event, with the dialog data', () => {
+test('arrangementer: every event in one row, with the dialog data', () => {
   const html = renderSitePage('arrangementer', template('arrangementer'), { schedule, events, now });
-  const weeks = html.match(/<ol class="uc-week" data-w="\d+"/g) ?? [];
-  assert.equal(weeks.length, 6, 'week 49 to week 1');
-  assert.match(html, /<b data-wl>Uke 49<\/b><span data-wr>30\. november – 6\. desember<\/span>/);
-  assert.match(html, /aria-label="Uke 1, 4\.–10\. januar" hidden/);
-  assert.match(html, /<span class="uc-dt">Lør 5\. des<span class=uc-now> · i dag<\/span>/);
+  assert.equal((html.match(/<li class="uc-day/g) ?? []).length, 3);
+  assert.match(html, /<span class="uc-dt">Lør 5\. des<span class="uc-now"> · i dag<\/span>/);
+  assert.match(html, /<span class="uc-dt">Lør 9\. jan<\/span>/);
   assert.match(html, /<span class="uc-pl">Høybråten idrettshall<\/span>/);
-  assert.match(html, /<b>Fre 4\. des<\/b> Fredagsbønn, khutbah 12:45 og bønn 13:05/);
-  assert.match(html, /Ingen spesielle arrangementer denne uka/, 'the empty weeks say so');
   const data = JSON.parse(/window\.RZ_EV=(\[.*?\]);<\/script>/.exec(html)![1]);
   assert.equal(data.length, 3);
   assert.deepEqual(data[0], {
     n: 'Familiekveld <med> «middag»', d: '2026-12-05', t: '17:00', e: '20:00', long: 'Lørdag 5. desember',
-    tt: 'kl. 17:00–20:00', place: 'Tvetenveien 152A', desc: '', g: '', news: false,
+    tt: 'kl. 17:00–20:00', place: 'Tvetenveien 152A', desc: '',
   });
   assert.doesNotMatch(html, /window\.RZ_EV=.*<med>/, 'the script data cannot close the script tag');
-  assert.match(html, /L=\["Uke 49","Uke 50","Uke 51","Uke 52","Uke 53","Uke 1"\]/);
-  assert.doesNotMatch(html, /Dugnad før vinterferien/, 'no invented events left');
-  assert.doesNotMatch(html, /Dars|Ung Rahma<\/p>|kl\. 10–14|kl\. 17–19/, 'no invented weekly programme');
-  assert.equal((html.match(/<p class="fx-n">Oppdaterte tider kommer snart<\/p>/g) ?? []).length, 2);
+  assert.doesNotMatch(html, /Fast hver uke|Fast denne uka|Denne uken|Neste uke|\bUke \d/, 'no weekly programme and no week paging');
 });
 
-test('arrangementer: without events every week says it cannot show them', () => {
-  const html = renderSitePage('arrangementer', template('arrangementer'), { schedule: null, events: null, now });
-  assert.equal((html.match(/<ol class="uc-week"/g) ?? []).length, 4);
-  assert.match(html, /Arrangementene kan ikke vises akkurat nå/);
-  assert.match(html, /window\.RZ_EV=\[\];/);
+test('arrangementer: without events it says so', () => {
+  const render = (list: PublicEvent[] | null) =>
+    renderSitePage('arrangementer', template('arrangementer'), { schedule: null, events: list, now });
+  assert.match(render(null), /<p class="uc-none">Arrangementene kan ikke vises akkurat nå/);
+  assert.match(render([]), /<p class="uc-none">Ingen kommende arrangementer akkurat nå/);
+  assert.match(render(null), /window\.RZ_EV=\[\];/);
+  assert.doesNotMatch(render([]), /<ol class="uc-row"/);
 });

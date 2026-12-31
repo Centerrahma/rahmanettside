@@ -9,7 +9,7 @@ import { fetchPublicEvents, type PublicEvent } from '../arrangementer.ts';
 import type { PrayerSchedule } from '@/types/prayer';
 import { esc, replaceOnce, scriptJson, stripComments } from './html.ts';
 import { withJummah, withPrayerPanel } from './prayer.ts';
-import { withFrontBoard, withWeekBoard } from './events.ts';
+import { withEventRow, withFrontBoard } from './events.ts';
 
 export type SitePage = 'forside' | 'arrangementer' | 'stott-oss' | 'kontakt' | 'blimedlem' | 'om-oss';
 
@@ -26,7 +26,7 @@ export const PAGES: Record<SitePage, { path: string; title: string; description:
   arrangementer: {
     path: '/arrangementer',
     title: 'Arrangementer · Center Rahma',
-    description: 'Det faste programmet i Center Rahma, og det som skjer i tillegg, en uke av gangen.',
+    description: 'Kommende arrangementer i Center Rahma i Tvetenveien 152A i Oslo: dato, klokkeslett og sted.',
   },
   'stott-oss': {
     path: '/stott-oss',
@@ -141,7 +141,7 @@ export function renderSitePage(
     html = withPrayerPanel(html, schedule, now);
     html = withFrontBoard(html, events);
   }
-  if (page === 'arrangementer') html = withWeekBoard(html, events, now, schedule?.jummah ?? null);
+  if (page === 'arrangementer') html = withEventRow(html, events, now);
   if (schedule) html = withJummah(html, schedule.jummah);
   return withHead(html, page);
 }

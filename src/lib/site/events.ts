@@ -1,13 +1,10 @@
-/** Builds the noticeboard (front page) and the week board (Arrangementer) from the SharePoint events. */
+/** Builds the noticeboard (front page) and the poster row (Arrangementer) from the SharePoint events. */
 import type { PublicEvent } from '../arrangementer.ts';
-import type { PrayerSchedule } from '@/types/prayer';
 import { esc, replaceOnce, scriptJson } from './html.ts';
-import { addDays, dayMonth, isoWeek, longDay, mondayOf, osloDay, osloTime, shortDay, weekRange } from './dates.ts';
+import { dayMonth, longDay, osloDay, osloTime, shortDay } from './dates.ts';
 
 const HOME = 'Tvetenveien 152A';
 const FRONT_LIMIT = 6;
-const MIN_WEEKS = 4;
-const MAX_WEEKS = 12;
 
 interface Shown {
   ev: PublicEvent;
@@ -108,78 +105,27 @@ export function withFrontBoard(html: string, events: PublicEvent[] | null): stri
   return replaceOnce(html, /(<ol class="a9-track"[^>]*>)[\s\S]*?(<\/ol>)/, (_m, open: string, close: string) => `${open}${items}${close}`);
 }
 
-/* ---------- Arrangementer: the week board ---------- */
+/* ---------- Arrangementer: one row with every upcoming event ---------- */
 
-function fridayLine(monday: string, jummah: PrayerSchedule['jummah'] | null): string {
-  const times = jummah ? `, khutbah ${esc(jummah.khutbah)} og bønn ${esc(jummah.prayer)}` : '';
-  return `<li><b>${esc(shortDay(addDays(monday, 4)))}</b> Fredagsbønn${times}</li>`;
+function rowItem(s: Shown, i: number, today: string): string {
+  const day = s.day < today ? today : s.day; // an event that started earlier and still runs shows today
+  const t = esc(s.ev.title);
+  const now = day === today ? '<span class="uc-now"> · i dag</span>' : '';
+  const place = s.place !== HOME ? `<span class="uc-pl">${esc(s.place)}</span>` : '';
+  return (
+    `<li class="uc-day${day === today ? ' is-today' : ''}">` +
+    `<h2 class="uc-dh"><span class="uc-dt">${esc(shortDay(day))}${now}</span></h2>` +
+    `<button type="button" class="uc-ev" data-show="${i}" aria-label="${t}${s.when ? `, ${esc(s.when)}` : ''}. Se plakaten stor">` +
+    `<span class="uc-pst">${picture(s)}<span class="uc-zoom" aria-hidden="true">Se stor</span></span>` +
+    `<span class="uc-cap"><span class="uc-t">${t}</span>${s.when ? `<span class="uc-m">${esc(s.when)}</span>` : ''}${place}</span>` +
+    '</button></li>'
+  );
 }
 
-function weekBoard(
-  monday: string,
-  index: number,
-  days: [string, { s: Shown; i: number }[]][],
-  today: string,
-  jummah: PrayerSchedule['jummah'] | null,
-): string {
-  const label = `Uke ${isoWeek(monday)}, ${weekRange(monday)}`;
-  let used = 0;
-  const cols = days
-    .map(([day, list]) => {
-      const n = Math.min(list.length, 5);
-      used += n;
-      const now = day === today ? '<span class=uc-now> · i dag</span>' : '';
-      const cells = list
-        .map(({ s, i }) => {
-          const t = esc(s.ev.title);
-          const place = s.place !== HOME ? `<span class="uc-pl">${esc(s.place)}</span>` : '';
-          return (
-            '<div class="uc-cell">' +
-            `<button type="button" class="uc-ev" data-show="${i}" aria-label="${t}${s.when ? `, ${esc(s.when)}` : ''}. Se plakaten stor">` +
-            `<span class="uc-pst">${picture(s)}<span class="uc-zoom" aria-hidden="true">Se stor</span></span>` +
-            `<span class="uc-cap"><span class="uc-t">${t}</span>${s.when ? `<span class="uc-m">${esc(s.when)}</span>` : ''}${place}</span>` +
-            '</button></div>'
-          );
-        })
-        .join('');
-      return `<li class="uc-day${day === today ? ' is-today' : ''}" style="--n:${n}"><h3 class="uc-dh"><span class="uc-dt">${esc(shortDay(day))}${now}</span></h3><div class="uc-items">${cells}</div></li>`;
-    })
-    .join('');
-  const empty = days.length === 0;
-  const also =
-    `<li class="uc-also${empty ? ' is-empty' : ''}" style="--n:${5 - (used % 5)}">` +
-    '<h3 class="uc-dh"><span class="uc-dt">Fast denne uka</span></h3><div class="uc-also-in">' +
-    (empty ? '<p class="uc-none">Ingen spesielle arrangementer denne uka.</p>' : '') +
-    `<ul class="uc-also-l">${fridayLine(monday, jummah)}<li>Rahma skole lørdag og søndag står i det faste programmet.</li></ul>` +
-    '<a class="uc-up" href="#fast">Se det faste programmet <span aria-hidden="true">↑</span></a></div></li>';
-  return `<ol class="uc-week" data-w="${index}" aria-label="${esc(label)}"${index ? ' hidden' : ''}>${cols}${also}</ol>`;
-}
-
-/** Fills the week board, its week labels and the dialog's data (window.RZ_EV) on the Arrangementer page. */
-export function withWeekBoard(
-  html: string,
-  events: PublicEvent[] | null,
-  now: Date,
-  jummah: PrayerSchedule['jummah'] | null,
-): string {
+/** Fills the row of posters and the dialog's data (window.RZ_EV) on the Arrangementer page. */
+export function withEventRow(html: string, events: PublicEvent[] | null, now: Date): string {
   const today = osloDay(now);
-  const first = mondayOf(today);
   const list = (events ?? []).map(shown);
-  const lastMonday = list.length ? mondayOf(list[list.length - 1].day) : first;
-  const span = Math.round((Date.parse(lastMonday) - Date.parse(first)) / (7 * 864e5)) + 1;
-  const count = Math.min(MAX_WEEKS, Math.max(MIN_WEEKS, span));
-  const mondays = Array.from({ length: count }, (_, k) => addDays(first, 7 * k));
-
-  const boards = mondays.map((monday, k) => {
-    const byDay = new Map<string, { s: Shown; i: number }[]>();
-    list.forEach((s, i) => {
-      const day = s.day < today ? today : s.day; // an event that started earlier and still runs shows today
-      if (mondayOf(day) !== monday) return;
-      byDay.set(day, [...(byDay.get(day) ?? []), { s, i }]);
-    });
-    return weekBoard(monday, k, [...byDay.entries()].sort(([a], [b]) => a.localeCompare(b)), today, jummah);
-  });
-
   const data = list.map((s) => ({
     n: s.ev.title,
     d: s.day,
@@ -189,18 +135,11 @@ export function withWeekBoard(
     tt: s.when || 'Hele dagen',
     place: s.place,
     desc: '',
-    g: '',
-    news: false,
   }));
-  const L = mondays.map((m) => `Uke ${isoWeek(m)}`);
-  const R = mondays.map(weekRange);
+  const none = events === null ? 'Arrangementene kan ikke vises akkurat nå.' : 'Ingen kommende arrangementer akkurat nå.';
 
-  html = replaceOnce(html, /<div class="uc-board">[\s\S]*?<\/div>\s*(?=<nav class="uc-pager")/, `<div class="uc-board">${boards.join('')}</div>\n  `);
-  html = replaceOnce(html, /<b data-wl>[^<]*<\/b><span data-wr>[^<]*<\/span>/, `<b data-wl>${esc(L[0])}</b><span data-wr>${esc(R[0])}</span>`);
-  html = replaceOnce(html, /<script>window\.RZ_EV=[\s\S]*?<\/script>/, `<script>window.RZ_EV=${scriptJson(data)};</script>`);
-  html = replaceOnce(html, /L=\[[^\]]*\], R=\[[^\]]*\]/, `L=${scriptJson(L)}, R=${scriptJson(R)}`);
-  if (events === null) {
-    html = html.replaceAll('<p class="uc-none">Ingen spesielle arrangementer denne uka.</p>', '<p class="uc-none">Arrangementene kan ikke vises akkurat nå.</p>');
-  }
-  return html;
+  html = replaceOnce(html, /(<ol class="uc-row"[^>]*>)[\s\S]*?(<\/ol>)/, (_m, open: string, close: string) =>
+    list.length ? `${open}${list.map((s, i) => rowItem(s, i, today)).join('')}${close}` : `<p class="uc-none">${none}</p>`,
+  );
+  return replaceOnce(html, /<script>window\.RZ_EV=[\s\S]*?<\/script>/, () => `<script>window.RZ_EV=${scriptJson(data)};</script>`);
 }
